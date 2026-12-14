@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berkas Perikatan RSUD Sanggar Raya: Kisah Audit Interaktif</title>
+<style>
+:root{
+  --ink:#1c2433; --ink2:#4a5568; --muted:#6b7686; --paper:#fffdf8; --line:#e3ded3;
+  --navy:#17253d; --navy2:#22365a; --amber:#f2b84b; --teal:#1f8a7a; --coral:#c8553d; --blue:#1f6fb2; --gold:#b8741a;
+  --kap:#2b4c7e; --rsud:#17806f; --prev:#8c2f39; --hi:#c0392b; --mid:#d4802a; --lo:#3c8d5a;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1828;color:var(--ink);font-family:var(--sans)}
+button{font-family:inherit;cursor:pointer}
+#app{position:fixed;top:0;bottom:0;left:0;right:0;display:flex;flex-direction:column;max-width:1400px;margin:0 auto;background:#0f1828}
+/* header */
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--navy);color:#fff;flex:0 0 auto}
+header .brand{font-family:var(--serif);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+header .brand small{display:block;font-family:var(--sans);font-size:11.5px;color:#aab6cc;letter-spacing:.3px}
+.hbtn{background:#2a3d60;color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:13px;position:relative;white-space:nowrap}
+.hbtn:hover{background:#36507c}
+.hbtn .cnt{background:var(--amber);color:#1c2433;border-radius:9px;padding:0 6px;font-size:11px;font-weight:700;margin-left:5px}
+.hbtn.pulse{animation:pulse 1s 2}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(242,184,75,.55)}}
+/* timeline */
+#timeline{display:flex;align-items:stretch;gap:0;padding:6px 10px 4px;background:#14213a;overflow-x:auto;flex:0 0 auto;scrollbar-width:thin}
+.tl-part{display:flex;flex-direction:column;padding:0 6px;border-right:1px dashed #33476b}
+.tl-part:last-child{border-right:0}
+.tl-part .pl{font-size:10.5px;color:#8fa3c4;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.tl-dots{display:flex;gap:4px}
+.tl-dot{width:64px;border:0;background:transparent;color:#9fb0cc;font-size:10px;padding:2px 0;text-align:center;line-height:1.2}
+.tl-dot i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 3px;background:#33476b;border:2px solid #4b6290}
+.tl-dot.seen i{background:#4b6290}
+.tl-dot.cur i{background:var(--amber);border-color:#fff;transform:scale(1.25)}
+.tl-dot.cur{color:#fff;font-weight:600}
+.tl-dot:hover{color:#fff}
+/* stage */
+#stage{position:relative;flex:1 1 auto;min-height:260px;overflow:hidden;background:#cfd8e3}
+#bg{position:absolute;inset:0}
+#bg svg{width:100%;height:100%;display:block}
+#timebadge{position:absolute;left:14px;top:12px;background:rgba(15,24,40,.82);color:#fff;padding:6px 12px;border-radius:6px;font-size:13.5px;z-index:5;max-width:70%;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#timebadge b{color:var(--amber);font-weight:600;margin-right:6px}
+#scenetitle{position:absolute;right:14px;top:12px;background:rgba(255,253,248,.92);padding:6px 12px;border-radius:6px;font-family:var(--serif);font-size:15px;z-index:5;max-width:40%;text-align:right}
+#cast{position:absolute;left:0;right:0;bottom:0;height:88%;display:flex;justify-content:center;align-items:flex-end;gap:2%;z-index:2;transition:opacity .3s}
+.ch{height:100%;max-width:24%;flex:0 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .35s, filter .35s, opacity .35s;filter:brightness(.62) saturate(.7);transform:translateY(6px) scale(.96);transform-origin:bottom center}
+.ch svg{height:100%;width:auto;max-width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.ch.on{filter:none;transform:none}
+.ch.enter{animation:enter .45s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(30px)}}
+.ch.talk svg{animation:bob .9s ease-in-out 2}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#board{position:absolute;inset:56px 4% 3% 4%;z-index:4;display:none;align-items:center;justify-content:center}
+#board.show{display:flex;animation:fadein .35s}
+#board .card{background:var(--paper);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 20px;max-height:100%;overflow:auto;width:min(980px,100%)}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+/* dialogue */
+#dlg{flex:0 0 auto;min-width:0;background:var(--paper);border-top:4px solid var(--amber);padding:12px 18px 10px;min-height:178px;display:flex;flex-direction:column;position:relative}
+#who{display:flex;align-items:center;gap:8px;min-height:24px;margin-bottom:6px}
+#who .tag{color:#fff;font-weight:700;border-radius:6px;padding:3px 10px;font-size:14px}
+#who .role{font-size:12px;color:var(--muted)}
+#line{font-size:17px;line-height:1.55;flex:1;overflow:auto;max-height:200px;animation:fadein .3s}
+#line.narr{font-family:var(--serif);font-size:16.5px;color:#2b3445}
+#line.thought{font-style:italic;color:#3b4560}
+#line .ref{font-size:13px;color:var(--muted);font-style:normal}
+#line blockquote.hand{font-family:var(--hand);font-size:17px;background:#fff6c9;border-left:4px solid var(--amber);margin:6px 0;padding:6px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #d9cfb8;background:#fff3d6;border-radius:20px;padding:5px 12px 5px 9px;font-size:13.5px;color:#4a3a12;animation:pop .4s}
+.chip.flag{background:#fde7e3;border-color:#f0b5a8;color:#7a2416}
+.chip.note{background:#eef4ff;border-color:#bcd0f2;color:#1f3d70}
+.chip button{border:0;background:#1c2433;color:#fff;border-radius:12px;padding:2px 10px;font-size:12px}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+#ctrl{display:flex;align-items:center;gap:10px;margin-top:8px}
+#ctrl .sp{flex:1;font-size:12px;color:var(--muted)}
+.nav{border:0;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600}
+#back{background:#e9e4d8;color:#333}
+#next{background:var(--navy);color:#fff;min-width:120px}
+#next:disabled{background:#9aa3b2;cursor:not-allowed}
+#next .k{font-weight:400;opacity:.6;font-size:11px;margin-left:4px}
+/* quiz */
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.opt{text-align:left;border:2px solid #d9d2c3;background:#fff;border-radius:10px;padding:8px 12px;font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--navy2)}
+.opt.ok{border-color:var(--lo);background:#e8f5ec}
+.opt.no{border-color:var(--coral);background:#fbebe7}
+.fb{margin-top:8px;font-size:14.5px;padding:8px 12px;border-radius:8px;background:#eef3fa}
+.qlabel{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);font-weight:700}
+/* drawers & modal */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);background:var(--paper);z-index:50;box-shadow:-8px 0 30px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer h2{margin:0;padding:14px 16px;font-family:var(--serif);font-size:20px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.drawer h2 button{background:transparent;border:0;color:#fff;font-size:22px}
+.drawer .body{overflow:auto;padding:12px 14px;flex:1}
+.drawer .grp{font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:12px 0 6px}
+.ditem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;margin-bottom:6px}
+.ditem:hover{border-color:var(--navy2)}
+.ditem .ic{font-size:20px;line-height:1}
+.ditem b{display:block;font-size:14px}
+.ditem small{color:var(--muted);font-size:12px}
+.ditem.locked{opacity:.45}
+.kind{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:4px;padding:1px 6px;margin-right:6px;color:#fff;background:#6b7686}
+.k-Tabel{background:var(--kap)}.k-Notulen{background:var(--rsud)}.k-Memo{background:var(--prev)}.k-Standar{background:#6a4c93}.k-Profil{background:#2d6a4f}.k-Surel{background:#8a5a00}.k-Keputusan{background:#b23a48}
+#veil{position:fixed;inset:0;background:rgba(5,10,20,.55);z-index:40;display:none}
+#veil.show{display:block}
+#modal{position:fixed;inset:4vh 3vw;z-index:60;background:var(--paper);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;flex-direction:column;max-width:1100px;margin:0 auto}
+#modal.show{display:flex;animation:fadein .25s}
+#modal .mh{display:flex;align-items:flex-start;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+#modal .mh h3{margin:2px 0 0;font-family:var(--serif);font-size:21px;flex:1}
+#modal .mh .sub{font-size:13px;color:var(--muted);font-family:var(--sans);font-weight:400;margin-top:3px}
+#modal .mh button{border:0;background:#eee;border-radius:8px;padding:6px 12px;font-size:14px}
+#modal .mb{overflow:auto;padding:14px 18px 20px}
+table.doc{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+table.doc th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;font-weight:600;position:sticky;top:-14px}
+table.doc td{padding:6px 9px;border-bottom:1px solid #ece7dc;vertical-align:top}
+table.doc td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.doc tr.b td{font-weight:700;background:#f6f1e6}
+table.doc tr:hover td{background:#fff7e0}
+table.meta{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:10px}
+table.meta td{padding:5px 8px;border:1px solid #e6e0d4;vertical-align:top}
+table.meta td:first-child{width:130px;background:#f4efe4;font-weight:600}
+.mb ul{padding-left:20px;line-height:1.55;font-size:15px}
+.mb ul li{margin-bottom:6px}
+.mb .after{background:#f4efe4;border-radius:8px;padding:9px 12px;font-size:14.5px;margin-top:8px}
+.mb .src{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+.mb .foot{font-size:12.5px;color:var(--ink2);margin-top:10px;border-top:1px dashed #d8d0bf;padding-top:6px}
+.mb .notes{font-size:13px;color:var(--ink2);margin-top:8px}
+.paper-doc{border:1px solid #e3dccb;border-radius:6px;padding:14px 16px;background:#fff;box-shadow:0 2px 0 #eee8dc}
+.paper-doc .hdr{text-align:center;font-family:var(--serif);font-weight:700;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;font-size:14px;color:#333}
+/* notebook */
+.nb{background:repeating-linear-gradient(#fffef6 0 31px,#cfe0f5 31px 32px);border-left:3px solid #e9a3a3;padding:14px 14px 14px 22px;font-family:var(--hand);font-size:16.5px;line-height:32px;min-height:300px}
+.nb p{margin:0 0 0}
+.nb .lock{color:#b8b8b8}
+/* flags */
+.flagc{border-radius:10px;border:1px solid #f0c3b8;background:#fff5f2;padding:9px 11px;margin-bottom:8px}
+.flagc b{color:#7a2416}
+.flagc p{margin:4px 0 0;font-size:13.5px;color:#4a3a36}
+/* people */
+.pp{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.pp .av{width:56px;height:64px;flex:0 0 56px;background:#eef1f5;border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.pp .av svg{height:100%}
+.pp b{font-size:14px}
+.pp small{display:block;color:var(--muted);font-size:12.5px}
+.gl{border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+.gl b{color:var(--navy2)}
+#gsearch{width:100%;padding:8px 10px;border:1px solid #cfc7b5;border-radius:8px;font-size:14px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:210px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:9px 16px;font-size:14px;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none}
+#toast.show{display:block;animation:fadein .3s}
+/* cover */
+#cover{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 30% 20%,#2a3f66,#0d1626 70%);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#cover .in{max-width:860px;text-align:center}
+#cover h1{font-family:var(--serif);font-size:clamp(28px,5vw,48px);margin:8px 0 6px;line-height:1.15}
+#cover .eyebrow{color:var(--amber);letter-spacing:3px;font-size:13px;text-transform:uppercase}
+#cover p{color:#c9d3e6;font-size:16px;line-height:1.55}
+#cover .lineup{display:flex;justify-content:center;align-items:flex-end;height:170px;margin:16px 0 6px;gap:0}
+#cover .lineup svg{height:100%;margin:0 -10px}
+#cover .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#cover .btns button{border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700}
+#cover .go{background:var(--amber);color:#1c2433}
+#cover .alt{background:#2a3d60;color:#fff}
+#cover .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:22px;text-align:left}
+#cover .how div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#d6deec}
+#cover .how b{color:#fff;display:block;margin-bottom:2px}
+#cover .fine{font-size:12px;color:#8494b0;margin-top:18px}
+/* widgets */
+.wtitle{font-family:var(--serif);font-size:19px;margin:0 0 10px}
+.wgrid{display:grid;gap:10px}
+.wcard{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;font-size:14px}
+button.wcard:hover{border-color:var(--navy2);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+button.wcard.sel{border-color:var(--amber);box-shadow:0 0 0 3px rgba(242,184,75,.45)}
+.wcard .big{font-size:26px;font-weight:800;color:var(--navy2);line-height:1.1}
+.wcard .lbl{color:var(--muted);font-size:12.5px}
+.wdetail{margin-top:10px;background:#f4efe4;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-height:46px}
+.bar-row{display:grid;grid-template-columns:200px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar-row .tk{position:relative;height:18px;background:#f1eee7;border-radius:4px}
+.bar-row .tk span{position:absolute;top:2px;bottom:2px;border-radius:0 4px 4px 0}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin:4px 0 8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.badge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:700;color:#fff}
+.b-hi{background:var(--hi)}.b-mt{background:#c0612b}.b-md{background:#a86f12}.b-ok{background:var(--lo)}.b-gray{background:#7d8796}
+.tip{position:fixed;pointer-events:none;background:#1c2433;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:6px;z-index:90;display:none;max-width:260px;line-height:1.4}
+@media (max-width:760px){
+  header{gap:5px;padding:7px 8px}
+  header .brand{min-width:0;font-size:14px}
+  .hbtn{padding:6px 7px;font-size:12px}
+  .hbtn .cnt{margin-left:2px;padding:0 4px}
+  #hPeople,#hGloss{display:none}
+  #dlg{padding:10px 12px 8px}
+  #who{flex-wrap:wrap}
+  #who .role{display:none}
+  #pos{visibility:hidden}
+  .ch{max-width:34%}
+  header .brand small{display:none}
+  .hbtn .lb{display:none}
+  #scenetitle{display:none}
+  #timebadge{font-size:12px;max-width:92%}
+  #line{font-size:15.5px}
+  #dlg{min-height:200px}
+  .ch{max-width:30%}
+  .bar-row{grid-template-columns:120px 1fr 56px}
+  #board{inset:46px 2% 2% 2%}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">Berkas Perikatan: RSUD Sanggar Raya<small>Kisah audit interaktif · Prolog, Bab I, dan Bab II</small></div>
+    <button class="hbtn" id="hBab" title="Daftar adegan">☰ <span class="lb">Adegan</span></button>
+    <button class="hbtn" id="hDocs" title="Berkas Perikatan (B)">📁 <span class="lb">Berkas</span><span class="cnt" id="cDocs">0</span></button>
+    <button class="hbtn" id="hFlags" title="Papan Sinyal Risiko (S)">🚩 <span class="lb">Sinyal</span><span class="cnt" id="cFlags">0</span></button>
+    <button class="hbtn" id="hNotes" title="Buku Catatan Pak Resi (C)">📓 <span class="lb">Catatan</span><span class="cnt" id="cNotes">0</span></button>
+    <button class="hbtn" id="hPeople" title="Tokoh">👥 <span class="lb">Tokoh</span></button>
+    <button class="hbtn" id="hGloss" title="Istilah">📖 <span class="lb">Istilah</span></button>
+  </header>
+  <nav id="timeline" aria-label="Lini masa"></nav>
+  <main id="stage">
+    <div id="bg"></div>
+    <div id="timebadge"></div>
+    <div id="scenetitle"></div>
+    <div id="cast"></div>
+    <div id="board"></div>
+  </main>
+  <section id="dlg" aria-live="polite">
+    <div id="who"></div>
+    <div id="line"></div>
+    <div id="ctrl">
+      <button class="nav" id="back">◀ Kembali</button>
+      <span class="sp" id="pos"></span>
+      <button class="nav" id="next">Lanjut ▶<span class="k">spasi</span></button>
+    </div>
+  </section>
+</div>
+<div id="veil"></div>
+<aside class="drawer" id="dr"><h2><span id="drT"></span><button id="drX" aria-label="Tutup">×</button></h2><div class="body" id="drB"></div></aside>
+<div id="modal" role="dialog"><div class="mh"><div style="flex:1"><span id="mK"></span><h3 id="mT"></h3></div><button id="mX">Tutup ✕</button></div><div class="mb" id="mB"></div></div>
+<div id="toast"></div>
+<div class="tip" id="tip"></div>
+<div id="cover"></div>
+
+<script>
+/* Dokumen kasus RSUD Sanggar Raya: angka persis dari buku ajar (ribuan Rupiah bila tidak disebut lain). */
+const B = (...c) => ({ c, b: 1 });           // baris tebal
+const SRC = "Sumber: data kasus RSUD Sanggar Raya (rekaan).";
+const DOCS = {
+  /* ------------------------------------------------------------- PROLOG */
+  memoQR: {
+    ch: "Prolog", kind: "Memo", title: "Memo Penelaahan Mutu", sub: "Dari Pak Tangguh Sang Putro, partner penelaah mutu perikatan",
+    text: [
+      "Hampir semua butir memo sudah dicentang. Satu butir masih bertuliskan tangan Pak Tangguh:",
+      "<blockquote class='hand'>“Kas di bendahara Rp1,4 miliar. Pastikan simpulannya didukung hitungan fisik dan rekening koran, bukan surat pernyataan tanggung jawab mutlak.”</blockquote>"
+    ]
+  },
+  T1: {
+    ch: "Prolog", kind: "Tabel 1", title: "Neraca RSUD Sanggar Raya per 31 Desember", sub: "ribuan Rupiah",
+    cols: ["Pos", "31 Des 2024 (in-house)", "31 Des 2023 (auditan)"],
+    rows: [
+      ["Kas pada BLUD", "1.709.701", "6.580.525"],
+      ["Piutang pelayanan BLUD", "5.723.270", "5.363.236"],
+      ["Penyisihan piutang tidak tertagih", "(29.544)", "(261.563)"],
+      ["Persediaan (obat, BMHP, bahan)", "889.511", "1.727.649"],
+      B("Jumlah aset lancar", "8.292.938", "13.409.847"),
+      ["Tanah", "1.553.027", "1.175.810"],
+      ["Peralatan dan mesin", "90.648.406", "84.395.160"],
+      ["Gedung dan bangunan", "30.390.179", "31.277.651"],
+      ["Jalan, jaringan, dan irigasi", "5.410.486", "5.343.239"],
+      ["Konstruksi dalam pengerjaan", "1.085.148", "889.022"],
+      ["Akumulasi penyusutan", "(92.514.501)", "(78.773.108)"],
+      B("Jumlah aset tetap", "36.572.745", "44.307.774"),
+      ["Kemitraan dengan pihak ketiga (KSO)", "346.531", "346.531"],
+      ["Aset tidak berwujud – neto", "0", "0"],
+      ["Aset lain-lain (aset rusak berat menunggu penghapusan)", "7.917.378", "7.917.378"],
+      B("Jumlah aset lainnya", "8.263.909", "8.263.909"),
+      B("JUMLAH ASET", "53.129.592", "65.981.530"),
+      ["Utang belanja", "7.579.839", "3.882.988"],
+      B("Jumlah kewajiban", "7.579.839", "3.882.988"),
+      ["Ekuitas", "45.549.753", "62.098.542"],
+      B("JUMLAH KEWAJIBAN DAN EKUITAS", "53.129.592", "65.981.530")
+    ], src: SRC
+  },
+  T2: {
+    ch: "Prolog", kind: "Tabel 2", title: "Laporan Operasional (LO) RSUD Sanggar Raya", sub: "ribuan Rupiah",
+    cols: ["Pos", "2024 (in-house)", "2023 (auditan)"],
+    rows: [
+      ["Pendapatan jasa layanan – klaim BPJS Kesehatan", "23.874.152", "26.986.410"],
+      ["Pendapatan jasa layanan – pasien umum dan asuransi lain", "4.213.086", "4.405.612"],
+      ["Pendapatan hasil kerja sama (KSO)", "8.456", "7.276"],
+      ["Pendapatan lainnya", "730.593", "1.647.453"],
+      ["Pendapatan APBD", "1.453.230", "0"],
+      B("Jumlah pendapatan-LO", "30.279.517", "33.046.751"),
+      ["Beban pegawai", "(558.786)", "(47.385)"],
+      ["Beban barang dan jasa (termasuk jasa pelayanan)", "(35.213.604)", "(31.974.884)"],
+      ["Beban penyisihan piutang", "(29.544)", "(261.563)"],
+      ["Beban penyusutan aset tetap", "(10.594.121)", "(10.360.280)"],
+      ["Beban lain-lain", "0", "(47.517)"],
+      B("Jumlah beban", "(46.396.055)", "(42.691.629)"),
+      B("Surplus (defisit) dari kegiatan operasional", "(16.116.538)", "(9.644.878)"),
+      ["Surplus kegiatan non operasional (pemulihan penyisihan)", "261.563", "0"],
+      B("Surplus (defisit) – LO", "(15.854.975)", "(9.644.878)")
+    ], src: SRC
+  },
+  T3: {
+    ch: "Prolog", kind: "Tabel 3", title: "Laporan Realisasi Anggaran (LRA) TA 2024", sub: "in-house; ribuan Rupiah",
+    cols: ["Uraian", "Anggaran 2024", "Realisasi 2024", "% realisasi", "Realisasi 2023"],
+    rows: [
+      ["Pendapatan jasa layanan", "35.500.000", "27.727.204", "78,1%", "30.934.904"],
+      ["Pendapatan hasil kerja sama (KSO)", "12.000", "8.456", "70,5%", "7.276"],
+      ["Pendapatan lainnya", "1.288.000", "730.593", "56,7%", "1.647.453"],
+      ["Pendapatan APBD", "1.500.000", "1.453.230", "96,9%", "0"],
+      B("Jumlah Pendapatan-LRA", "38.300.000", "29.919.483", "78,1%", "32.589.633"),
+      ["Belanja pegawai", "650.000", "558.786", "86,0%", "47.385"],
+      ["Belanja barang dan jasa", "34.150.000", "30.678.615", "89,8%", "32.969.986"],
+      ["Belanja modal", "5.000.000", "3.552.906", "71,1%", "4.218.640"],
+      B("Jumlah Belanja", "39.800.000", "34.790.307", "87,4%", "37.236.011"),
+      B("Surplus (defisit) LRA", "(1.500.000)", "(4.870.824)", "–", "(4.646.378)"),
+      ["Penerimaan pembiayaan: penggunaan sisa lebih pembiayaan anggaran (SiLPA) tahun lalu", "1.500.000", "4.870.824", "–", "4.646.378"],
+      B("SiLPA tahun berjalan", "0", "0", "0,0%", "0")
+    ], src: SRC
+  },
+  T4: {
+    ch: "Prolog", kind: "Tabel 4", title: "Laporan Arus Kas (LAK) TA 2024, Metode Langsung", sub: "in-house; ribuan Rupiah",
+    cols: ["Uraian", "2024", "2023"],
+    rows: [
+      B("Arus kas dari aktivitas operasi", "", ""),
+      ["Penerimaan jasa layanan", "27.727.204", "30.934.904"],
+      ["Penerimaan hasil kerja sama dan pendapatan lainnya", "739.049", "1.654.729"],
+      ["Penerimaan dari APBD", "1.453.230", "0"],
+      ["Pembayaran pegawai", "(558.786)", "(47.385)"],
+      ["Pembayaran barang dan jasa", "(30.678.615)", "(32.969.986)"],
+      B("Arus kas bersih dari aktivitas operasi", "(1.317.918)", "(427.738)"),
+      B("Arus kas dari aktivitas investasi", "", ""),
+      ["Perolehan aset tetap", "(3.552.906)", "(4.218.640)"],
+      B("Arus kas bersih dari aktivitas investasi", "(3.552.906)", "(4.218.640)"),
+      B("Kenaikan (penurunan) bersih kas", "(4.870.824)", "(4.646.378)"),
+      ["Kas pada BLUD awal tahun", "6.580.525", "11.226.903"],
+      B("Kas pada BLUD akhir tahun", "1.709.701", "6.580.525")
+    ], src: SRC
+  },
+  T5: {
+    ch: "Prolog", kind: "Tabel 5", title: "LP-SAL dan LPE TA 2024", sub: "in-house; ribuan Rupiah",
+    cols: ["Uraian", "2024", "2023"],
+    rows: [
+      B("Laporan Perubahan Saldo Anggaran Lebih", "", ""),
+      ["Saldo Anggaran Lebih awal", "6.580.525", "11.226.903"],
+      ["Penggunaan saldo anggaran lebih (SAL) sebagai penerimaan pembiayaan tahun berjalan", "(4.870.824)", "(4.646.378)"],
+      ["SiLPA tahun berjalan", "0", "0"],
+      ["Koreksi kesalahan pembukuan tahun sebelumnya", "0", "0"],
+      B("Saldo Anggaran Lebih akhir", "1.709.701", "6.580.525"),
+      B("Laporan Perubahan Ekuitas", "", ""),
+      ["Ekuitas awal", "62.098.542", "71.743.420"],
+      ["Surplus (defisit) - LO", "(15.854.975)", "(9.644.878)"],
+      ["Koreksi: hibah alat kesehatan 2023 baru tercatat", "3.340.930", "0"],
+      ["Koreksi: pencatatan ganda gedung", "(887.472)", "0"],
+      ["Koreksi: akumulasi penyusutan (masa manfaat)", "(3.147.272)", "0"],
+      B("Ekuitas akhir", "45.549.753", "62.098.542")
+    ], src: SRC
+  },
+  T6: {
+    ch: "Prolog", kind: "Tabel 6", title: "Data Operasional dan Rincian CaLK Pilihan", sub: "in-house; ribuan Rupiah",
+    cols: ["Uraian", "2024", "2023"],
+    rows: [
+      B("Data operasional (CaLK bagian umum)", "", ""),
+      ["Kapasitas tempat tidur (unit)", "160", "160"],
+      ["Bed occupancy rate (BOR)", "61%", "68%"],
+      ["Kunjungan rawat jalan (kunjungan)", "74.210", "81.560"],
+      ["Pasien keluar rawat inap (orang)", "8.940", "9.870"],
+      ["Porsi pasien peserta JKN", "± 85%", "± 84%"],
+      B("Kas pada BLUD", "", ""),
+      ["Kas di rekening giro BLUD", "1.461.402", "6.431.208"],
+      ["Kas di Bendahara Penerimaan", "248.299", "149.317"],
+      B("Jumlah kas pada BLUD", "1.709.701", "6.580.525"),
+      B("Piutang pelayanan BLUD", "", ""),
+      ["Piutang klaim BPJS Kesehatan (sampai 1 tahun)", "5.685.465", "5.325.236"],
+      ["Piutang pasien umum (sampai 1 tahun)", "28.040", "28.400"],
+      ["Piutang pasien umum (>1–2 tahun)", "9.765", "9.600"],
+      B("Jumlah piutang pelayanan", "5.723.270", "5.363.236"),
+      ["Penyisihan piutang tidak tertagih (tarif surat keputusan (SK) Direktur 2021)", "29.544", "261.563"],
+      B("Persediaan BLUD", "", ""),
+      ["Obat-obatan", "598.420", "1.156.203"],
+      ["Bahan medis habis pakai", "233.891", "469.446"],
+      ["Bahan laboratorium dan radiologi", "57.200", "102.000"],
+      B("Jumlah persediaan", "889.511", "1.727.649"),
+      B("Utang belanja", "", ""),
+      ["Utang belanja obat dan BMHP", "6.286.415", "3.120.555"],
+      ["Utang belanja barang dan jasa lainnya", "1.293.424", "762.433"],
+      B("Jumlah utang belanja", "7.579.839", "3.882.988")
+    ], src: SRC
+  },
+  T7: {
+    ch: "Prolog", kind: "Tabel 7", title: "Mutasi Aset Tetap TA 2024", sub: "in-house; ribuan Rupiah",
+    cols: ["Kelompok aset", "Saldo 1 Jan 2024", "Belanja modal", "Koreksi dan hibah (LPE)", "Penyusutan 2024", "Saldo 31 Des 2024"],
+    rows: [
+      ["Tanah", "1.175.810", "377.217", "0", "–", "1.553.027"],
+      ["Peralatan dan mesin", "84.395.160", "2.912.316", "3.340.930", "–", "90.648.406"],
+      ["Gedung dan bangunan", "31.277.651", "0", "(887.472)", "–", "30.390.179"],
+      ["Jalan, jaringan, dan irigasi", "5.343.239", "67.247", "0", "–", "5.410.486"],
+      ["Konstruksi dalam pengerjaan", "889.022", "196.126", "0", "–", "1.085.148"],
+      ["Akumulasi penyusutan", "(78.773.108)", "–", "(3.147.272)", "(10.594.121)", "(92.514.501)"],
+      B("Jumlah aset tetap", "44.307.774", "3.552.906", "(693.814)", "(10.594.121)", "36.572.745")
+    ],
+    notes: ["Koreksi dan hibah dicatat langsung pada ekuitas (Tabel 5): alat kesehatan hibah Dana Alokasi Khusus 2023, pencatatan ganda renovasi gedung 2022, dan penyesuaian masa manfaat alat kesehatan."],
+    src: SRC
+  },
+  T8: {
+    ch: "Prolog", kind: "Tabel 8", title: "Rincian Beban Barang dan Jasa TA 2024", sub: "in-house; ribuan Rupiah",
+    cols: ["Uraian", "2024", "Porsi"],
+    rows: [
+      ["Beban persediaan (obat, BMHP, bahan) terpakai", "14.862.407", "42,2%"],
+      ["Beban jasa pelayanan (jaspel) (diakui saat dibayar)", "6.471.230", "18,4%"],
+      ["Honorarium tenaga kontrak dan dokter mitra", "4.210.300", "12,0%"],
+      ["Jasa kebersihan, keamanan, laundry (alih daya)", "2.318.900", "6,6%"],
+      ["Listrik, air, telepon, internet", "2.140.560", "6,1%"],
+      ["Pemeliharaan gedung dan alat kesehatan", "1.956.880", "5,6%"],
+      ["Makan minum pasien", "1.684.215", "4,8%"],
+      ["Beban barang dan jasa lainnya", "1.569.112", "4,5%"],
+      B("Jumlah beban barang dan jasa (LO)", "35.213.604", "100,0%")
+    ],
+    notes: ["Anggaran pendapatan 2024 menurut Rencana Bisnis dan Anggaran (RBA) Perubahan Rp38,3 miliar, termasuk alokasi APBD Rp1,5 miliar; anggaran pendapatan 2023 Rp34,0 miliar. Data operasional pada Tabel 6 berasal dari bagian umum CaLK. Selisih pembulatan diabaikan."],
+    src: SRC
+  },
+
+  /* ------------------------------------------------------------- BAB I */
+  T9: {
+    ch: "Bab I", kind: "Tabel 9", title: "Asersi di Balik Angka LK RSUD 31 Desember 2023", sub: "ribuan Rupiah",
+    cols: ["Pos", "Saldo 2023", "Pernyataan tersirat manajemen", "Asersi yang paling relevan"],
+    rows: [
+      ["Kas pada BLUD", "6.580.525", "Kas di rekening BLUD dan di bendahara penerimaan benar-benar ada, milik RSUD, tercatat lengkap, dan sudah disetor sesuai ketentuan", "Eksistensi, kelengkapan, pisah batas"],
+      ["Piutang pelayanan BLUD", "5.363.236", "Klaim BPJS dan tagihan pasien sungguh ada dan akan dibayar sebesar nilai yang tercatat", "Eksistensi, penilaian"],
+      ["Persediaan obat, BMHP, dan bahan", "1.727.649", "Obat dan BMHP di gudang dan depo ada, layak pakai, dan dinilai sesuai kebijakan", "Eksistensi, penilaian"],
+      ["Pendapatan jasa layanan (LO)", "31.392.022", "Layanan telah diberikan pada tahun berjalan dan klaimnya layak dibayar", "Keterjadian, akurasi, pisah batas"]
+    ], src: SRC, textcols: [2, 3]
+  },
+  T10: {
+    ch: "Bab I", kind: "Tabel 10", title: "Ringkasan Laporan Auditor Tahun Lalu dan Surat Manajemen 2023",
+    cols: ["Aspek", "Isi"],
+    rows: [
+      ["Opini 2023", "Wajar tanpa modifikasian, tanggal laporan 22 Maret 2024; paragraf penekanan suatu hal atas aset rusak berat Rp7,92 miliar yang direklasifikasi ke aset lain-lain dan menunggu penghapusan"],
+      ["Koreksi audit 2023", "Tambahan penyisihan piutang atas klaim dispute dan koreksi pisah batas pendapatan BPJS Desember (rinciannya disampaikan auditor pendahulu, lihat NHW-03)"],
+      ["Surat manajemen #1", "Piutang BPJS tidak direkonsiliasi rutin dengan berita acara verifikasi; selisih baru dikoreksi saat klaim dibayar"],
+      ["Surat manajemen #2", "Penerimaan kasir sering disetor lebih dari satu hari kerja; rekonsiliasi SIMRS, buku kas umum (BKU), dan rekening koran tidak dilakukan bulanan"],
+      ["Surat manajemen #3", "Jurnal akrual dan neraca disusun di spreadsheet tanpa reviu terdokumentasi; inventarisasi fisik aset terakhir dilakukan 2022"],
+      ["Tindak lanjut", "Manajemen menyatakan #1 dan #3 “dalam proses”; #2 “sudah diperbaiki”. LHP BPK atas LKPD 2023 mencatat tindak lanjut rekomendasi RSUD baru sekitar 40% tuntas"]
+    ], src: SRC, textcols: [1]
+  },
+  T11: {
+    ch: "Bab I", kind: "Tabel 11", title: "Hasil Penelusuran Reputasi dan Kuesioner PMPJ", sub: "KKA A.110.2",
+    cols: ["Faktor", "Temuan", "Penilaian tim"],
+    rows: [
+      ["Pemberitaan negatif", "Berita Mei 2024: bendahara penerimaan dibebastugaskan, Inspektorat memeriksa selisih setoran; tidak ada berita tentang direksi", "Indikasi penyalahgunaan aset pada tingkat pelaksana; perlu didalami, bukan otomatis menolak"],
+      ["Litigasi dan pengaduan", "Gugatan perdata distributor obat atas keterlambatan pembayaran (Rp1,1 miliar); satu pengaduan layanan ke Ombudsman", "Perlu evaluasi kontinjensi dan tekanan likuiditas"],
+      ["Pihak yang menunjuk", "Pemerintah Kabupaten Sanggar Raya melalui Peraturan Bupati; kontrak ditandatangani PPK BLUD atas nama Direktur", "Pengendali dapat diidentifikasi; kewenangan penandatangan diverifikasi"],
+      ["Politically Exposed Person", "Direktur adalah pejabat struktural ASN; Ketua Dewan Pengawas adalah Sekretaris Daerah", "Memenuhi kriteria politically exposed person (PEP); perlu uji tuntas lanjut"],
+      ["Jenis kegiatan", "Layanan kesehatan dengan penerimaan tunai di kasir dan IGD 24 jam; dana publik", "Sedang: penerimaan tunai dan pengelolaan dana publik"],
+      ["Sanction list", "Tidak ada nama pengelola atau Dewan Pengawas dalam daftar terduga teroris dan pendanaan proliferasi", "Rendah"]
+    ], src: SRC, textcols: [1, 2]
+  },
+  NHW01: {
+    ch: "Bab I", kind: "Notulen", title: "Notulen Hasil Wawancara: Pemahaman Awal Calon Klien dan Integritas Pengelola",
+    meta: [["Nomor", "NHW-01/RSUD-SR/VII/2024"], ["Tanggal", "16 Juli 2024, 10.00–11.45 Waktu Indonesia Barat (WIB), Ruang Rapat Direksi RSUD Sanggar Raya"],
+      ["Pihak RSUD", "Dedi Kurniawan (Wakil Direktur Umum dan Keuangan); Maria Sinaga (Kepala Bagian Keuangan dan Akuntansi)"],
+      ["Pihak KAP", "Pak Resi Ariyasa Qadri (Partner); Pak Ceng Kodir (Manajer); Pak Apryogi Hardoko (Senior); Nadia Putri (Junior, notulis)"],
+      ["Perihal", "Alasan penggantian auditor, kondisi keuangan, isu akuntansi signifikan, dan rencana pelaporan"]],
+    bullets: [
+      "Penggantian auditor merupakan keputusan Dewan Pengawas setelah KAP pendahulu mengaudit lima tahun berturut-turut; tidak ada perselisihan pendapat dengan KAP Srikandi, Nakula & Rekan.",
+      "Direktur menargetkan RSUD mandiri tanpa tambahan subsidi APBD mulai 2024. Remunerasi pejabat pengelola BLUD dikaitkan dengan capaian pendapatan. Ditanya bagaimana bila target tidak tercapai, Wakil Direktur menjawab, “Pak Direktur tidak suka mendengar kata subsidi.”",
+      "Pada Mei 2024 bendahara penerimaan diganti. Ada “selisih setoran” Januari–April 2024 yang sedang ditangani Inspektorat; nilainya disebut “belum final”.",
+      "Kas BLUD per 30 Juni 2024 tinggal sekitar Rp1,8 miliar; beberapa tagihan distributor obat sudah lewat 60 hari.",
+      "Laporan auditor diminta terbit paling lambat 21 Maret 2025 karena LKPD harus disampaikan kepada BPK pada akhir Maret.",
+      "Ketua Dewan Pengawas adalah Sekretaris Daerah; salah satu anggotanya adalah Kepala Badan Pengelolaan Keuangan dan Aset Daerah (BPKAD)."
+    ],
+    foot: "Notulis: Nadia Putri  •  Direviu: Pak Apryogi Hardoko"
+  },
+  MHE02: {
+    ch: "Bab I", kind: "Memo", title: "Memo Hasil Evaluasi: Ancaman Independensi Perikatan RSUD Sanggar Raya",
+    meta: [["Nomor", "MHE-02/RSUD-SR/VII/2024"], ["Kepada", "Pak Resi Ariyasa Qadri, Partner"], ["Dari", "Pak Ceng Kodir, Manajer Audit"], ["Tanggal", "17 Juli 2024"]],
+    bullets: [
+      "<b>Jasa SOP akuntansi dan perhitungan ulang jasa pelayanan.</b> Menimbulkan ancaman reviu diri karena beban jasa pelayanan dan kebijakan akuntansinya akan diaudit oleh kantor yang ikut menghitung dan merancangnya. RSUD bukan entitas kepentingan publik, sehingga jasa nonasurans tidak otomatis dilarang, tetapi menghitung angka yang akan diaudit berarti mengambil alih tanggung jawab manajemen.",
+      "<b>Riwayat magang auditor junior di BPKAD.</b> Magang menyangkut konsolidasi LKPD 2022, di luar periode yang diaudit dan bukan pada RSUD. Ancaman kedekatan rendah.",
+      "<b>Kakak kandung auditor junior bekerja sebagai perawat RSUD.</b> Posisinya tidak berpengaruh atas pelaporan keuangan, tetapi ia menerima jasa pelayanan yang akan diaudit."
+    ],
+    after: "<b>Simpulan:</b> perikatan dapat diterima dengan syarat komponen perhitungan jasa pelayanan dihentikan dan pengamanan pada Tabel 12 diterapkan.",
+    foot: "Dibuat: Pak Ceng Kodir  •  Disetujui: Pak Resi Ariyasa Qadri"
+  },
+  T12: {
+    ch: "Bab I", kind: "Tabel 12", title: "Evaluasi Ancaman Independensi", sub: "KKA A.110.3A",
+    cols: ["Situasi", "Jenis ancaman", "Tingkat ancaman", "Pengamanan", "Ancaman setelah pengamanan"],
+    rows: [
+      ["Jasa SOP akuntansi dan perhitungan ulang jasa pelayanan", "Reviu diri; kepentingan pribadi (imbalan Rp95 juta)", "Tinggi", "Komponen perhitungan jasa pelayanan dihentikan sebelum surat perikatan ditandatangani; SOP diselesaikan tim terpisah dan disahkan manajemen; dikomunikasikan kepada Dewan Pengawas", "Dapat diterima"],
+      ["Riwayat magang auditor junior di BPKAD", "Kedekatan", "Rendah", "Pernyataan tertulis; tidak menangani akun yang terkait konsolidasi LKPD", "Dapat diterima"],
+      ["Kakak kandung auditor junior bekerja sebagai perawat RSUD", "Kedekatan; kepentingan pribadi tidak langsung", "Rendah–sedang", "Tidak menguji jasa pelayanan dan beban pegawai; pekerjaannya direviu senior", "Dapat diterima"]
+    ], src: SRC, textcols: [0, 1, 2, 3, 4]
+  },
+  NHW03: {
+    ch: "Bab I", kind: "Notulen", title: "Notulen Hasil Wawancara: Komunikasi dengan Auditor Pendahulu",
+    meta: [["Nomor", "NHW-03/RSUD-SR/VII/2024"], ["Tanggal", "18 Juli 2024, 14.00–15.30 WIB"],
+      ["Pihak", "Ibu Laksmi Srikandi (Partner KAP Srikandi, Nakula & Rekan); Pak Resi Ariyasa Qadri; Pak Ceng Kodir; Dimas Arya (notulis)"],
+      ["Perihal", "Informasi yang relevan untuk keputusan penerimaan perikatan dan saldo awal (Kode Etik Seksi 320, SA 300, SA 510)"]],
+    bullets: [
+      "Tidak ada ketidaksepakatan dengan manajemen mengenai penerapan SAP atau lingkup audit. Tidak ada indikasi pelanggaran hukum yang diketahui sampai tanggal laporan 2023.",
+      "Pada 2023 terdapat dua koreksi audit yang disetujui: tambahan penyisihan atas klaim BPJS berstatus <i>dispute</i> (Rp233,8 juta) dan pisah batas pendapatan BPJS Desember (Rp412 juta). Satu salah saji tidak dikoreksi karena di bawah materialitas: selisih setoran kasir Rp41 juta.",
+      "Berita acara hasil verifikasi BPJS dan rekap pembayaran sering terlambat diserahkan; perlu permintaan data sejak interim.",
+      "KAP pendahulu bersedia memberi akses ke KKA saldo awal: lead schedule, rekap piutang BPJS per bulan pelayanan, berita acara stok opname Desember 2023, serta daftar aset tetap dan aset rusak berat.",
+      "Imbalan jasa audit 2023 sebesar Rp185 juta sudah lunas."
+    ],
+    foot: "Notulis: Dimas Arya  •  Direviu: Pak Ceng Kodir"
+  },
+  T13: {
+    ch: "Bab I", kind: "Tabel 13", title: "Rencana Personel dan Ketersediaan Jam", sub: "Juli 2024–Maret 2025",
+    cols: ["Personel", "Peran", "Pengalaman sektor publik dan rumah sakit", "Jam dibutuhkan", "Jam tersedia"],
+    rows: [
+      ["Pak Resi Ariyasa Qadri", "Partner penanggung jawab", "2 audit BUMN; belum pernah BLUD", "40", "50"],
+      ["Partner penelaah mutu (belum ditunjuk)", "Penelaah mutu", "—", "8", "12"],
+      ["Pak Ceng Kodir", "Manajer", "1 audit yayasan rumah sakit swasta", "90", "60"],
+      ["Pak Apryogi Hardoko", "Senior", "Belum ada (SAP dan JKN)", "190", "200"],
+      ["3 auditor junior", "Pelaksana", "Mata kuliah akuntansi pemerintahan", "220", "240"],
+      ["Pak Reza Darmawan dan 1 staf TI", "Auditor TI", "Sistem korporasi; belum SIMRS", "52", "24"],
+      ["Pakar koding klinis eksternal", "Pakar auditor", "Kode diagnosis dan tindakan, INA-CBG", "Kontrak", "Tersedia"],
+      B("Jumlah", "", "", "600", "586")
+    ], src: SRC, textcols: [1, 2]
+  },
+  T14: {
+    ch: "Bab I", kind: "Tabel 14", title: "Simulasi Imbalan Jasa dan Jam", sub: "ribuan Rupiah",
+    cols: ["Tingkat", "Tarif per jam (Rp ribu)", "Jam rencana", "Imbalan rencana", "Jam bila HPS Rp185 juta*", "Imbalan bila HPS Rp185 juta"],
+    rows: [
+      ["Partner (2)", "1.000", "48", "48.000", "48", "48.000"],
+      ["Manajer (2)", "500", "90", "45.000", "80", "40.000"],
+      ["Senior", "300", "190", "57.000", "160", "48.000"],
+      ["Junior dan TI", "175", "272", "47.600", "230", "40.250"],
+      ["Biaya perjalanan dan akomodasi", "–", "–", "22.400", "–", "8.750"],
+      B("Jumlah", "", "600", "220.000", "518", "185.000")
+    ],
+    notes: ["* Pemangkasan jam tetap mengenai penghitungan kas mendadak dan observasi depo farmasi; biaya perjalanan turun karena kunjungan lapangan dikurangi."],
+    src: SRC
+  },
+  T15: {
+    ch: "Bab I", kind: "Tabel 15", title: "Matriks Penilaian Risiko Perikatan RSUD Sanggar Raya", sub: "KKA A.110; skor 1–5 per faktor, total di atas 40 memerlukan persetujuan Komite Penerimaan Klien",
+    cols: ["Faktor", "Bukti utama", "Skor", "Alasan"],
+    rows: [
+      ["Integritas pengelola", "NHW-01, penelusuran media", "3", "Selisih setoran di tingkat bendahara; belum ada indikasi pada pimpinan; ada insentif target kemandirian"],
+      ["Kondisi keuangan klien", "LK 2023, kas Juni 2024", "4", "Kas turun dua tahun berturut-turut; utang obat lewat jatuh tempo"],
+      ["Kompleksitas transaksi", "Model layanan, CaLK", "3", "Klaim INA-CBG, KSO, dua basis pelaporan (kas dan akrual)"],
+      ["Kepentingan publik", "Status BLUD, konsolidasi LKPD", "3", "Dana publik dan pengguna di DPRD dan BPK; bukan emiten"],
+      ["Kualitas pengendalian", "Surat manajemen 2023, LHP BPK", "4", "Temuan berulang; tindak lanjut baru 40%"],
+      ["Perubahan personel dan sistem", "Penggantian bendahara Mei 2024", "3", "Jurnal akrual di spreadsheet; bendahara baru"],
+      ["Tekanan waktu pelaporan", "Permintaan LAI 21 Maret", "3", "Pengesahan pendapatan triwulan IV sering terlambat"],
+      ["PMPJ", "Tabel 11", "3", "PEP dan penerimaan tunai"],
+      ["Independensi", "MHE-02, Tabel 12", "3", "Jasa perhitungan jasa pelayanan berjalan"],
+      ["Perikatan tahun pertama", "NHW-03", "3", "Saldo awal belum diaudit oleh KAP GAR"],
+      B("Total skor", "", "32", "Risiko perikatan tinggi tetapi dapat dikelola")
+    ], src: SRC, textcols: [1, 3]
+  },
+  T16: {
+    ch: "Bab I", kind: "Tabel 16", title: "Butir Kunci Surat Perikatan", sub: "KKA A.130",
+    cols: ["Butir", "Isi"],
+    rows: [
+      ["Tujuan dan lingkup", "Audit atas laporan keuangan BLUD RSUD Sanggar Raya tahun anggaran yang berakhir 31 Desember 2024 (LRA, LP-SAL, Neraca, LO, LAK, LPE, dan CaLK) berdasarkan Standar Audit Institut Akuntan Publik Indonesia (IAPI)"],
+      ["Tanggung jawab manajemen", "Penyusunan LK sesuai SAP berbasis akrual dan Perkada kebijakan akuntansi, pengendalian internal, akses tak terbatas ke informasi dan personel, representasi tertulis"],
+      ["Dasar penugasan dan pengguna", "Pemeriksa eksternal BLUD menurut Pasal 99 Permendagri 79/2018 jo. Perbup tata kelola BLUD; laporan untuk Direktur, Dewan Pengawas, Bupati, dan bahan konsolidasi LKPD; tidak menggantikan pemeriksaan BPK"],
+      ["Jadwal", "Interim: Okt–Nov 2024; penghitungan kas dan observasi stok opname: 31 Des 2024; lapangan akhir: 13 Jan–28 Feb 2025; LAI paling lambat 21 Mar 2025"],
+      ["Imbalan jasa dan penandatangan", "Rp220 juta (belum termasuk PPN); Direktur RSUD Sanggar Raya dan Pak Resi Ariyasa Qadri selaku partner"]
+    ], src: SRC, textcols: [1]
+  },
+  T17: {
+    ch: "Bab I", kind: "Tabel 17", title: "Peta Keterkaitan Audit RSUD: Tahap–SA–KKA–Tools",
+    cols: ["Tahap", "Aktivitas pada audit RSUD", "SA utama", "Indeks KKA", "Tools"],
+    rows: [
+      ["A1", "Penerimaan klien, PMPJ, independensi, auditor pendahulu, sumber daya, imbalan jasa, surat perikatan", "SA 200, 210, 220, 230, 300, 510; Kode Etik", "A.110–A.170", "ATLAS, Excel"],
+      ["A2", "Materialitas dan prosedur analitis awal atas LK in-house", "SA 320, 520, 315", "A.210, A.220", "Excel: rumus, Pivot Table"],
+      ["A2", "Pemahaman entitas dan lingkungan: layanan, klaim BPJS, farmasi", "SA 315", "A.230", "Excel, ATLAS"],
+      ["A2", "Risiko kecurangan dan JET atas jurnal akrual dan BKU", "SA 240, 315, 330", "KKA JET, mendukung A.260", "Excel: Filter, Pivot Table"],
+      ["A2", "Inherent risk, pengendalian SIMRS dan kas, RoMM, TCWG (Dewan Pengawas)", "SA 315, 330, 530, 260, 265, 610", "A.240–A.270", "ATLAS, Excel"],
+      ["B", "Pengujian substantif kas, piutang, pendapatan, persediaan, beban", "SA 330, 500, 501, 505, 520, 530, 540", "Program audit, lead dan supporting schedule", "Excel: SUMIFS, lookup"],
+      ["B", "Prosedur penyelesaian audit", "SA 540, 550, 560, 570, 580, 620", "B.210–B.280", "ATLAS"],
+      ["C", "Reviu pengungkapan, evaluasi bukti, LAI, LK audited", "SA 230, 450, 700, 705, 706", "C.400, C.510, C.520", "ATLAS, Excel"]
+    ], src: SRC, textcols: [1, 2, 3, 4]
+  },
+  T18: {
+    ch: "Bab I", kind: "Tabel 18", title: "Rencana Peran TABK pada Audit RSUD",
+    cols: ["Tahap", "Penggunaan TABK pada RSUD", "Peran"],
+    rows: [
+      ["A1", "Daftar periksa independensi, alokasi jam jasa, templat surat perikatan di ATLAS", "Sedang"],
+      ["A2", "Materialitas dan rasio dengan rumus; JET seluruh jurnal akrual dan BKU 2024; tren pendapatan bulanan per penjamin", "Tinggi"],
+      ["B", "Rekonsiliasi tiga arah SIMRS–BKU–rekening koran; rekonsiliasi E-Klaim–berita acara verifikasi BPJS–kartu piutang; umur piutang; perhitungan ulang jasa pelayanan; hasil stok opname terhadap SIMRS dan tanggal kedaluwarsa", "Sangat tinggi"],
+      ["C", "Rekap salah saji, analitis akhir, daftar periksa pengungkapan PSAP 13, konsistensi antartujuh laporan", "Tinggi"]
+    ], src: SRC, textcols: [1, 2]
+  },
+  T21: {
+    ch: "Bab II", kind: "Tabel 21", title: "Kebijakan Materialitas KAP GAR", sub: "Pedoman Audit KAP GAR (rekaan)",
+    cols: ["No", "Unsur", "Kebijakan", "Dasar"],
+    rows: [
+      ["1", "Tolok ukur dan rentang persentase", "Laba sebelum pajak 3%–7% (entitas berorientasi laba dengan laba stabil); pendapatan 1%–3%; total aset 1%–3% (jasa keuangan, penyimpan aset publik); ekuitas 3%–5%; total belanja atau biaya 1%–2% (entitas sektor publik yang kinerjanya diukur dari penyerapan anggaran)", "SA 320 A4–A10"],
+      ["2", "Posisi persentase dalam rentang", "Mulai dari batas bawah untuk entitas sektor publik, perikatan tahun pertama, atau entitas dengan indikasi kecurangan; naik dari batas bawah hanya bila risiko perikatan rendah dan alasannya didokumentasikan", "SA 320 A6–A8"],
+      ["3", "Pembulatan", "Hasil perhitungan dibulatkan ke bawah ke Rp1 juta terdekat", "Kebijakan kantor"],
+      ["4", "Materialitas pelaksanaan (PM)", "50%–75% dari materialitas keseluruhan: 50%–60% bila risiko tinggi (perikatan tahun pertama, temuan berulang, kelemahan pengendalian), 61%–70% bila sedang, 71%–75% bila rendah", "SA 320 par. 11, A13"],
+      ["5", "Batas salah saji yang jelas tidak material", "5% dari materialitas keseluruhan", "SA 450 A2"],
+      ["6", "Materialitas spesifik", "Dipertimbangkan untuk remunerasi manajemen, transaksi pihak berelasi, dan pengungkapan yang disorot regulator atau DPRD", "SA 320 par. 10, A11–A12"],
+      ["7", "Revisi dan persetujuan", "Dievaluasi ulang setelah koreksi audit dan sebelum opini; setiap penetapan dan revisi disetujui partner pada A.210", "SA 320 par. 12–14"]
+    ], src: "Sumber: Pedoman Audit KAP GAR (rekaan).", textcols: [1, 2, 3]
+  },
+  T22: {
+    ch: "Bab II", kind: "Tabel 22", title: "Kebijakan Prosedur Analitis Awal KAP GAR", sub: "Pedoman Audit KAP GAR (rekaan)",
+    cols: ["No", "Unsur", "Kebijakan", "Dasar"],
+    rows: [
+      ["1", "Data yang dianalisis", "Laporan keuangan tahun berjalan (in-house) dibandingkan dengan laporan auditan tahun lalu, serta anggaran bila tersedia; kelengkapan data diuji lebih dulu", "SA 315 A29"],
+      ["2", "Analisis perbandingan antarperiode", "Fluktuasi tidak wajar bila perubahan ≥ PM dan ≥ 20%; akun yang bergerak berlawanan arah dengan akun terkaitnya tetap ditandai walaupun di bawah ambang", "SA 315 A27"],
+      ["3", "Analisis vertikal", "Pos Neraca terhadap total aset, pos LO terhadap total pendapatan-LO; perubahan porsi ≥ 2 poin persentase diberi catatan", "SA 315 A27–A28"],
+      ["4", "Analisis rasio", "Minimal lima rasio yang mencakup likuiditas, aktivitas, solvabilitas, dan kinerja; untuk BLUD ditambah rasio kemandirian dan realisasi pendapatan terhadap anggaran", "SA 315 A28"],
+      ["5", "Pemetaan akun material", "Saldo ≥ PM digolongkan material; akun di bawah PM tetap dinilai secara kualitatif", "SA 320 par. 11"],
+      ["6", "Tindak lanjut", "Setiap fluktuasi tidak wajar diberi dugaan penyebab dan asersi terdampak, lalu dibawa ke inkuiri manajemen", "SA 315 par. 14"],
+      ["7", "Dokumentasi", "Rumus dan referensi sel, sumber data, tickmark, penyusun, penelaah, dan simpulan; indeks A.220.1 untuk perbandingan dan vertikal, A.220.2 untuk rasio", "SA 230; SA 315 A31"]
+    ], src: "Sumber: Pedoman Audit KAP GAR (rekaan).", textcols: [1, 2, 3]
+  },
+
+  /* ------------------------------------------------------------- BAB II */
+  T25: {
+    ch: "Bab II", kind: "Tabel 25", title: "Uji Kelengkapan Data LK In-House 2024", sub: "ribuan Rupiah",
+    cols: ["No", "Uji", "Selisih", "Tickmark dan keterangan"],
+    rows: [
+      ["1", "Neraca saldo seimbang: mutasi debit sama dengan mutasi kredit (Rp153,43 miliar)", "0", "Σ dijumlah ulang dari buku besar"],
+      ["2", "Saldo akhir 45 akun neraca saldo sama dengan Neraca dan LO in-house", "0", "✓ cocok ke Tabel 1 dan Tabel 2"],
+      ["3", "Total aset sama dengan kewajiban ditambah ekuitas (53.129.592)", "0", "Σ Neraca seimbang"],
+      ["4", "Defisit LO sama dengan baris defisit di LPE (15.854.975)", "0", "✓ LO dan LPE konsisten"],
+      ["5", "Ekuitas akhir LPE sama dengan ekuitas di Neraca (45.549.753)", "0", "✓ LPE dan Neraca konsisten"],
+      ["6", "Kas akhir LAK sama dengan kas di Neraca (1.709.701)", "0", "✓ LAK dan Neraca konsisten"],
+      ["7", "Pendapatan jasa layanan LO dikurangi LRA sama dengan kenaikan piutang bruto (360.034)", "0", "! selisih basis kas dan akrual seluruhnya bergantung pada piutang"]
+    ], src: "Sumber: Tabel 1 sampai Tabel 8 (Prolog), diolah penulis.", textcols: [1, 3]
+  },
+  T26: {
+    ch: "Bab II", kind: "Tabel 26", title: "Acuan Tolok Ukur Materialitas menurut Jenis Entitas",
+    cols: ["Jenis entitas", "Tolok ukur lazim", "Rentang %", "Alasan"],
+    rows: [
+      ["Berorientasi laba, laba stabil (misalnya bank)", "Laba sebelum pajak; total aset", "3%–7%; 1%–3%", "Kinerja dinilai dari laba"],
+      ["Merugi atau laba berfluktuasi (misalnya emiten dagang)", "Pendapatan; ekuitas", "1%–3%; 3%–5%", "Laba tidak stabil (A5)"],
+      ["Sektor publik nirlaba (yayasan, BLUD)", "Total biaya atau belanja; total aset", "1%–2%; 1%–3%", "Penyerapan anggaran (A10)"]
+    ], src: "Sumber: SA 320 paragraf A4–A10; Kebijakan Materialitas KAP GAR.", textcols: [0, 1, 2, 3]
+  },
+  T27: {
+    ch: "Bab II", kind: "Tabel 27", title: "Kandidat Tolok Ukur Materialitas Keseluruhan RSUD", sub: "ribuan Rupiah",
+    cols: ["Tolok ukur", "Nilai 2024", "Rentang", "%", "Materialitas", "Catatan tim"],
+    rows: [
+      ["Total belanja LRA", "34.790.307", "1%–2%", "1%", "347.000", "Mencerminkan penyerapan anggaran yang dipantau Dewan Pengawas dan DPRD"],
+      ["Total pendapatan-LO", "30.279.517", "1%–3%", "1%", "302.000", "Turun 8,4%; sebagian diakui saat klaim diajukan"],
+      ["Total aset", "53.129.592", "1%–3%", "1%", "531.000", "Memuat aset rusak berat Rp7,92 miliar yang tidak lagi dipakai"],
+      ["Surplus (defisit) LO", "(15.854.975)", "–", "–", "–", "Tidak layak: defisit dan berfluktuasi"]
+    ], src: "Sumber: Tabel 1 sampai Tabel 8 (Prolog), diolah penulis.", textcols: [5]
+  },
+  T28: {
+    ch: "Bab II", kind: "Tabel 28", title: "Faktor Risiko yang Memengaruhi Materialitas Pelaksanaan",
+    cols: ["No", "Faktor dari Bab I", "Sumber", "Pengaruh pada persentase PM"],
+    rows: [
+      ["1", "Perikatan tahun pertama; saldo awal belum diaudit KAP GAR", "NHW-03; Tabel 15", "Menurunkan"],
+      ["2", "Temuan surat manajemen berulang; tindak lanjut rekomendasi baru sekitar 40%", "Tabel 10", "Menurunkan"],
+      ["3", "Selisih setoran dan pergantian bendahara penerimaan", "NHW-01; Tabel 11", "Menurunkan"],
+      ["4", "Target kemandirian dan remunerasi berbasis pendapatan", "NHW-01", "Menurunkan"],
+      ["5", "Jurnal akrual dan neraca disusun di spreadsheet tanpa reviu terdokumentasi", "Tabel 10; Tabel 15", "Menurunkan"]
+    ], src: "Sumber: Bab I (Tabel 10, 11, dan 15; NHW-01 dan NHW-03), diolah penulis.", textcols: [1, 2, 3]
+  },
+  A210: {
+    ch: "Bab II", kind: "Keputusan", title: "Keputusan Pak Resi, Dicatat pada A.210",
+    bullets: [
+      "<b>Materialitas keseluruhan:</b> 1% dari total belanja LRA Rp34,79 miliar, dibulatkan ke bawah menjadi Rp347 juta.",
+      "<b>Materialitas pelaksanaan:</b> 60% dari materialitas keseluruhan, yaitu Rp208,2 juta, karena lima faktor risiko pada Tabel 28.",
+      "<b>Batas jelas tidak material:</b> 5% dari materialitas keseluruhan, yaitu Rp17,35 juta.",
+      "<b>Materialitas spesifik:</b> pengungkapan remunerasi pejabat pengelola dan Dewan Pengawas BLUD.",
+      "<b>Revisi:</b> dievaluasi ulang bila angka akhir berbeda substansial, misalnya setelah koreksi audit (SA 320 paragraf 12–13 dan A14)."
+    ]
+  },
+  T29: {
+    ch: "Bab II", kind: "Tabel 29", title: "Perbandingan Materialitas dari Tiga Tolok Ukur", sub: "ribuan Rupiah",
+    cols: ["Tolok ukur", "Materialitas keseluruhan", "Materialitas pelaksanaan"],
+    rows: [
+      B("Total belanja LRA (dipilih)", "347.000", "208.200"),
+      ["Total pendapatan-LO", "302.000", "181.200"],
+      ["Total aset", "531.000", "318.600"]
+    ], src: "Sumber: Tabel 1 sampai Tabel 8 (Prolog), diolah penulis."
+  },
+  T30: {
+    ch: "Bab II", kind: "Tabel 30", title: "Analisis Perbandingan Akun Terpilih 2024 terhadap 2023", sub: "ribuan Rupiah",
+    cols: ["Akun", "2024", "2023", "Perubahan", "%", "Penjelasan awal"],
+    rows: [
+      ["Kas pada BLUD", "1.709.701", "6.580.525", "(4.870.824)", "(74,0%)", "Turun dua tahun berturut-turut; selisih setoran dan bendahara baru"],
+      ["Piutang pelayanan BLUD", "5.723.270", "5.363.236", "360.034", "6,7%", "Naik saat pendapatan turun; arah berlawanan"],
+      ["Penyisihan piutang", "(29.544)", "(261.563)", "232.019", "(88,7%)", "Turun hampir 90% walaupun piutang naik"],
+      ["Persediaan BLUD", "889.511", "1.727.649", "(838.138)", "(48,5%)", "Stok turun hampir separuh"],
+      ["Utang belanja", "7.579.839", "3.882.988", "3.696.851", "95,2%", "Hampir dua kali lipat; tagihan distributor lewat 60 hari"],
+      ["Pendapatan jasa layanan", "28.087.238", "31.392.022", "(3.304.784)", "(10,5%)", "Turun, padahal diakui saat klaim diajukan"],
+      ["Pendapatan APBD", "1.453.230", "0", "1.453.230", "baru", "Bertentangan dengan janji tanpa subsidi"],
+      ["Beban pegawai", "558.786", "47.385", "511.401", "1.079,2%", "Naik sangat besar dari basis kecil"],
+      ["Surplus (defisit) LO", "(15.854.975)", "(9.644.878)", "(6.210.097)", "(64,4%)", "Defisit memburuk"]
+    ], src: "Sumber: Tabel 1 sampai Tabel 8 (Prolog), diolah penulis.", textcols: [5]
+  },
+  T31: {
+    ch: "Bab II", kind: "Tabel 31", title: "Analisis Vertikal Pos Terpilih",
+    cols: ["Pos", "2024", "2023", "Perubahan (poin)", "Catatan"],
+    rows: [
+      ["Kas pada BLUD terhadap total aset", "3,2%", "10,0%", "(6,8)", "Porsi kas tinggal sekitar 3% aset"],
+      ["Piutang pelayanan terhadap total aset", "10,8%", "8,1%", "2,6", "Aset bergeser dari kas ke piutang"],
+      ["Aset rusak berat terhadap total aset", "14,9%", "12,0%", "2,9", "Sekitar 15% aset tidak lagi dipakai"],
+      ["Utang belanja terhadap total aset", "14,3%", "5,9%", "8,4", "Porsi kewajiban naik tajam"],
+      ["Klaim BPJS terhadap pendapatan-LO", "78,8%", "81,7%", "(2,8)", "Ketergantungan pada klaim tetap tinggi"],
+      ["Pendapatan APBD terhadap pendapatan-LO", "4,8%", "0,0%", "4,8", "Sumber pendanaan baru"],
+      ["Beban barang dan jasa terhadap pendapatan-LO", "116,3%", "96,8%", "19,5", "Satu pos beban melampaui seluruh pendapatan"],
+      ["Defisit LO terhadap pendapatan-LO", "(52,4%)", "(29,2%)", "(23,2)", "Defisit lebih dari separuh pendapatan"]
+    ], src: "Sumber: Tabel 1 sampai Tabel 8 (Prolog), diolah penulis.", textcols: [4]
+  },
+  T32: {
+    ch: "Bab II", kind: "Tabel 32", title: "Analisis Rasio Keuangan RSUD Sanggar Raya",
+    cols: ["Kelompok", "Rasio", "2024", "2023", "Interpretasi"],
+    rows: [
+      ["Likuiditas", "Rasio lancar (kali)", "1,09", "3,45", "Kemampuan membayar tagihan jangka pendek melemah"],
+      ["Likuiditas", "Rasio kas (kali)", "0,23", "1,69", "Kas hanya menutup seperempat utang belanja"],
+      ["Aktivitas", "Hari piutang", "74,4", "62,4", "Penagihan melambat sekitar 12 hari"],
+      ["Aktivitas", "Hari persediaan", "9,2", "19,7", "Stok obat menipis tajam"],
+      ["Aktivitas", "Penyisihan terhadap piutang", "0,5%", "4,9%", "Cakupan penyisihan turun saat piutang menua"],
+      ["Solvabilitas", "Kewajiban terhadap ekuitas (kali)", "0,17", "0,06", "Ketergantungan pada utang naik hampir tiga kali"],
+      ["Kinerja", "Margin surplus (defisit) LO", "(52,4%)", "(29,2%)", "Defisit melebar"],
+      ["Kinerja", "Rasio kemandirian BLUD", "81,8%", "87,5%", "Target tanpa subsidi APBD tidak tercapai"],
+      ["Kinerja", "Realisasi pendapatan terhadap anggaran", "78,1%", "95,9%", "Realisasi jauh di bawah RBA"]
+    ], src: "Sumber: Tabel 1 sampai Tabel 8 (Prolog), diolah penulis.", textcols: [0, 1, 4]
+  },
+  T33: {
+    ch: "Bab II", kind: "Tabel 33", title: "Pemetaan Akun Material terhadap PM Rp208,2 Juta", sub: "ribuan Rupiah",
+    cols: ["Akun", "Saldo 2024", "Material?", "Asersi relevan awal"],
+    rows: [
+      ["Kas pada BLUD", "1.709.701", "Material", "Eksistensi, kelengkapan, pisah batas"],
+      ["Piutang pelayanan BLUD", "5.723.270", "Material", "Eksistensi, penilaian"],
+      ["Penyisihan piutang tidak tertagih", "(29.544)", "Tidak; diuji bersama piutang", "Penilaian"],
+      ["Persediaan obat, BMHP, dan bahan", "889.511", "Material", "Eksistensi, penilaian"],
+      ["Aset tetap (lima kelompok) dan akumulasi penyusutan", "36.572.745", "Material", "Eksistensi, penilaian"],
+      ["Aset lain-lain (aset rusak berat)", "7.917.378", "Material", "Penilaian, penyajian"],
+      ["Utang belanja", "7.579.839", "Material", "Kelengkapan, pisah batas"],
+      ["Pendapatan jasa layanan – klaim BPJS", "23.874.152", "Material", "Keterjadian, akurasi, pisah batas"],
+      ["Pendapatan APBD", "1.453.230", "Material", "Klasifikasi, penyajian"],
+      ["Beban barang dan jasa", "35.213.604", "Material", "Keterjadian, kelengkapan, klasifikasi"],
+      ["Beban penyisihan piutang", "29.544", "Tidak; diuji bersama piutang", "–"],
+      ["Surplus nonoperasional – pemulihan penyisihan 2023", "261.563", "Material", "Klasifikasi, penyajian"]
+    ], src: "Sumber: Tabel 1 sampai Tabel 8 (Prolog), diolah penulis.", textcols: [2, 3]
+  },
+  T34: {
+    ch: "Bab II", kind: "Tabel 34", title: "Daftar Periksa Reviu A.210 dan A.220",
+    cols: ["No", "Ketentuan", "Uraian (pertanyaan reviu)", "Paragraf"],
+    rows: [
+      ["1", "Auditor menetapkan materialitas laporan keuangan secara keseluruhan saat menyusun strategi audit", "Apakah tolok ukur, persentase, dan alasannya terdokumentasi pada A.210?", "SA 320 par. 10"],
+      ["2", "Auditor menetapkan materialitas pelaksanaan", "Apakah persentase PM dikaitkan dengan faktor risiko perikatan?", "SA 320 par. 11"],
+      ["3", "Auditor merevisi materialitas bila ada informasi baru", "Apakah ada rencana evaluasi ulang setelah koreksi audit?", "SA 320 par. 12–13"],
+      ["4", "Prosedur penilaian risiko mencakup prosedur analitis", "Apakah hasil analitis dipakai untuk mengidentifikasi RoMM per akun dan asersi?", "SA 315 par. 14"]
+    ], src: "Sumber: SA 320 dan SA 315, diolah penulis.", textcols: [1, 2, 3]
+  },
+  T35: {
+    ch: "Bab II", kind: "Tabel 35", title: "Simpulan RoMM Awal per Akun dan Asersi",
+    cols: ["Akun atau area", "Indikator dari A.210 dan A.220", "Asersi berisiko", "RoMM awal"],
+    rows: [
+      ["Kas pada BLUD", "Turun 74%; rasio kas 1,69 menjadi 0,23; selisih setoran (NHW-01)", "Eksistensi, kelengkapan, pisah batas", "Tinggi"],
+      ["Piutang BPJS dan penyisihan", "Naik saat pendapatan turun; penyisihan 4,9% menjadi 0,5%", "Penilaian, eksistensi", "Tinggi"],
+      ["Pendapatan jasa layanan BPJS", "Selisih LO dan LRA sama dengan kenaikan piutang; insentif pendapatan", "Keterjadian, akurasi, pisah batas", "Tinggi"],
+      ["Utang belanja", "Naik 95%; gugatan distributor Rp1,1 miliar (Tabel 11)", "Kelengkapan, pisah batas", "Tinggi"],
+      ["Persediaan obat dan BMHP", "Turun 49%; hari persediaan 19,7 menjadi 9,2", "Eksistensi, penilaian", "Sedang"],
+      ["Aset tetap dan koreksi ekuitas", "Tiga koreksi langsung di LPE; inventarisasi terakhir 2022", "Penilaian, eksistensi, penyajian", "Sedang–tinggi"],
+      ["Beban barang dan jasa", "Naik 10% saat pendapatan turun; jasa pelayanan (MHE-02)", "Keterjadian, kelengkapan, klasifikasi", "Sedang"],
+      ["Pendapatan APBD", "Pos baru Rp1,45 miliar; janji tanpa subsidi", "Klasifikasi, penyajian", "Sedang"]
+    ], src: "Sumber: A.210 dan A.220 tim KAP GAR; Bab I, diolah penulis.", textcols: [0, 1, 2, 3]
+  },
+  T36: {
+    ch: "Bab II", kind: "Tabel 36", title: "Sinyal Analitis dan Pertanyaan untuk Wawancara Manajemen",
+    cols: ["Sinyal dari A.220", "Pertanyaan terbuka", "Siklus terkait"],
+    rows: [
+      ["Kas turun 74% dan selisih setoran", "Bagaimana penerimaan kasir disetor dan direkonsiliasi sejak bendahara berganti?", "Pendapatan dan piutang"],
+      ["Piutang naik saat pendapatan turun", "Bagaimana klaim pending dan dispute dibukukan, dan siapa yang mencocokkan berita acara verifikasi BPJS?", "Pendapatan dan piutang"],
+      ["Penyisihan turun hampir 90%", "Apa dasar pemulihan penyisihan 2023 dan penggolongan umur piutang klaim?", "Pendapatan dan piutang"],
+      ["Persediaan turun 49%", "Apa penyebab stok menipis dan bagaimana obat kedaluwarsa diperlakukan?", "Pengadaan dan persediaan"],
+      ["Utang belanja naik 95%", "Bagaimana daftar utang belanja disusun pada akhir tahun?", "Pengadaan dan persediaan"],
+      ["Beban barang dan jasa naik saat pendapatan turun", "Kapan jasa pelayanan dihitung, dibayar, dan dicatat?", "Jasa pelayanan"]
+    ], src: "Sumber: A.220 tim KAP GAR, diolah penulis.", textcols: [0, 1, 2]
+  },
+
+  /* ------------------------------------------------------------- KOTAK STANDAR */
+  S_asersi: { ch: "Bab I", kind: "Standar", title: "Tujuan Audit dan Asersi", bullets: [
+    "SA 200: keyakinan memadai, bukan absolut, dengan skeptisisme dan pertimbangan profesional.",
+    "SA 315: asersi golongan transaksi dan saldo akun, termasuk kepatuhan pada peraturan.",
+    "PSAP 13: tujuh komponen LK badan layanan umum (BLU) dengan dua basis: kas pada LRA dan akrual pada LO."] },
+  S_pmpj: { ch: "Bab I", kind: "Standar", title: "Prinsip Mengenali Pengguna Jasa", bullets: [
+    "Peraturan Menteri Keuangan (PMK) 55/PMK.01/2017 jo. 155/PMK.01/2017: identifikasi dan verifikasi pengguna jasa serta pihak yang bertindak atas namanya; PEP memerlukan uji tuntas lanjut, bukan otomatis penolakan.",
+    "SA 240: target kemandirian, remunerasi berbasis pendapatan, dan tekanan fiskal adalah faktor tekanan atau insentif.",
+    "SA 220 dan SMM 1: integritas klien dipertimbangkan sebelum perikatan diterima."] },
+  S_indep: { ch: "Bab I", kind: "Standar", title: "Independensi", bullets: [
+    "Kode Etik Profesi Akuntan Publik, kerangka konseptual: identifikasi ancaman (kepentingan pribadi, reviu diri, advokasi, kedekatan, intimidasi), evaluasi tingkatnya, lalu atasi dengan menghilangkan keadaannya, menerapkan pengamanan, atau menolak perikatan.",
+    "Ketentuan independensi: bagi klien yang bukan entitas kepentingan publik, larangan jasa nonasurans lebih sedikit, tetapi KAP tetap tidak boleh mengambil tanggung jawab manajemen."] },
+  S_pendahulu: { ch: "Bab I", kind: "Standar", title: "Auditor Pendahulu", bullets: [
+    "Kode Etik, Seksi 320 (Penunjukan Profesional): izin klien lebih dulu, lalu komunikasi dengan auditor pendahulu sebelum menerima penunjukan.",
+    "SA 300 dan SA 510: aktivitas tambahan pada perikatan audit awal; KKA pendahulu dapat menjadi bukti saldo awal, tetapi simpulan tetap tanggung jawab auditor sekarang."] },
+  S_sdm: { ch: "Bab I", kind: "Standar", title: "Sumber Daya Perikatan", bullets: [
+    "SA 220 dan SMM 1: partner perikatan memastikan tim memiliki kompetensi, kapabilitas, dan waktu yang cukup, termasuk pemahaman kerangka pelaporan sektor publik.",
+    "SA 620: kompetensi, kapabilitas, dan objektivitas pakar auditor dievaluasi sebelum hasil kerjanya dipakai."] },
+  S_fee: { ch: "Bab I", kind: "Standar", title: "Imbalan Jasa", bullets: [
+    "Kode Etik, imbalan jasa: imbalan terlalu rendah menimbulkan ancaman kepentingan pribadi; imbalan tidak bergantung pada hasil jasa; imbalan jasa nonasurans signifikan dikomunikasikan kepada those charged with governance (TCWG).",
+    "Pengadaan jasa BLUD: keberatan atas HPS disampaikan tertulis sebelum penawaran, bukan dengan memangkas prosedur."] },
+  S_terima: { ch: "Bab I", kind: "Standar", title: "Penerimaan Perikatan", bullets: [
+    "SA 210: prasyarat audit (kerangka pelaporan dapat diterima; manajemen mengakui tanggung jawabnya) dan isi minimum surat perikatan.",
+    "SA 220, SMM 1, dan SMM 2: penelaahan mutu wajib bagi entitas kepentingan publik dan perikatan lain yang ditetapkan kebijakan mutu KAP; penelaah tidak ikut mengambil keputusan tim."] },
+  S_siklus: { ch: "Bab I", kind: "Standar", title: "Siklus Audit dan TABK", bullets: [
+    "SA 300: strategi dan rencana audit: jadwal, sumber daya, dan arah pengawasan.",
+    "SA 230: setiap KKA memuat indeks dan referensi silang, sumber data, penyusun dan penelaah, tickmark, dan simpulan.",
+    "SA 500: keandalan data SIMRS, E-Klaim, dan BKU diuji sebelum diolah dengan TABK."] },
+  S_lapis: { ch: "Bab II", kind: "Standar", title: "Tiga Lapis Materialitas", bullets: [
+    "SA 320 paragraf 10: materialitas laporan keuangan secara keseluruhan, ditambah materialitas spesifik untuk pos yang lebih sensitif bagi pengguna.",
+    "SA 320 paragraf 9 dan 11: materialitas pelaksanaan ditetapkan di bawah materialitas keseluruhan untuk menekan risiko agregasi, yaitu peluang gabungan salah saji yang tidak dikoreksi dan tidak terdeteksi melampaui materialitas keseluruhan.",
+    "SA 450: salah saji yang jelas tidak material tidak perlu diakumulasikan; besaran batasnya mengikuti kebijakan KAP."] },
+  S_analitis: { ch: "Bab II", kind: "Standar", title: "Prosedur Analitis Awal", bullets: [
+    "SA 315 paragraf 14: prosedur penilaian risiko mencakup inkuiri, prosedur analitis, serta observasi dan inspeksi.",
+    "SA 315 paragraf A30: prosedur analitis untuk penilaian risiko tidak wajib mengikuti SA 520, tetapi SA 520 dapat menjadi panduan.",
+    "SA 315 paragraf A31: prosedur analitis dapat diotomatisasi dengan spreadsheet atau ekstraksi data, misalnya membandingkan realisasi dengan anggaran."] }
+};
+
+/* Sinyal risiko yang terkumpul di papan */
+const FLAGS = {
+  jkn: { t: "Bergantung pada klaim JKN", d: "±85% pasien peserta JKN; klaim pending atau dispute langsung menahan kas, padahal obat dan jasa pelayanan tetap harus dibayar." },
+  kas: { t: "Kas turun dua tahun", d: "Sekitar Rp11,2 miliar (akhir 2022) → Rp6,6 miliar (akhir 2023); distributor obat mulai menagih lebih keras." },
+  subsidi: { t: "Janji tanpa subsidi APBD", d: "RDP DPRD November 2023: mulai 2024 RSUD tidak akan lagi meminta tambahan subsidi APBD; kemandirian adalah indikator kinerja direktur." },
+  sm: { t: "Temuan surat manajemen berulang", d: "Piutang BPJS tidak direkonsiliasi; setoran kasir terlambat; jurnal akrual di spreadsheet tanpa reviu; tindak lanjut baru ±40%." },
+  setoran: { t: "Selisih setoran & bendahara dibebastugaskan", d: "Berita Mei 2024: Inspektorat memeriksa selisih setoran penerimaan pasien Januari–April 2024; nilainya “belum final”." },
+  fiskal: { t: "Ruang fiskal kabupaten sempit", d: "Risalah Dewan Pengawas: Bupati meminta RSUD tidak menambah beban APBD." },
+  gugatan: { t: "Gugatan distributor obat Rp1,1 miliar", d: "Gugatan perdata atas keterlambatan pembayaran; tagihan distributor sudah lewat 60 hari; kas 30 Juni 2024 ±Rp1,8 miliar." },
+  remun: { t: "Remunerasi dikaitkan capaian pendapatan", d: "“Pak Direktur tidak suka mendengar kata subsidi.” Insentif menyajikan pendapatan lebih tinggi dan kewajiban lebih rendah (SA 240)." },
+  pola: { t: "Pola selisih setoran sesudah libur panjang", d: "Auditor pendahulu: dulu kecil-kecil (Rp41 juta tidak dikoreksi 2023); “tahun ini angkanya tidak kecil lagi.”" },
+  apbd: { t: "Pendapatan APBD Rp1,45 miliar muncul", d: "Defisit LO melebar ke Rp15,85 miliar meski ada pendapatan baru dari APBD, bertentangan dengan janji tanpa subsidi." },
+  lolra: { t: "Selisih LO–LRA ditopang piutang", d: "Pendapatan jasa layanan LO − LRA = kenaikan piutang bruto Rp360,0 juta; selisih basis akrual dan kas seluruhnya bergantung pada piutang." },
+  arah: { t: "Piutang naik saat pendapatan turun", d: "Pendapatan jasa layanan −10,5%, piutang +6,7%, penyisihan −88,7%; cakupan penyisihan 4,9% → 0,5%." },
+  utang: { t: "Utang belanja hampir dua kali lipat", d: "Naik 95,2% menjadi Rp7,58 miliar; stok obat tinggal cukup 9 hari." },
+  bj: { t: "Beban barang & jasa 116% pendapatan", d: "Satu pos beban sudah melampaui seluruh pendapatan-LO." },
+  pemulihan: { t: "Pemulihan penyisihan 2023 material", d: "Penyisihan lama Rp261,6 juta dipulihkan seluruhnya dan masuk LO sebagai surplus nonoperasional. Siapa yang memutuskan piutang lama itu layak tagih?" }
+};
+
+/* Buku catatan Pak Resi */
+const NOTES = {
+  1: "Janji tanpa subsidi dan remunerasi berbasis pendapatan: dari mana pendapatan tambahan bisa “ditemukan”?",
+  2: "Selisih setoran selalu muncul sesudah libur panjang, dan tahun ini bendaharanya diganti. Kebetulan?",
+  3: "Piutang BPJS dan tagihan yang belum dibayar: dua angka yang paling mudah digeser tanpa menyentuh kas.",
+  4: "Defisit yang membesar ditutup dengan dua angka yang paling mudah diatur: pemulihan penyisihan dan piutang klaim. Besok, tanyakan siapa yang memutuskan keduanya."
+};
+
+</script>
+<script>
+/* Naskah adegan: Prolog, Bab I, Bab II kasus RSUD Sanggar Raya. */
+const CHARS = {
+  resi:    { name: "Pak Resi Ariyasa Qadri", short: "Pak Resi", role: "Partner penanggung jawab perikatan, KAP GAR", org: "KAP GAR",
+             look: { skin: "#e0ac7e", hair: "gray", hairC: "#8d8d8d", cloth: "#22324a", shirt: "#ffffff", tie: "#8a2432", glasses: 1 } },
+  ceng:    { name: "Pak Ceng Kodir", short: "Pak Ceng", role: "Manajer audit, KAP GAR", org: "KAP GAR",
+             look: { skin: "#d39b6a", hair: "neat", hairC: "#1d1a19", cloth: "#5b3a29", batik: 1, glasses: 1 } },
+  apryogi: { name: "Pak Apryogi Hardoko", short: "Pak Apryogi", role: "Auditor senior, pemimpin tim lapangan", org: "KAP GAR",
+             look: { skin: "#c98d5e", hair: "short", hairC: "#211b18", cloth: "#4f7cac", lanyard: 1 } },
+  nadia:   { name: "Nadia Putri", short: "Nadia", role: "Auditor junior; notulis NHW-01; kelak memegang persediaan, aset tetap, dan pengungkapan", org: "KAP GAR",
+             look: { skin: "#eab98f", hair: "hijab", hairC: "#b5838d", cloth: "#f1e3d3", lanyard: 1, female: 1 } },
+  dimas:   { name: "Dimas Arya", short: "Dimas", role: "Auditor junior; notulis NHW-03; kelak memegang kas dan utang belanja", org: "KAP GAR",
+             look: { skin: "#c68a5b", hair: "messy", hairC: "#2a211c", cloth: "#ffffff", lanyard: 1 } },
+  reza:    { name: "Pak Reza Darmawan", short: "Pak Reza", role: "Auditor teknologi informasi (TI)", org: "KAP GAR",
+             look: { skin: "#d9a273", hair: "short", hairC: "#2b2422", cloth: "#2f6f62", polo: 1, glasses: 1 } },
+  dewi:    { name: "Bu Dewi Hariyani", short: "Bu Dewi", role: "Manajer pendamping; pernah mengaudit BLU perguruan tinggi", org: "KAP GAR",
+             look: { skin: "#e6b088", hair: "bob", hairC: "#2b1d17", cloth: "#7a3e65", female: 1 } },
+  tangguh: { name: "Pak Tangguh Sang Putro", short: "Pak Tangguh", role: "Partner penelaah mutu perikatan (tidak terlibat dalam tim)", org: "KAP GAR",
+             look: { skin: "#cf9668", hair: "bald", hairC: "#cfcfcf", cloth: "#3c3c46", shirt: "#e8eef5", tie: "#2f5d50", mustache: 1 } },
+  fadli:   { name: "dr. Fadli Rahman, M.Kes.", short: "dr. Fadli", role: "Direktur RSUD Sanggar Raya", org: "RSUD",
+             look: { skin: "#d39d70", hair: "neat", hairC: "#151212", cloth: "#f7f7f7", coat: 1, shirt: "#9ec5e8", glasses: 0 } },
+  dedi:    { name: "Bapak Dedi Kurniawan", short: "Pak Dedi", role: "Wakil Direktur Umum dan Keuangan; pejabat penatausahaan keuangan BLUD", org: "RSUD",
+             look: { skin: "#c48b5c", hair: "short", hairC: "#1a1615", cloth: "#1f5e7a", batik: 1, mustache: 1 } },
+  maria:   { name: "Maria Sinaga", short: "Bu Maria", role: "Kepala Bagian Keuangan dan Akuntansi RSUD", org: "RSUD",
+             look: { skin: "#d8a47a", hair: "long", hairC: "#1e1716", cloth: "#2d6a8f", female: 1 } },
+  laksmi:  { name: "Ibu Laksmi Srikandi", short: "Bu Laksmi", role: "Partner KAP Srikandi, Nakula & Rekan; menandatangani laporan 2019–2023 (auditor pendahulu)", org: "Auditor pendahulu",
+             look: { skin: "#e2aa80", hair: "bun", hairC: "#3a2a25", cloth: "#8c2f39", female: 1, pearl: 1, glasses: 1 } },
+  ppk:     { name: "PPK BLUD", short: "PPK BLUD", role: "Pejabat pembuat komitmen BLUD RSUD Sanggar Raya", org: "RSUD",
+             look: { skin: "#cc9264", hair: "short", hairC: "#222", cloth: "#6b6b6b", batik: 1 } }
+};
+
+/* Dokumen tambahan yang lahir dari alur cerita (bukan tabel bernomor) */
+Object.assign(DOCS, {
+  PROFIL: { ch: "Prolog", kind: "Profil", title: "Profil RSUD Sanggar Raya", sub: "Latar belakang entitas dan lingkungannya",
+    meta: [["Status", "Rumah sakit umum daerah kelas C milik Pemerintah Kabupaten Sanggar Raya; unit kerja pada Dinas Kesehatan"],
+      ["Pola keuangan", "Menerapkan PPK-BLUD secara penuh sejak 2016: boleh memakai langsung pendapatannya untuk operasional tanpa menyetor lebih dulu ke kas daerah, tetapi tetap kekayaan daerah yang tidak dipisahkan"],
+      ["Layanan", "160 tempat tidur, IGD 24 jam, 12 poliklinik spesialis, kamar operasi, laboratorium, radiologi, dan hemodialisa"],
+      ["Sistem", "Layanan di SIMRS; klaim BPJS melalui aplikasi E-Klaim dan V-Claim; penatausahaan kas di aplikasi keuangan daerah; jurnal akrual dan neraca disusun di spreadsheet"],
+      ["Tata kelola", "Direktur dr. Fadli Rahman, M.Kes.; Wakil Direktur Pelayanan; Wakil Direktur Umum dan Keuangan Bapak Dedi Kurniawan (juga pejabat penatausahaan keuangan BLUD); Dewan Pengawas BLUD diketuai Sekretaris Daerah"],
+      ["Pengawasan", "Internal: Satuan Pengawas Internal (SPI) dan Inspektorat Daerah. Eksternal: BPK memeriksa RSUD sebagai bagian dari pemeriksaan LKPD"],
+      ["Pelaporan", "SAP berbasis akrual, khususnya PSAP 13 tentang Penyajian Laporan Keuangan Badan Layanan Umum, lalu dikonsolidasikan ke LKPD"]],
+    bullets: [
+      "<b>Sumber kas 1 – Klaim BPJS Kesehatan</b> atas pasien JKN (sekitar 85% pasien), dibayar per paket diagnosis menurut tarif INA-CBG setelah klaim diverifikasi BPJS.",
+      "<b>Sumber kas 2 – Pasien umum dan asuransi lain</b> di kasir: tunai, QRIS, atau mesin EDC.",
+      "<b>Sumber kas 3 – Kerja sama operasional (KSO)</b> hemodialisa dan laboratorium khusus: alatnya milik mitra, pendapatannya dibagi.",
+      "<b>Sumber kas 4 – APBD</b>: membiayai gaji ASN melalui Dinas Kesehatan dan, bila diperlukan, alokasi tambahan untuk BLUD."
+    ] },
+  TEKANAN: { ch: "Prolog", kind: "Profil", title: "Kondisi Sektor dan Tekanan Tahun 2024", bullets: [
+      "Hampir seluruh pendapatan bergantung pada klaim JKN. Klaim yang tertunda (<i>pending</i>) atau dipersoalkan (<i>dispute</i>) langsung menahan kas, padahal pembelian obat dan jasa pelayanan harus tetap dibayar.",
+      "Kas BLUD menurun dua tahun berturut-turut: dari sekitar Rp11,2 miliar pada akhir 2022 menjadi Rp6,6 miliar pada akhir 2023. Beberapa distributor obat mulai menagih dengan nada yang lebih keras.",
+      "Risiko operasional khas rumah sakit daerah: penerimaan tunai di kasir dan IGD 24 jam, obat dan BMHP yang kedaluwarsa, aset alat kesehatan yang rusak sebelum dihapus, serta ketergantungan pada keandalan SIMRS.",
+      "Laporan keuangan BLUD menjadi bagian LKPD. Pemerintah kabupaten wajib menyampaikan LKPD kepada BPK paling lambat tiga bulan setelah tahun anggaran berakhir, dan sangat ingin mempertahankan opini Wajar Tanpa Pengecualian (WTP)."
+    ] },
+  DASAR: { ch: "Prolog", kind: "Profil", title: "Mengapa Ada Auditor Baru?", bullets: [
+      "Pasal 99 Permendagri 79/2018 tentang BLUD: laporan keuangan BLUD disusun berdasarkan SAP dan diaudit oleh pemeriksa eksternal pemerintah.",
+      "Peraturan Bupati tentang tata kelola BLUD Sanggar Raya: pemeriksa eksternal RSUD adalah kantor akuntan publik yang ditunjuk Pemimpin BLUD melalui pengadaan jasa setiap tahun.",
+      "Laporan auditnya ditujukan kepada pengguna laporan keuangan, dipakai Dewan Pengawas dan Bupati, dan menjadi bahan konsolidasi LKPD. Audit ini tidak menggantikan pemeriksaan BPK atas LKPD; keduanya berjalan sendiri-sendiri.",
+      "Setelah lima tahun diaudit KAP Srikandi, Nakula & Rekan, Dewan Pengawas meminta penyedia jasa yang baru. Alasan dalam risalah rapatnya: “pandangan segar” atas dua area yang berulang kali muncul dalam surat manajemen, yaitu <b>penyetoran penerimaan kasir</b> dan <b>rekonsiliasi piutang BPJS</b>.",
+      "Rapat dengar pendapat DPRD November 2023: dr. Fadli Rahman menegaskan bahwa mulai 2024 RSUD tidak akan lagi meminta tambahan subsidi APBD. Kinerja direktur BLUD dievaluasi Bupati setiap tahun, dan kemandirian keuangan adalah salah satu indikatornya. Bagi DPRD, kalimat itu adalah janji. Bagi auditor, kalimat itu adalah tekanan yang perlu diperhitungkan."
+    ] },
+  RFP: { ch: "Bab I", kind: "Surel", title: "Undangan Penawaran Jasa Audit LK TA 2024",
+    meta: [["Dari", "Pejabat pembuat komitmen (PPK) BLUD RSUD Sanggar Raya"], ["Kepada", "Pak Resi Ariyasa Qadri, KAP GAR"], ["Diterima", "Senin, 15 Juli 2024, 07.45"]],
+    bullets: ["Lampiran 1: Laporan keuangan auditan 2023", "Lampiran 2: Ringkasan LHP BPK atas LKPD 2023 yang menyangkut RSUD", "Lampiran 3: Peraturan Bupati tentang tata kelola BLUD"],
+    after: "<u>“Laporan auditor diharapkan terbit paling lambat 21 Maret 2025.”</u>" },
+  SYARAT: { ch: "Bab I", kind: "Keputusan", title: "Perikatan Diterima dengan Syarat", sub: "Keputusan Pak Resi, Jumat sore", bullets: [
+      "Komponen perhitungan jasa pelayanan dihentikan per 31 Juli 2024 dan penghentiannya dikomunikasikan kepada Dewan Pengawas.",
+      "Bu Dewi Hariyani menjadi manajer pendamping.",
+      "KAP merekrut auditor TI kontrak berpengalaman SIMRS dan mengikat pakar koding klinis sesuai SA 620.",
+      "Imbalan jasa Rp220 juta, belum termasuk PPN, sesuai HPS yang ditetapkan ulang.",
+      "Penelaahan mutu: kebijakan mutu KAP GAR (berdasarkan SMM 1) mewajibkan penelaahan mutu untuk perikatan sektor publik dengan skor risiko di atas 30, walaupun RSUD bukan entitas kepentingan publik. Penelaah: Pak Tangguh Sang Putro."
+    ], after: "Surat perikatan ditandatangani 1 Agustus 2024, sehari setelah komponen perhitungan jasa pelayanan dihentikan. Surat tugas (A.140): Nadia pada persediaan, aset tetap, dan pengungkapan, jauh dari pengujian jasa pelayanan; Dimas memegang kas dan utang belanja." },
+  EMAIL_LK: { ch: "Bab II", kind: "Surel", title: "LK In-House 2024 RSUD Sanggar Raya",
+    meta: [["Dari", "Bapak Dedi Kurniawan, Wakil Direktur Umum dan Keuangan"], ["Kepada", "Pak Resi Ariyasa Qadri"], ["Diterima", "Jumat, 10 Januari 2025, 15.10"]],
+    bullets: ["Lampiran 1: Laporan keuangan in-house 2024 (belum diaudit), tujuh komponen PSAP 13: Tabel 1–8", "Lampiran 2: Neraca saldo per 31 Desember 2024", "Lampiran 3: Ekspor buku besar dari aplikasi akuntansi Accurate"],
+    after: "“Pak, laporan sudah lengkap. Defisitnya memang membesar, tapi kami sudah berhemat di banyak pos.”" },
+  ROMM_FS: { ch: "Bab II", kind: "Keputusan", title: "Simpulan RoMM Tingkat Laporan Keuangan", bullets: [
+      "<b>RoMM tinggi</b>, karena tekanan kemandirian bertemu pengendalian kas dan piutang yang lemah.",
+      "Prioritas 1: kas dan penerimaan kasir.",
+      "Prioritas 2: piutang serta pendapatan klaim BPJS beserta pisah batasnya.",
+      "Prioritas 3: kelengkapan utang belanja."
+    ], after: "Catatan Pak Resi di bawah tanda tangannya: tingkat risiko ini masih sementara dan akan dipertajam setelah tim memahami proses bisnis RSUD dari dalam." }
+});
+
+const GLOSS = [
+  ["BLUD", "Badan Layanan Umum Daerah: unit pemerintah daerah yang boleh memakai langsung pendapatannya untuk operasional (pola PPK-BLUD)."],
+  ["PPK-BLUD", "Pola pengelolaan keuangan BLUD."],
+  ["PPK BLUD", "Pejabat pembuat komitmen BLUD: pihak yang mengundang penawaran dan menandatangani kontrak atas nama Direktur."],
+  ["KAP GAR", "Kantor Akuntan Publik Gatotkaca, Arjuna & Rekan, auditor baru RSUD."],
+  ["LAI", "Laporan Auditor Independen."],
+  ["LK in-house", "Laporan keuangan yang disusun manajemen dan belum diaudit."],
+  ["LKPD", "Laporan keuangan pemerintah daerah; LK RSUD dikonsolidasikan ke dalamnya."],
+  ["BPK", "Badan Pemeriksa Keuangan, pemeriksa LKPD."],
+  ["SAP / PSAP 13", "Standar Akuntansi Pemerintahan; PSAP 13 mengatur penyajian LK Badan Layanan Umum (tujuh komponen)."],
+  ["LRA, LAK", "Laporan Realisasi Anggaran dan Laporan Arus Kas: berbasis kas."],
+  ["Neraca, LO", "Neraca dan Laporan Operasional: berbasis akrual."],
+  ["LP-SAL, LPE", "Laporan Perubahan Saldo Anggaran Lebih dan Laporan Perubahan Ekuitas."],
+  ["CaLK", "Catatan atas Laporan Keuangan."],
+  ["SiLPA / SAL", "Sisa lebih pembiayaan anggaran / saldo anggaran lebih."],
+  ["RBA", "Rencana Bisnis dan Anggaran BLUD."],
+  ["JKN, BPJS", "Jaminan Kesehatan Nasional yang diselenggarakan BPJS Kesehatan."],
+  ["INA-CBG", "Indonesia Case Based Groups: tarif paket per diagnosis untuk klaim JKN."],
+  ["Pending / dispute", "Klaim yang tertunda / klaim yang dipersoalkan BPJS."],
+  ["SIMRS", "Sistem informasi manajemen rumah sakit (layanan dan billing)."],
+  ["E-Klaim, V-Claim", "Aplikasi pengajuan dan verifikasi klaim BPJS."],
+  ["BKU", "Buku kas umum bendahara."],
+  ["BMHP", "Bahan medis habis pakai."],
+  ["KSO", "Kerja sama operasional dengan mitra (hemodialisa, laboratorium khusus)."],
+  ["Jaspel", "Jasa pelayanan: insentif bagi tenaga kesehatan dari pendapatan layanan."],
+  ["HPS", "Harga perkiraan sendiri dalam pengadaan; penawaran di atas HPS gugur."],
+  ["PMPJ", "Prinsip mengenali pengguna jasa."],
+  ["PEP", "Politically exposed person: orang yang memiliki atau pernah memiliki kewenangan publik."],
+  ["TCWG", "Those charged with governance: pihak yang bertanggung jawab atas tata kelola (di sini Dewan Pengawas)."],
+  ["KKA / ATLAS", "Kertas kerja audit; ATLAS = Audit Tool and Linked Archive System, kerangka indeks KKA."],
+  ["TABK", "Teknik audit berbantuan komputer."],
+  ["OM / PM", "Overall materiality (materialitas keseluruhan) / performance materiality (materialitas pelaksanaan)."],
+  ["RoMM", "Risk of material misstatement: risiko salah saji material."],
+  ["NHW / MHE", "Notulen hasil wawancara / memo hasil evaluasi."],
+  ["A1, A2, B, C", "Empat tahap siklus audit: Pra Perikatan, Risk Assessment, Risk Response, Reporting."]
+];
+
+/* Bagian cerita. Langkah: n=narasi, s=ucapan, th=pikiran, doc/docs=berkas, flag=sinyal, note=catatan, q=pilihan, w=visual, cast/bg=panggung */
+const SCENES = [
+  /* =========================== PROLOG =========================== */
+  { id: "p0", part: "Prolog", date: "21 Mar 2025", time: "Jumat, 21 Maret 2025 · 06.40", title: "Pagi Tanda Tangan", bg: "dawn", cast: ["resi"], steps: [
+    { n: "Lantai 11 <b>Kantor Akuntan Publik (KAP) Gatotkaca, Arjuna & Rekan (GAR)</b> di Jakarta Selatan masih sepi ketika Pak Resi Ariyasa Qadri menyalakan lampu ruangannya." },
+    { n: "Di layar laptopnya terbuka draf <b>Laporan Auditor Independen (LAI)</b> atas laporan keuangan BLUD <b>RSUD Sanggar Raya</b> tahun anggaran 2024. Tinggal satu langkah: tanda tangan partner penanggung jawab perikatan." },
+    { n: "Di sebelah laptop tergeletak memo penelaahan mutu dari Pak Tangguh Sang Putro, partner penelaah mutu perikatan. Hampir semua butirnya sudah dicentang. Satu butir belum.", doc: "memoQR" },
+    { w: "jadwal", t: "Hari ini: pukul 10.00 rapat daring dengan Dewan Pengawas BLUD. Pukul 14.00 Wakil Direktur Umum dan Keuangan berharap laporan sudah di tangannya, karena LK RSUD harus masuk konsolidasi LKPD yang diserahkan Pemerintah Kabupaten Sanggar Raya kepada BPK sebelum akhir bulan." },
+    { th: "resi", e: "think", t: "Delapan bulan lalu RSUD Sanggar Raya hanyalah sebuah undangan penawaran: rumah sakit kelas C dengan 160 tempat tidur, pendapatan jasa layanan sekitar Rp28 miliar setahun…" },
+    { th: "resi", e: "think", t: "…dan seorang direktur yang di depan DPRD berjanji rumah sakitnya tidak akan lagi meminta tambahan subsidi APBD." },
+    { th: "resi", e: "serious", t: "Kecil bila diukur dengan rupiah. Bagi kantor ini, pintu masuk ke audit sektor publik. Bagi tanda tanganku, risikonya tidak kecil." },
+    { th: "resi", e: "worried", t: "Sudahkah tim memperoleh bukti yang cukup dan tepat? Benarkah salah saji yang tersisa tidak material, padahal materialitas rumah sakit daerah jauh lebih kecil daripada klien korporasi yang biasa kutangani?" },
+    { th: "resi", e: "worried", t: "Siapkah aku menandatangani hari ini, atau perlu meminta tambahan waktu kepada pemerintah daerah yang sedang dikejar tenggat?" },
+    { n: "Untuk menjawabnya, Pak Resi membuka kembali berkas perikatan dari halaman pertama. <b>Ikuti dia.</b> Apa yang harus sudah diketahui dan didokumentasikan sejak pra-perikatan agar ia berani menandatangani opini atas laporan keuangan sebuah rumah sakit milik pemerintah daerah?" }
+  ]},
+  { id: "p1", part: "Prolog", date: "Latar", time: "Kabupaten Sanggar Raya", title: "Mengenal RSUD Sanggar Raya", bg: "hospital", cast: [], steps: [
+    { w: "profil", t: "RSUD Sanggar Raya: rumah sakit umum daerah kelas C milik Pemerintah Kabupaten Sanggar Raya, unit kerja pada Dinas Kesehatan, yang sejak 2016 menerapkan PPK-BLUD secara penuh. Klik setiap kartu untuk melihat detailnya." },
+    { n: "Dengan status BLUD, RSUD boleh memakai langsung pendapatannya untuk membiayai operasional tanpa menyetor lebih dulu ke kas daerah, tetapi tetap merupakan <b>kekayaan daerah yang tidak dipisahkan</b>.", doc: "PROFIL" },
+    { n: "Datanya tersebar: layanan di <b>SIMRS</b>, klaim BPJS di <b>E-Klaim</b> dan <b>V-Claim</b>, kas di aplikasi keuangan daerah, sedangkan jurnal akrual dan neraca disusun di <b>spreadsheet</b>." },
+    { cast: ["fadli", "dedi"], s: "fadli", e: "smile", t: "Saya Direktur RSUD. Wakil Direktur Umum dan Keuangan kami, Pak Dedi Kurniawan, juga menjadi pejabat penatausahaan keuangan BLUD. Dewan Pengawas BLUD diketuai Sekretaris Daerah." },
+    { n: "Pengawasan internal dijalankan SPI dan Inspektorat Daerah; BPK memeriksa RSUD sebagai bagian dari pemeriksaan LKPD. LK RSUD disusun berdasarkan SAP berbasis akrual, khususnya PSAP 13, lalu dikonsolidasikan ke LKPD." },
+    { cast: [], n: "Tahun 2024 bukan tahun yang mudah.", doc: "TEKANAN" },
+    { flag: "jkn", n: "Hampir seluruh pendapatan bergantung pada klaim JKN. Klaim yang <i>pending</i> atau <i>dispute</i> langsung menahan kas, padahal obat dan jasa pelayanan tetap harus dibayar." },
+    { w: "kas", p: 2, flag: "kas", t: "Kas BLUD turun dua tahun berturut-turut: sekitar Rp11,2 miliar pada akhir 2022 menjadi Rp6,6 miliar pada akhir 2023. Beberapa distributor obat mulai menagih dengan nada yang lebih keras." },
+    { n: "Ditambah risiko khas rumah sakit daerah: uang tunai di kasir dan IGD 24 jam, obat dan BMHP kedaluwarsa, alat kesehatan rusak sebelum dihapus, dan ketergantungan pada SIMRS. LK BLUD masuk LKPD, yang wajib diserahkan ke BPK paling lambat tiga bulan setelah tahun anggaran berakhir, dan pemkab sangat ingin mempertahankan opini WTP." },
+    { n: "Lalu, mengapa RSUD mencari auditor baru?", doc: "DASAR" },
+    { n: "Setelah lima tahun diaudit <b>KAP Srikandi, Nakula & Rekan</b>, Dewan Pengawas meminta “pandangan segar” atas dua area yang berulang kali muncul dalam surat manajemen: penyetoran penerimaan kasir dan rekonsiliasi piutang BPJS." },
+    { cast: ["fadli"], time: "Kilas balik · Rapat dengar pendapat DPRD, November 2023", s: "fadli", e: "serious", t: "Mulai 2024, RSUD tidak akan lagi meminta tambahan subsidi APBD." },
+    { flag: "subsidi", n: "Kinerja direktur BLUD dievaluasi Bupati setiap tahun, dan kemandirian keuangan adalah salah satu indikatornya. Bagi DPRD, kalimat itu adalah <b>janji</b>. Bagi auditor, kalimat itu adalah <b>tekanan</b> yang perlu diperhitungkan." }
+  ]},
+
+  /* =========================== BAB I =========================== */
+  { id: "b1a", part: "Bab I", date: "15 Jul 2024", time: "Senin, 15 Juli 2024 · 07.45", title: "Undangan Penawaran", bg: "office", cast: ["resi"], steps: [
+    { n: "Pak Resi belum sempat membuka kopinya ketika surel dari pejabat pembuat komitmen (PPK) BLUD RSUD Sanggar Raya masuk.", doc: "RFP" },
+    { th: "resi", e: "think", t: "Selama ini kantor kami kuat di manufaktur dan BUMN. BLUD membuka portofolio sektor publik, tetapi menuntut penguasaan SAP berbasis akrual, siklus anggaran daerah, dan alur klaim JKN." },
+    { th: "resi", e: "serious", t: "SA 220 dan SMM 1 menempatkan penerimaan klien sebagai keputusan mutu, bukan keputusan pemasaran. Klien yang kecil tidak otomatis berarti risiko yang kecil." },
+    { cast: ["ceng", "resi", "apryogi"], time: "Senin, 15 Juli 2024 · 09.00", n: "Pak Resi memanggil Pak Ceng Kodir, manajer audit, dan Pak Apryogi Hardoko, auditor senior yang akan memimpin tim lapangan." },
+    { s: "resi", e: "serious", t: "Minggu ini kita belum mengaudit apa pun. Kita memutuskan apakah kita <b>boleh</b>, <b>mampu</b>, dan <b>mau</b> mengaudit RSUD ini. Jumat sore memo penerimaan klien harus ada di meja saya." },
+    { w: "bmm", t: "Tiga pertanyaan penerimaan klien. Klik setiap kartu." },
+    { s: "resi", t: "Satu aturan kerja: setiap kesimpulan ditulis langsung di KKA ATLAS indeks <b>A.110–A.170</b> dan menyebut sumber informasinya." },
+    { s: "ceng", e: "smile", t: "Baik, Pak. Pembagiannya: Nadia menelusuri reputasi pengelola, Dimas memeriksa independensi personel, dan Pak Apryogi menyiapkan anggaran jam serta usulan imbalan jasa." }
+  ]},
+  { id: "b1b", part: "Bab I", date: "15 Jul 2024", time: "Pekan pertama · Ruang rapat KAP GAR", title: "Apa yang Sebenarnya Diaudit?", bg: "kapmeeting", cast: ["nadia", "resi", "dimas"], steps: [
+    { n: "Sebelum membahas penerimaan klien, Pak Resi mengumpulkan Dimas dan Nadia untuk membaca laporan keuangan auditan 2023." },
+    { s: "resi", t: "Laporan keuangan ini disusun manajemen RSUD. Siapa pun yang kompeten boleh membantu menyusunnya, tetapi hanya akuntan publik yang berwenang memberi opini audit atasnya." },
+    { s: "resi", e: "serious", t: "Kalau kantor kita ikut menyusun angkanya, kita tidak boleh mengauditnya. Ingat itu waktu kita bicara independensi. <span class='ref'>(Pasal 3 UU 5/2011 tentang Akuntan Publik)</span>" },
+    { n: "SA 200 menetapkan dua tujuan auditor: memperoleh <b>keyakinan memadai</b> (tinggi, tetapi tidak absolut) bahwa LK secara keseluruhan bebas dari salah saji material, baik karena kecurangan maupun kesalahan, lalu melaporkan dan berkomunikasi sesuai temuan. Penopangnya: <b>skeptisisme profesional</b> dan <b>pertimbangan profesional</b>." },
+    { s: "resi", t: "Setiap angka adalah asersi manajemen. Saldo kas Rp6,58 miliar secara tersurat menyebut jumlah; secara tersirat menyatakan kas itu ada, milik RSUD, tercatat lengkap, nilainya tepat, serta disajikan dan diungkapkan sesuai SAP." },
+    { n: "SA 315 membagi asersi atas <b>golongan transaksi</b> (keterjadian, kelengkapan, keakuratan, pisah batas, klasifikasi, penyajian) dan <b>saldo akun</b> (eksistensi, hak dan kewajiban, kelengkapan, akurasi dan penilaian, klasifikasi, penyajian). Di sektor publik, manajemen juga menyatakan transaksinya dilaksanakan sesuai peraturan perundang-undangan." },
+    { n: "Pak Resi menunjuk empat pos yang sifatnya berbeda: kas di rekening dan brankas bendahara, piutang yang bergantung pada verifikasi BPJS, persediaan obat di gudang dan depo farmasi, serta pendapatan jasa layanan yang diakui saat klaim diajukan." },
+    { s: "nadia", e: "think", t: "Kas di brankas bendahara juga termasuk, kan?" },
+    { s: "dimas", t: "Untuk persediaan saya tambahkan <b>penilaian</b>. Obat kedaluwarsa tidak lagi bernilai sebesar harga belinya." },
+    { q: { t: "Klaim yang diajukan belum tentu disetujui BPJS sebesar nilai pengajuannya. Asersi apa yang ditandai Nadia untuk pendapatan jasa layanan?",
+      o: [["Keterjadian", 1, "Tepat. Nadia menandai keterjadian: layanan benar-benar diberikan dan klaimnya layak dibayar (lalu akurasi dan pisah batas)."],
+          ["Hak dan kewajiban", 0, "Hak dan kewajiban adalah asersi saldo akun. Untuk pendapatan, Nadia menandai keterjadian."],
+          ["Klasifikasi", 0, "Klasifikasi bukan masalah utamanya. Nadia menandai keterjadian."]] } },
+    { s: "nadia", e: "smile", t: "Keterjadian untuk pendapatan, karena klaim yang diajukan belum tentu disetujui BPJS sebesar nilai pengajuannya." },
+    { s: "resi", e: "serious", t: "Ingat satu prinsip: asersi yang paling berisiko biasanya mengikuti arah insentif pengelola. Bila janji kemandirian menekan, risiko terbesar ada pada asersi yang menaikkan pendapatan dan aset, serta pada kewajiban yang tidak dicatat.", docs: ["T9", "S_asersi"] },
+    { n: "Pak Resi lalu membuka ringkasan laporan auditor tahun lalu dan surat manajemen yang menyertainya.", doc: "T10" },
+    { flag: "sm", s: "resi", e: "think", t: "Dua dari tiga temuan surat manajemen menyentuh pos yang baru kita bahas: kas yang terlambat disetor dan piutang BPJS yang tidak pernah dicocokkan. Keduanya bersinggungan dengan janji kemandirian direktur." }
+  ]},
+  { id: "b1c", part: "Bab I", date: "15 Jul 2024", time: "Senin–Selasa, Juli 2024", title: "Mengenali Pengguna Jasa", bg: "office", cast: ["nadia", "dimas"], steps: [
+    { s: "nadia", t: "Saya telusuri media tiga tahun terakhir, LPSE kabupaten, direktori putusan pengadilan, ikhtisar hasil pemeriksaan BPK, dan basis data internal KAP." },
+    { s: "dimas", e: "think", t: "Kuesioner PMPJ saya kerjakan. Untuk instansi pemerintah, “siapa pemilik manfaat” tidak dijawab seperti pada perseroan. Yang perlu dikenali: siapa yang berwenang menunjuk auditor, siapa yang menandatangani kontrak, dan pejabat publik mana yang terlibat." },
+    { s: "nadia", e: "surprised", t: "Ini menarik. Berita lokal Mei 2024: bendahara penerimaan RSUD dibebastugaskan, dan Inspektorat sedang memeriksa “selisih setoran” penerimaan pasien. Beritanya pendek, tidak menyebut angka." },
+    { flag: "setoran", n: "Risalah rapat Dewan Pengawas menambah satu petunjuk: Bupati meminta RSUD tidak menambah beban APBD karena ruang fiskal kabupaten sedang sempit." },
+    { flag: "fiskal", cast: ["nadia", "resi", "dimas"], s: "resi", t: "Bawa semua ini ke wawancara hari Selasa, sebagai <b>bahan pertanyaan, bukan tuduhan</b>." },
+    { n: "Nadia merangkum hasil penelusuran dan kuesioner PMPJ pada indeks A.110.2.", docs: ["T11", "S_pmpj"] },
+    { flag: "gugatan", n: "Tidak ada faktor yang mewajibkan KAP menolak perikatan. Tetapi status <b>PEP</b> dan kasus <b>selisih setoran</b> memerlukan uji tuntas lanjut melalui wawancara dengan manajemen." }
+  ]},
+  { id: "b1d", part: "Bab I", date: "16 Jul 2024", time: "Selasa, 16 Juli 2024 · 10.00 WIB · Ruang Rapat Direksi RSUD", title: "Wawancara Pertama (NHW-01)", bg: "rsroom", cast: ["resi", "ceng", "dedi", "maria"], steps: [
+    { n: "Di ruang rapat direksi RSUD Sanggar Raya hadir Pak Dedi Kurniawan dan Maria Sinaga. Dari KAP: Pak Resi, Pak Ceng, Pak Apryogi, dan Nadia sebagai notulis." },
+    { s: "resi", t: "Mengapa RSUD mengganti auditor tahun ini?" },
+    { s: "dedi", t: "Itu keputusan Dewan Pengawas, setelah KAP pendahulu mengaudit lima tahun berturut-turut. Tidak ada perselisihan pendapat dengan KAP Srikandi, Nakula & Rekan." },
+    { s: "dedi", e: "smile", t: "Direktur menargetkan RSUD mandiri tanpa tambahan subsidi APBD mulai 2024. Remunerasi pejabat pengelola BLUD dikaitkan dengan capaian pendapatan." },
+    { s: "resi", e: "think", t: "Bagaimana bila target itu tidak tercapai?" },
+    { s: "dedi", e: "worried", t: "Pak Direktur tidak suka mendengar kata subsidi." },
+    { s: "dedi", t: "Pada Mei 2024 bendahara penerimaan kami ganti. Ada “selisih setoran” Januari–April 2024 yang sedang ditangani Inspektorat. Nilainya belum final." },
+    { s: "dedi", e: "worried", t: "Kas BLUD per 30 Juni 2024 tinggal sekitar Rp1,8 miliar. Beberapa tagihan distributor obat sudah lewat 60 hari." },
+    { s: "dedi", t: "Kami minta laporan auditor terbit paling lambat 21 Maret 2025, karena LKPD harus disampaikan kepada BPK pada akhir Maret. Dewan Pengawas diketuai Sekretaris Daerah; salah satu anggotanya Kepala BPKAD.", doc: "NHW01" },
+    { th: "resi", e: "serious", t: "“Pak Direktur tidak suka mendengar kata subsidi.” Kalimat itu bukan bukti apa pun. Tapi aku mencatatnya." },
+    { flag: "remun", cast: ["ceng", "resi"], s: "ceng", e: "think", t: "Ada faktor yang belum ada di kuesioner: remunerasi yang dikaitkan dengan capaian pendapatan. Skemanya tidak salah, tetapi memperbesar insentif untuk menyajikan pendapatan lebih tinggi dan kewajiban lebih rendah. Saya catat sebagai faktor tekanan menurut SA 240, dibawa ke tahap penilaian risiko." }
+  ]},
+  { id: "b1e", part: "Bab I", date: "17 Jul 2024", time: "Rabu, 17 Juli 2024", title: "Tiga Temuan Dimas", bg: "office", cast: ["dimas", "ceng"], steps: [
+    { s: "dimas", e: "worried", t: "Pemeriksaan independensi seluruh personel selesai, Pak. Ada tiga hal." },
+    { s: "dimas", t: "<b>Satu:</b> divisi jasa akuntansi sektor publik kita sedang mengerjakan kontrak dengan RSUD untuk penyusunan SOP akuntansi dan perhitungan ulang jasa pelayanan 2024, nilainya Rp95 juta." },
+    { s: "dimas", e: "worried", t: "<b>Dua:</b> saya sendiri pernah magang tiga bulan di BPKAD Kabupaten Sanggar Raya pada 2023. <b>Tiga:</b> kakak kandung Nadia adalah perawat di RSUD Sanggar Raya." },
+    { q: { t: "Kantor yang ikut menghitung jasa pelayanan lalu mengaudit beban jasa pelayanan itu. Ancaman independensi apa yang paling utama?",
+      o: [["Reviu diri", 1, "Tepat. Kantor akan mengaudit angka dan kebijakan yang ikut ia hitung dan rancang. Ditambah kepentingan pribadi karena imbalan Rp95 juta."],
+          ["Advokasi", 0, "Advokasi muncul bila KAP membela posisi klien. Di sini masalahnya reviu diri: mengaudit hasil kerja sendiri."],
+          ["Intimidasi", 0, "Tidak ada tekanan dari klien di sini. Masalahnya reviu diri: mengaudit hasil kerja sendiri."]] } },
+    { s: "ceng", e: "serious", t: "RSUD bukan entitas kepentingan publik, jadi jasa nonasurans tidak otomatis dilarang. Tetapi menghitung angka yang akan diaudit berarti mengambil alih tanggung jawab manajemen.", doc: "MHE02" },
+    { n: "Sore harinya Pak Ceng menuangkan evaluasi dan pengamanannya.", docs: ["T12", "S_indep"] },
+    { cast: ["dimas", "resi", "nadia"], s: "resi", e: "smile", t: "Temuan itu bukan kesalahan. Di kabupaten kecil, hampir semua orang punya saudara yang bekerja di rumah sakit." },
+    { s: "resi", t: "Yang penting bukan menyembunyikannya, tetapi mengaturnya. Pernyataan independensi tertulis seluruh anggota tim disimpan di indeks A.150." }
+  ]},
+  { id: "b1f", part: "Bab I", date: "18 Jul 2024", time: "Kamis, 18 Juli 2024 · 14.00 WIB", title: "Bertemu Auditor Pendahulu (NHW-03)", bg: "predoffice", cast: ["resi", "laksmi"], steps: [
+    { n: "Dengan izin tertulis Direktur RSUD, Pak Resi mengirim surat kepada KAP Srikandi, Nakula & Rekan, lalu menelepon Ibu Laksmi Srikandi. Izin itu bukan formalitas: Kode Etik melarang auditor pendahulu membuka informasi klien tanpa persetujuan klien, dan meminta auditor yang diusulkan berkomunikasi dengan auditor pendahulu sebelum menerima penunjukan." },
+    { cast: ["resi", "laksmi", "ceng", "dimas"], s: "laksmi", t: "Tidak ada ketidaksepakatan dengan manajemen soal penerapan SAP atau lingkup audit. Tidak ada indikasi pelanggaran hukum yang kami ketahui sampai tanggal laporan 2023." },
+    { s: "laksmi", t: "Pada 2023 ada dua koreksi audit yang disetujui: tambahan penyisihan atas klaim BPJS berstatus <i>dispute</i>, <b>Rp233,8 juta</b>, dan pisah batas pendapatan BPJS Desember, <b>Rp412 juta</b>." },
+    { s: "laksmi", e: "think", t: "Satu salah saji tidak dikoreksi karena di bawah materialitas: selisih setoran kasir <b>Rp41 juta</b>." },
+    { s: "laksmi", t: "Berita acara hasil verifikasi BPJS dan rekap pembayaran sering terlambat diserahkan. Mintalah datanya sejak interim." },
+    { s: "laksmi", e: "smile", t: "Kami bersedia memberi akses ke KKA saldo awal: <i>lead schedule</i>, rekap piutang BPJS per bulan pelayanan, berita acara stok opname Desember 2023, serta daftar aset tetap dan aset rusak berat. Imbalan audit 2023, Rp185 juta, sudah lunas.", docs: ["NHW03", "S_pendahulu"] },
+    { cast: ["resi", "laksmi"], time: "Di ujung pertemuan, di luar notulen", s: "laksmi", e: "serious", t: "Selisih setoran yang kami temukan dulu kecil-kecil, Pak Resi, dan selalu muncul sesudah libur panjang. Dari berita, saya dengar tahun ini angkanya tidak kecil lagi." },
+    { flag: "pola", n: "Auditor pendahulu tidak sedang menuduh; ia sedang menunjukkan <b>pola</b>. Pak Resi mencatatnya sebagai area perhatian, bukan simpulan." },
+    { bg: "car", cast: ["dimas", "resi"], time: "Perjalanan pulang", s: "dimas", e: "think", t: "Pak, bolehkah kita mengandalkan pekerjaan auditor pendahulu untuk saldo awal?" },
+    { s: "resi", t: "SA 510 memperbolehkan kita mempertimbangkan KKA pendahulu, tetapi simpulan atas saldo awal tetap tanggung jawab KAP GAR. KKA pendahulu adalah <b>titik awal, bukan pengganti prosedur</b>." }
+  ]},
+  { id: "b1g", part: "Bab I", date: "18 Jul 2024", time: "Kamis sore, 18 Juli 2024", title: "Cukupkah Orang dan Waktunya?", bg: "office", cast: ["ceng", "resi"], steps: [
+    { s: "ceng", t: "Ini daftar personel dan rencana jam. Audit RSUD butuh sekitar <b>600 jam</b>: termasuk penghitungan kas mendadak di kasir dan brankas bendahara, observasi stok opname di gudang farmasi dan empat depo pada akhir Desember, serta pengujian klaim BPJS." },
+    { s: "ceng", e: "think", t: "Kita juga butuh auditor TI untuk menguji pengendalian umum TI SIMRS, dan pakar koding klinis untuk menilai ketepatan koding dan <i>grouping</i> klaim.", doc: "T13" },
+    { w: "jam", t: "Total jam tersedia kurang 14 jam (600 vs 586). Masalah sebenarnya ada pada komposisinya. Arahkan kursor ke setiap baris." },
+    { s: "resi", e: "serious", t: "Kekurangan terbesar justru pada manajer dan auditor TI, dua peran yang paling dibutuhkan untuk klien dengan SIMRS, spreadsheet akuntansi, dan kas yang bermasalah. Menurut SA 220, kecukupan sumber daya tanggung jawab partner, bukan bagian penjadwalan." },
+    { cast: ["dewi", "ceng", "resi"], n: "Solusinya disusun satu per satu. <b>Bu Dewi Hariyani</b>, manajer yang pernah mengaudit BLU perguruan tinggi, bergabung sebagai manajer pendamping." },
+    { s: "ceng", t: "Saya cari auditor TI kontrak yang pernah menguji SIMRS. Pakar koding klinis kita pakai sebagai pakar auditor sesuai SA 620, sehingga kompetensi dan objektivitasnya dievaluasi sebelum laporannya diandalkan.", doc: "S_sdm" }
+  ]},
+  { id: "b1h", part: "Bab I", date: "19 Jul 2024", time: "Jumat pagi, 19 Juli 2024", title: "HPS Rp185 Juta", bg: "office", cast: ["dewi", "resi"], steps: [
+    { s: "dewi", e: "worried", t: "Pak, PPK BLUD mengirim harga perkiraan sendiri (HPS): Rp185 juta, sama dengan kontrak tahun lalu. Penawaran di atas HPS otomatis gugur." },
+    { n: "Imbalan yang dihitung tim adalah <b>Rp220 juta</b>. Turun ke Rp185 juta berarti memangkas hampir 16% imbalan dan sekitar 82 jam, dan area yang paling mudah dipangkas adalah penghitungan kas mendadak, observasi depo farmasi, dan pengujian klaim: justru area yang paling berisiko tahun ini." },
+    { s: "dewi", t: "Saya sudah susun simulasinya, dan sengaja saya tunjukkan dari mana jam akan dipangkas.", doc: "T14" },
+    { q: { t: "Apa yang dilakukan Pak Resi?",
+      o: [["Menerima HPS dan memangkas 82 jam", 0, "Bukan itu. Kode Etik: imbalan terlalu rendah menimbulkan ancaman kepentingan pribadi, dan jam yang terpangkas justru di area paling berisiko."],
+          ["Menolak memangkas jam, mengirim surat keberatan tertulis dengan dua tawaran efisiensi", 1, "Tepat. Ia menolak memangkas jam, tetapi tidak menolak efisiensi."],
+          ["Mundur dari pengadaan", 0, "Pak Resi tidak mundur. Ia menyampaikan keberatan secara tertulis sebelum penawaran."]] } },
+    { s: "resi", e: "serious", t: "HPS tahun lalu disusun ketika kas RSUD masih Rp6 miliar lebih dan belum ada kasus selisih setoran. Saya menolak memangkas jam, tetapi tidak menolak efisiensi." },
+    { s: "resi", t: "Bu Dewi, tolong tulis surat kepada PPK BLUD, tembusan Dewan Pengawas: rincian jam dan tarif per tingkat, alasan perubahan risiko sejak tahun lalu, dan dua tawaran efisiensi: daftar permintaan data sejak interim, serta analitik data SIMRS dan BKU dengan Excel." },
+    { s: "resi", e: "smile", t: "Kalau harus hemat, hematlah dengan data, bukan dengan bukti." },
+    { cast: ["ppk", "resi"], time: "Menjelang siang · telepon dari PPK BLUD", s: "ppk", t: "Setelah berkonsultasi dengan Ketua Dewan Pengawas, HPS kami tetapkan ulang menjadi Rp220 juta sebelum undangan penawaran resmi terbit, dengan syarat rincian jam dan tarif dilampirkan dalam penawaran.", doc: "S_fee" }
+  ]},
+  { id: "b1i", part: "Bab I", date: "19 Jul 2024", time: "Jumat, 19 Juli 2024 · 16.00", title: "Keputusan Penerimaan", bg: "office", cast: ["ceng", "resi", "apryogi"], steps: [
+    { n: "Pak Ceng dan Pak Apryogi menyerahkan rangkuman. Pak Resi meminta risiko perikatan dirangkum dalam satu matriks agar keputusannya dapat ditelusuri.", doc: "T15" },
+    { w: "score", t: "KAP GAR memakai skor 1–5 per faktor; total di atas 40 mengharuskan persetujuan Komite Penerimaan Klien. Skor tertinggi: kondisi keuangan klien dan kualitas pengendalian." },
+    { s: "apryogi", t: "Integritas pengelola kami beri skor 3, bukan 2, karena kasus selisih setoran belum selesai dan nilainya belum diketahui, meskipun belum ada indikasi yang menyentuh pimpinan." },
+    { s: "ceng", t: "Kepentingan publik di sini tidak berasal dari pasar modal, tetapi dari dana publik dan konsolidasi ke LKPD. Total skor 32, di bawah ambang 40." },
+    { s: "resi", e: "serious", t: "Angka tidak mengambil keputusan sendiri. Skor ini kita pakai untuk memastikan tidak ada faktor penting yang terlewat. Perikatan saya terima, dengan syarat.", doc: "SYARAT" },
+    { cast: ["resi", "tangguh"], n: "Kebijakan mutu KAP GAR mewajibkan penelaahan mutu untuk perikatan sektor publik dengan skor risiko di atas 30. Pak Resi menunjuk Pak Tangguh Sang Putro, partner yang tidak terlibat dalam tim." },
+    { s: "resi", e: "smile", t: "Tugasmu justru mencari celah di pekerjaan saya." },
+    { s: "tangguh", e: "smile", t: "Itu sebabnya kamu pilih saya, kan?" },
+    { time: "Kamis, 1 Agustus 2024", n: "Surat perikatan ditandatangani, sehari setelah komponen perhitungan jasa pelayanan dihentikan. Surat tugas A.140 menempatkan Nadia pada persediaan, aset tetap, dan pengungkapan, jauh dari pengujian jasa pelayanan; Dimas memegang kas dan utang belanja.", docs: ["T16", "S_terima"] }
+  ]},
+  { id: "b1j", part: "Bab I", date: "5 Agu 2024", time: "Senin, 5 Agustus 2024 · Rapat kick-off", title: "Peta Perjalanan Audit", bg: "kapmeeting", cast: ["resi", "reza", "ceng"], steps: [
+    { w: "siklus", t: "Pak Resi membuka rapat dengan satu gambar: lingkaran empat tahap audit. Klik setiap tahap." },
+    { s: "resi", t: "Kode ini juga awalan indeks KKA ATLAS kita. Siapa pun yang membuka berkas RSUD tahun depan harus bisa menelusuri dari risiko ke prosedur, dari prosedur ke bukti, dan dari bukti ke opini." },
+    { n: "SPAP memuat 37 SA dalam enam kelompok: prinsip umum dan tanggung jawab, penilaian risiko, bukti audit, penggunaan hasil pekerjaan pihak lain, kesimpulan audit dan pelaporan, serta area khusus. <b>SA 230</b> menjadi poros dokumentasi seluruh tahap: indeks dan referensi silang, sumber data, penyusun dan penelaah, tickmark, dan simpulan." },
+    { s: "reza", t: "TABK adalah penggunaan perangkat lunak untuk mengumpulkan, mengolah, menganalisis, dan mendokumentasikan bukti audit. Ada tiga pendekatan: audit <b>di sekitar</b> komputer (uji masukan dan keluaran), audit <b>dengan</b> komputer (olah data klien dengan tools audit), dan audit <b>melalui</b> komputer (uji logika dan pengendalian sistem)." },
+    { s: "reza", e: "smile", t: "Untuk RSUD kita fokus pada pendekatan kedua: Excel sebagai tools utama (Pivot Table, Filter, SUMIFS, lookup), ATLAS sebagai kerangka dokumentasi, dan aplikasi analitik seperti IDEA atau ACL sebagai pembanding." },
+    { s: "reza", e: "think", t: "Masalahnya, data RSUD tersebar di tiga tempat yang tidak saling terhubung: SIMRS untuk layanan dan billing, E-Klaim untuk klaim BPJS, aplikasi keuangan daerah untuk BKU. Jurnal akrualnya di spreadsheet." },
+    { w: "tabk", t: "Karena itu alur kerja TABK tidak boleh dilompati. Klik langkah ketiga." },
+    { s: "reza", e: "serious", t: "Langkah ketiga paling sering dilupakan. Analisis atas data yang tidak lengkap menghasilkan simpulan yang menyesatkan." },
+    { s: "ceng", t: "Ini peta keterkaitan tahap, aktivitas, SA utama, indeks KKA, dan tools. Baris A1 berisi pekerjaan yang baru saja kita selesaikan.", doc: "T17" },
+    { s: "reza", t: "Nilai tambah TABK makin besar ketika volume transaksi yang diuji makin besar, jadi peran tertingginya ada di tahap B.", docs: ["T18", "S_siklus"] }
+  ]},
+  { id: "b1k", part: "Bab I", date: "5 Agu 2024", time: "Malam setelah kick-off", title: "Buku Catatan Pak Resi", bg: "night", cast: ["resi"], steps: [
+    { n: "Malam itu Pak Resi menulis tiga baris di buku catatannya, kebiasaan yang ia lakukan di awal setiap perikatan." },
+    { note: 1, th: "resi", e: "think", t: "Satu. Janji tanpa subsidi dan remunerasi berbasis pendapatan: dari mana pendapatan tambahan bisa “ditemukan”?" },
+    { note: 2, th: "resi", e: "think", t: "Dua. Selisih setoran selalu muncul sesudah libur panjang, dan tahun ini bendaharanya diganti. Kebetulan?" },
+    { note: 3, th: "resi", e: "serious", t: "Tiga. Piutang BPJS dan tagihan yang belum dibayar: dua angka yang paling mudah digeser tanpa menyentuh kas." },
+    { n: "Ketiganya belum menjadi temuan, tetapi cukup untuk mengarahkan perhatian tim. Klien diterima dengan syarat, tim dibentuk, dan peta perjalanan audit tersedia." },
+    { n: "Jadwal di surat perikatan berjalan: interim Oktober–November 2024, penghitungan kas dan observasi stok opname 31 Desember 2024, lapangan akhir mulai 13 Januari 2025. Jawaban atas tiga catatan itu baru bisa dicari ketika laporan keuangan in-house 2024 tiba." }
+  ]},
+
+  /* =========================== BAB II =========================== */
+  { id: "b2a", part: "Bab II", date: "10 Jan 2025", time: "Jumat, 10 Januari 2025 · 15.10", title: "Angka Akhirnya Datang", bg: "office", cast: ["resi"], steps: [
+    { n: "Surel dari Bapak Dedi Kurniawan masuk ke kotak surat Pak Resi dengan tiga lampiran.", doc: "EMAIL_LK" },
+    { n: "Lampiran pertama berisi tujuh komponen laporan keuangan in-house 2024 menurut PSAP 13, dengan angka komparatif 2023 auditan KAP Srikandi, Nakula & Rekan. Angkanya dalam ribuan Rupiah dan sama dengan saldo buku besar Accurate RSUD.", docs: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"] },
+    { n: "Tiga hal membuat tabel-tabel ini penting. <b>Pertama</b>, LK in-house adalah asersi manajemen yang akan diuji; setiap angkanya klaim yang belum diverifikasi. <b>Kedua</b>, kolom 2023 telah diaudit auditor pendahulu, sehingga menjadi titik awal pengujian saldo awal (SA 510). <b>Ketiga</b>, LRA dan LAK berbasis kas, sedangkan Neraca dan LO berbasis akrual. Selisih keduanya sering menjadi petunjuk pertama tentang area berisiko." },
+    { th: "resi", e: "surprised", t: "LO dulu. Defisit Rp15,85 miliar, lebih buruk daripada Rp9,64 miliar tahun lalu, padahal ada pendapatan baru dari APBD sebesar Rp1,45 miliar." },
+    { flag: "apbd", w: "kas", p: 4, t: "Kas di neraca: Rp6,58 miliar menjadi Rp1,71 miliar. Sementara itu piutang justru naik, utang belanja hampir dua kali lipat." },
+    { cast: ["resi", "ceng"], s: "resi", e: "think", t: "Kalau janji itu benar-benar menekan, angka yang paling menarik bukan defisitnya, tetapi pos-pos yang membuat defisit itu tidak lebih besar lagi." },
+    { cast: ["apryogi", "nadia", "dimas"], n: "Pekerjaan dibagi tiga. Pak Apryogi menyiapkan usulan materialitas untuk rapat Senin pagi. Nadia menyusun prosedur analitis awal dalam workbook yang sama, supaya perubahan angka di satu sheet langsung terlihat di sheet lain. Dimas mendapat tugas yang tampak paling sederhana: memastikan setiap angka LK cocok dengan neraca saldo sebelum siapa pun mulai menghitung." },
+    { n: "Pak Resi sendiri menahan diri untuk tidak membahas angka lebih jauh. Ia ingin tim menemukan kejanggalan dengan cara mereka sendiri, bukan sekadar mengikuti dugaannya." }
+  ]},
+  { id: "b2b", part: "Bab II", date: "10 Jan 2025", time: "Akhir pekan, Januari 2025", title: "Uji Kelengkapan Data", bg: "office", cast: ["dimas", "ceng"], steps: [
+    { s: "ceng", e: "serious", t: "Jangan anggap remeh, Dimas. Analisis secanggih apa pun sia-sia bila dibangun di atas angka yang tidak cocok dengan pembukuan." },
+    { s: "dimas", t: "Saya kerjakan dari dua arah. Dari bawah: jumlahkan ulang neraca saldo dari buku besar, pastikan mutasi debit sama dengan kredit. Dari atas: cocokkan saldo setiap akun dengan Neraca dan LO, lalu uji hubungan antarlaporan." },
+    { n: "Hubungan antarlaporan sektor publik: defisit LO = baris defisit di LPE; ekuitas akhir LPE = ekuitas Neraca; kas akhir LAK = kas Neraca. Satu uji lagi menghubungkan dua basis: selisih pendapatan jasa layanan LO (akrual) dan LRA (kas) harus dapat dijelaskan oleh perubahan piutang.", doc: "T25" },
+    { q: { t: "Ketujuh uji menghasilkan selisih nol. Apa simpulan yang tepat di kolom simpulan?",
+      o: [["“Data andal.”", 0, "Itu yang hampir ditulis Dimas. Pak Ceng menggeleng: yang terbukti baru konsistensi aritmetis."],
+          ["“Data lengkap dan konsisten untuk dipakai pada A.210 dan A.220.”", 1, "Tepat. Simpulan ditulis lebih hati-hati, karena angka yang salah pun bisa konsisten."]] } },
+    { s: "ceng", e: "serious", t: "Yang kamu buktikan baru konsistensi aritmetis. Angka yang salah pun bisa konsisten di tujuh laporan." },
+    { flag: "lolra", s: "dimas", e: "think", t: "Uji nomor 7 saya beri tanda seru. Selisih pendapatan akrual dan kas, Rp360,0 juta, seluruhnya ditopang oleh kenaikan piutang. Piutang BPJS jadi akun pertama di daftar perhatian saya." }
+  ]},
+  { id: "b2c", part: "Bab II", date: "13 Jan 2025", time: "Senin, 13 Januari 2025 · 08.30", title: "Tiga Lapis Materialitas", bg: "kapmeeting", cast: ["apryogi", "resi", "nadia"], steps: [
+    { s: "apryogi", t: "SA 320 paragraf 8: tujuan auditor adalah menerapkan konsep materialitas secara tepat dalam perencanaan dan pelaksanaan audit. Kata kuncinya <b>tepat</b>. Bukan sekadar menghitung persentase dari angka yang paling besar." },
+    { w: "lapis", t: "Pak Apryogi menggambar tiga lapis di papan tulis. Klik setiap lapis.", doc: "S_lapis" },
+    { n: "Untuk RSUD, pengguna laporan adalah Dewan Pengawas, Bupati dan DPRD yang menyetujui subsidi, serta BPK yang memeriksa LKPD. Keputusan mereka menyangkut dana publik, sehingga ukuran “material” pun dibaca dari kacamata itu." },
+    { s: "apryogi", t: "SA 320 paragraf A4 menyebut faktor penentu tolok ukur: unsur LK, pos yang menjadi fokus pengguna, sifat entitas, struktur pendanaan, dan stabilitas tolok ukur. Ini kebijakan materialitas kantor kita.", docs: ["T21", "T26"] },
+    { s: "apryogi", e: "serious", t: "Rentang itu bukan angka wajib SA 320, tetapi kebijakan kantor kita. Di dalam rentang, kita bebas memilih asal alasannya ditulis. Di luar rentang, harus ada persetujuan partner." },
+    { s: "apryogi", t: "RSUD jelas masuk baris sektor publik nirlaba. Laba tidak bisa dipakai: defisit LO Rp15,85 miliar dan berubah 64% dalam setahun, sehingga materialitas akan ikut berayun. Tersisa tiga kandidat.", doc: "T27" },
+    { q: { t: "Tolok ukur mana yang akan dipilih tim?",
+      o: [["Total aset (Rp53,13 miliar)", 0, "Itu juga pertanyaan Nadia. Masalahnya: hampir 15% aset adalah alat rusak berat yang menunggu dihapus."],
+          ["Total pendapatan-LO (Rp30,28 miliar)", 0, "Pendapatan-LO turun, dan sebagian besar klaim diakui saat berkas diajukan, sebelum BPJS memverifikasi. Asersinya sendiri berisiko."],
+          ["Total belanja LRA (Rp34,79 miliar)", 1, "Tepat. Sejalan dengan SA 320 A10: jumlah biaya sebagai tolok ukur entitas sektor publik."]] } },
+    { s: "nadia", e: "think", t: "Kalau total aset yang dipakai, materialitasnya Rp531 juta dan sampel kita jauh lebih kecil. Bukankah aset angka terbesar di neraca?" },
+    { s: "resi", t: "Pertanyaannya bukan angka mana yang terbesar, tetapi angka mana yang paling diperhatikan pengguna." },
+    { s: "resi", e: "serious", t: "Hampir 15% aset RSUD adalah alat rusak berat yang menunggu dihapus. Tolok ukur yang ikut membesar karena aset yang tidak terpakai akan membuat tim longgar di tempat yang salah." },
+    { s: "apryogi", t: "Pendapatan-LO juga sudah ditimbang. Angkanya turun, dan sebagian besar klaim diakui saat berkas diajukan, sebelum BPJS memverifikasi. Memakai tolok ukur yang asersinya justru berisiko sama saja dengan menakar dengan gelas yang retak." },
+    { s: "apryogi", e: "smile", t: "Jadi pilihannya <b>total belanja LRA</b>, sesuai SA 320 A10. Persentasenya <b>1%</b>, batas bawah, sesuai kebijakan kantor untuk entitas sektor publik dan perikatan tahun pertama. Pengguna laporan RSUD sensitif terhadap salah saji atas dana publik." }
+  ]},
+  { id: "b2d", part: "Bab II", date: "13 Jan 2025", time: "Senin, 13 Januari 2025 · rapat berlanjut", title: "Materialitas Pelaksanaan", bg: "kapmeeting", cast: ["apryogi", "resi", "ceng"], steps: [
+    { n: "Salah saji jarang datang sendirian. Sepuluh salah saji kecil yang masing-masing tidak material dapat menjadi material bila dijumlahkan, apalagi ditambah yang tidak terdeteksi. Itulah <b>risiko agregasi</b> yang ditekan oleh PM. Menurut SA 320 A13, penetapannya bukan perhitungan mekanis." },
+    { s: "apryogi", t: "Kebijakan kantor: PM 50%–75% dari materialitas keseluruhan, dengan pita 50%–60% untuk perikatan berisiko tinggi. Faktor risikonya sudah tercatat semua di berkas pra-perikatan.", doc: "T28" },
+    { q: { t: "Lima faktor, semuanya menekan ke bawah. Berapa persen PM yang akhirnya ditetapkan?",
+      o: [["55%", 0, "Itu tawaran Pak Ceng karena kasus selisih setoran. Pak Resi menahannya."],
+          ["60%", 1, "Tepat: usulan Pak Apryogi yang disetujui Pak Resi."],
+          ["75%", 0, "75% untuk perikatan berisiko rendah. RSUD tahun pertama dengan temuan berulang jelas berisiko tinggi."]] } },
+    { s: "apryogi", t: "Saya usulkan 60%." },
+    { s: "ceng", e: "worried", t: "Bagaimana kalau 55%, mengingat kasus selisih setoran?" },
+    { s: "resi", e: "serious", t: "Risiko kas akan kita jawab dengan prosedur khusus pada akun kas, bukan dengan menurunkan PM seluruh laporan." },
+    { n: "Batas salah saji yang jelas tidak material: 5% dari materialitas keseluruhan, sesuai kebijakan KAP GAR." },
+    { s: "resi", t: "Satu lagi, SA 320 A11. Remunerasi pejabat pengelola BLUD dikaitkan dengan capaian pendapatan, dan pengungkapannya pasti dibaca DPRD. Untuk pengungkapan itu kita tetapkan <b>materialitas spesifik</b> yang lebih rendah." },
+    { s: "resi", e: "think", t: "Sebelum rapat ditutup, hitung ulang dengan dua tolok ukur lain, persentase dan PM yang sama. Kalau kelak ada yang bertanya mengapa bukan total aset, jawabannya harus sudah ada di kertas kerja, bukan di ingatan kita.", docs: ["A210", "T29"] },
+    { w: "bench", t: "Bandingkan ketiga tolok ukur. Perhatikan pos pemulihan penyisihan piutang 2023, Rp261,6 juta." },
+    { n: "Perbedaannya tidak kecil. Dengan total aset, PM naik menjadi Rp318,6 juta, sehingga pemulihan penyisihan 2023 <b>keluar</b> dari daftar akun material. Satu pilihan tolok ukur dapat membuat pos yang sensitif lolos dari perhatian. Karena itulah alasan pemilihannya perlu ditulis." }
+  ]},
+  { id: "b2e", part: "Bab II", date: "13 Jan 2025", time: "Senin, 13 Januari 2025 · siang", title: "Mencari Tempat untuk Bertanya", bg: "office", cast: ["nadia", "resi"], steps: [
+    { n: "Siang harinya giliran Nadia. SA 315 paragraf 14 meminta tiga jenis prosedur penilaian risiko: <b>inkuiri</b>, <b>prosedur analitis</b>, serta <b>observasi dan inspeksi</b>. Inkuiri menyusul pada wawancara manajemen; observasi sudah dimulai saat stok opname akhir Desember.", doc: "S_analitis" },
+    { s: "nadia", t: "Menurut A27–A29, prosedur analitis membantu menemukan inkonsistensi, transaksi tidak biasa, serta angka, rasio, dan pola tak terduga, terutama yang berkaitan dengan risiko kecurangan. Datanya boleh nonkeuangan, misalnya pendapatan dibandingkan jumlah tempat tidur atau kunjungan pasien." },
+    { s: "resi", e: "smile", t: "Dan ingat, prosedur ini bukan pengujian. Tujuannya menemukan tempat untuk mulai bertanya." },
+    { s: "nadia", t: "Saya pakai Excel sebagai TABK (A31). Seluruh rumus merujuk ke sheet Data LK, jadi perubahan angka klien otomatis mengalir ke semua analisis. Perbandingan dan vertikal di A.220.1, rasio di A.220.2.", doc: "T22" },
+    { s: "nadia", e: "think", t: "Hasilnya tetap harus dibaca dengan nalar: angka yang tidak biasa belum tentu salah, dan angka yang tampak wajar belum tentu benar. Setiap sinyal saya tulis bersama dugaan penyebabnya." }
+  ]},
+  { id: "b2f", part: "Bab II", date: "13 Jan 2025", time: "A.220.1 · Analisis perbandingan", title: "Yang Bergerak Berlawanan Arah", bg: "office", cast: ["nadia"], steps: [
+    { s: "nadia", t: "Dua saringan sekaligus: perubahan ≥ PM (Rp208,2 juta) <b>dan</b> ≥ 20%. Akun yang lolos keduanya ditandai tidak wajar dan wajib dijelaskan. Subtotal tidak dinilai sendiri, karena penyimpangannya selalu berasal dari akun pembentuknya.", doc: "T30" },
+    { w: "filter", t: "Akun yang paling banyak dibahas tim. Arahkan kursor ke setiap batang." },
+    { s: "nadia", e: "surprised", t: "Piutang saya tandai juga, walaupun naiknya cuma 6,7%. Kebijakan kantor meminta akun yang bergerak berlawanan arah dengan akun terkaitnya ikut ditandai." },
+    { flag: "arah", s: "nadia", e: "serious", t: "Pendapatan jasa layanan turun 10,5%, sementara piutang yang lahir dari pendapatan itu justru naik 6,7%. Dua angka yang seharusnya searah malah berlawanan, dan penyisihannya turun hampir 90%." },
+    { flag: "utang", n: "Bagi auditor, yang mencurigakan bukan hanya besarnya perubahan, tetapi juga <b>arahnya</b>." }
+  ]},
+  { id: "b2g", part: "Bab II", date: "13 Jan 2025", time: "A.220.1 · Analisis vertikal", title: "Satu Baris yang Membuat Hening", bg: "kapmeeting", cast: ["nadia", "ceng", "resi"], steps: [
+    { n: "Analisis vertikal (<i>common size</i>) menyatakan setiap pos sebagai persentase dari total: Neraca terhadap total aset, LO terhadap total pendapatan-LO. Bila perbandingan menunjukkan <i>apa</i> yang berubah, vertikal menunjukkan bagaimana <i>struktur</i> laporan bergeser. Perubahan porsi ≥ 2 poin diberi catatan.", doc: "T31" },
+    { flag: "bj", n: "Satu baris membuat ruangan hening. Beban barang dan jasa setara <b>116%</b> dari seluruh pendapatan RSUD. Sebelum membayar pegawai dan menghitung penyusutan, rumah sakit sudah defisit dari satu pos beban saja." },
+    { s: "ceng", e: "serious", t: "Klaim kemandirian itu tidak didukung angka." },
+    { s: "resi", e: "think", t: "<b>Belum</b> didukung angka. Kita belum tahu apakah angkanya benar." }
+  ]},
+  { id: "b2h", part: "Bab II", date: "13 Jan 2025", time: "A.220.2 · Analisis rasio", title: "Rasio yang Bercerita Searah", bg: "office", cast: ["nadia"], steps: [
+    { s: "nadia", t: "Kebijakan kantor minta minimal lima rasio; saya pilih sembilan: likuiditas, aktivitas, solvabilitas, dan kinerja. Dua yang terakhir khas BLUD: <b>rasio kemandirian</b> (seberapa besar belanja dibiayai pendapatan sendiri tanpa APBD) dan <b>realisasi pendapatan terhadap anggaran RBA</b>.", doc: "T32" },
+    { w: "rasio", t: "Sembilan rasio, 2023 → 2024. Klik setiap kartu untuk membaca interpretasinya." },
+    { s: "nadia", e: "serious", t: "Likuiditas memburuk tajam, piutang makin lama tertagih, tetapi cakupan penyisihan justru turun dari 4,9% menjadi 0,5%. Stok obat tinggal cukup sembilan hari, sejalan dengan utang belanja yang membengkak dan distributor yang mulai menahan pengiriman." },
+    { s: "nadia", e: "smile", t: "Sebelum menyerahkan workbook, dua rasio saya hitung ulang manual dari laporan cetak. Hasilnya sama dengan Excel. Saya catat sebagai bukti bahwa rumusnya sudah diuji." }
+  ]},
+  { id: "b2i", part: "Bab II", date: "13 Jan 2025", time: "Senin, 13 Januari 2025 · 15.00", title: "Pemetaan Akun Material", bg: "kapmeeting", cast: ["apryogi", "dimas", "resi"], steps: [
+    { s: "apryogi", t: "Saldo setiap akun Neraca dan LO saya bandingkan dengan PM Rp208,2 juta. Yang sama dengan atau di atas PM dicatat material dan diberi asersi relevan awal. Hasilnya <b>21 dari 27 akun</b> tergolong material.", doc: "T33" },
+    { s: "resi", t: "Akun yang tidak material jangan otomatis diabaikan. Setiap akun kecil yang bergerak janggal tetap diberi catatan." },
+    { s: "dimas", e: "think", t: "Ada dua baris yang aneh. Penyisihan piutang cuma Rp29,5 juta, jauh di bawah PM. Tapi pasangannya, pemulihan penyisihan 2023, justru material dan masuk LO sebagai surplus nonoperasional." },
+    { flag: "pemulihan", s: "dimas", e: "surprised", t: "Penyisihannya kecil karena yang lama dipulihkan seluruhnya. Lalu siapa yang memutuskan piutang lama itu tiba-tiba layak tagih?" },
+    { s: "apryogi", e: "serious", t: "Pertanyaan itu saya tulis di kolom catatan. Akun yang tidak material bisa menjadi pintu masuk bagi salah saji yang material." }
+  ]},
+  { id: "b2j", part: "Bab II", date: "13 Jan 2025", time: "Senin, 13 Januari 2025 · 16.00", title: "Simpulan RoMM Awal", bg: "kapmeeting", cast: ["ceng", "resi"], steps: [
+    { s: "ceng", t: "Sebelum simpulan, saya telaah workbook dengan daftar periksa dari SA 320 dan SA 315. Setiap ketentuan saya ubah jadi pertanyaan ya atau tidak.", doc: "T34" },
+    { s: "ceng", e: "smile", t: "Keempatnya terjawab <b>ya</b>." },
+    { s: "ceng", t: "Sekarang materialitas, pemetaan akun, dan hasil analitis saya gabungkan. Setiap sinyal angka saya pasangkan dengan temuan pra-perikatan. Sinyal yang berdiri sendiri bisa kebetulan; sinyal yang bertemu faktor risiko kualitatif jauh lebih sulit diabaikan.", doc: "T35" },
+    { w: "romm", t: "Simpulan RoMM awal per akun dan asersi, ditandatangani Pak Resi sebagai penelaah. Setiap sinyal angka bertemu faktor risiko dari Bab I." },
+    { s: "resi", e: "serious", t: "Pada tingkat laporan keuangan, RoMM <b>tinggi</b>: tekanan kemandirian bertemu pengendalian kas dan piutang yang lemah. Tiga prioritas: kas dan penerimaan kasir; piutang serta pendapatan klaim BPJS beserta pisah batasnya; dan kelengkapan utang belanja.", doc: "ROMM_FS" },
+    { th: "resi", e: "think", t: "Tingkat risiko ini masih sementara. Akan dipertajam setelah kita memahami proses bisnis RSUD dari dalam." }
+  ]},
+  { id: "b2k", part: "Bab II", date: "13 Jan 2025", time: "Senin, 13 Januari 2025 · sore", title: "Pertanyaan untuk Esok Pagi", bg: "office", cast: ["nadia", "resi"], steps: [
+    { n: "Simpulan RoMM awal memberi tahu tim <i>di mana</i> harus mencari, tetapi belum menjelaskan <i>mengapa</i> angka-angka itu bergerak. Jawabannya ada pada cara RSUD bekerja: bagaimana pasien didaftarkan, klaim diajukan, obat dipesan, dan jasa pelayanan dihitung." },
+    { s: "resi", t: "Nadia, susun satu pertanyaan terbuka untuk setiap sinyal, untuk wawancara dengan manajemen besok pagi.", doc: "T36" },
+    { s: "resi", e: "think", t: "Kalau kita bertanya apakah piutangnya sudah direkonsiliasi, jawabannya pasti sudah. Kalau kita bertanya bagaimana caranya, kita akan tahu apakah memang sudah." },
+    { s: "resi", e: "serious", t: "Jawaban manajemen nanti dibandingkan dengan data, bukan diterima begitu saja. Setiap jawaban yang tidak cocok dengan angka di A.220 menjadi pertanyaan lanjutan, bukan catatan kaki." },
+    { s: "nadia", e: "smile", t: "Keenam pertanyaan sudah saya salin ke lembar wawancara, Pak." }
+  ]},
+  { id: "b2l", part: "Bab II", date: "13 Jan 2025", time: "Malam, 13 Januari 2025", title: "Catatan Keempat", bg: "night", cast: ["resi"], steps: [
+    { n: "Malam itu Pak Resi membuka buku kecilnya lagi. Di bawah tiga catatan dari bulan Agustus, ia menambahkan satu baris." },
+    { note: 4, th: "resi", e: "serious", t: "Empat. Defisit yang membesar ditutup dengan dua angka yang paling mudah diatur: pemulihan penyisihan dan piutang klaim. Besok, tanyakan siapa yang memutuskan keduanya." },
+    { n: "Langkah pertama tahap penilaian risiko selesai: materialitas ditetapkan beserta alasannya, sinyal analitis dibaca, akun material dipetakan, dan semuanya dirangkum menjadi RoMM awal. Berikutnya: memahami entitas dan lingkungannya, supaya setiap sinyal punya penjelasan, atau justru menjadi dugaan yang lebih tajam." },
+    { time: "Esok pagi · Selasa, 14 Januari 2025 · 09.00", w: "esok", t: "Tim Pak Resi akan mewawancarai enam pejabat RSUD. Transkrip wawancara itulah babak berikutnya." },
+    { n: "<b>Bersambung.</b> Dan di ujung perjalanan, pagi 21 Maret 2025 masih menunggu Pak Resi di lantai 11." }
+  ]}
+];
+
+</script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s);
+const fmt = n => n.toLocaleString("id-ID");
+const ICON = { Tabel: "📊", Notulen: "🗒️", Memo: "📝", Standar: "📘", Profil: "🏥", Surel: "✉️", Keputusan: "✅" };
+const ORGC = { "KAP GAR": "var(--kap)", "RSUD": "var(--rsud)", "Auditor pendahulu": "var(--prev)" };
+
+/* ---------------------------------------------------------------- avatar */
+function avatar(id, expr) {
+  const c = CHARS[id], L = c.look, sk = L.skin, hc = L.hairC, uid = id + Math.random().toString(36).slice(2, 7);
+  const shade = "rgba(0,0,0,.12)";
+  let back = "", front = "", body = "", acc = "";
+  // body / clothing
+  const bodyPath = "M14 260 C16 196 52 172 100 170 C148 172 184 196 186 260 Z";
+  let defs = "";
+  if (L.batik) defs += `<pattern id="bt${uid}" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="${L.cloth}"/><circle cx="9" cy="9" r="4" fill="none" stroke="rgba(255,236,190,.55)" stroke-width="1.6"/><path d="M0 0 L4 4 M18 0 L14 4 M0 18 L4 14 M18 18 L14 14" stroke="rgba(255,236,190,.45)" stroke-width="1.4"/></pattern>`;
+  const clothFill = L.batik ? `url(#bt${uid})` : (L.coat ? "#fbfbfb" : L.cloth);
+  body += `<path d="${bodyPath}" fill="${clothFill}" stroke="rgba(0,0,0,.15)"/>`;
+  if (L.coat) {
+    body += `<path d="M78 172 L100 214 L122 172 Z" fill="${L.shirt}"/><path d="M78 172 L96 222 L86 260 M122 172 L104 222 L114 260" stroke="#d8d8d8" stroke-width="3" fill="none"/>`;
+    body += `<path d="M70 178 C60 205 66 225 84 232 M130 178 C140 205 134 225 116 232" stroke="#3b3b3b" stroke-width="3" fill="none"/><circle cx="100" cy="236" r="7" fill="#9aa4ae" stroke="#3b3b3b" stroke-width="2"/>`;
+  } else if (L.tie || L.shirt) {
+    body += `<path d="M80 171 L100 206 L120 171 Z" fill="${L.shirt || "#fff"}"/>`;
+    if (L.tie) body += `<path d="M95 182 L105 182 L109 232 L100 246 L91 232 Z" fill="${L.tie}"/><path d="M94 176 L106 176 L105 184 L95 184Z" fill="${L.tie}"/>`;
+    body += `<path d="M80 171 L92 214 L76 190 Z M120 171 L108 214 L124 190Z" fill="rgba(0,0,0,.18)"/>`;
+  } else if (L.polo) {
+    body += `<path d="M82 170 L100 190 L118 170 L112 166 L100 178 L88 166 Z" fill="rgba(255,255,255,.85)"/><line x1="100" y1="190" x2="100" y2="214" stroke="rgba(255,255,255,.8)" stroke-width="2"/>`;
+  } else if (!L.female || L.hair !== "hijab") {
+    body += `<path d="M84 170 C90 184 110 184 116 170" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="3"/>`;
+  }
+  if (L.lanyard) acc += `<path d="M84 174 L98 224 M116 174 L102 224" stroke="#c0392b" stroke-width="3"/><rect x="88" y="222" width="24" height="30" rx="3" fill="#fff" stroke="#9aa"/><rect x="92" y="227" width="16" height="9" fill="#8ab"/>`;
+  if (L.pearl) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + i * 0.0875); acc += `<circle cx="${100 + Math.cos(a) * 26}" cy="${168 + Math.sin(a) * 16}" r="3.2" fill="#f7f3ea" stroke="#cfc6b3" stroke-width=".8"/>`; }
+  // hair behind
+  if (L.hair === "long") back += `<path d="M48 92 C40 150 44 200 60 214 L140 214 C156 200 160 150 152 92 C150 50 126 36 100 36 C74 36 50 50 48 92Z" fill="${hc}"/>`;
+  if (L.hair === "bob") back += `<path d="M46 96 C42 138 50 160 64 166 L136 166 C150 160 158 138 154 96 C152 52 128 38 100 38 C72 38 48 52 46 96Z" fill="${hc}"/>`;
+  if (L.hair === "bun") back += `<circle cx="100" cy="34" r="18" fill="${hc}"/>`;
+  if (L.hair === "hijab") back += `<path d="M38 104 C36 52 66 30 100 30 C134 30 164 52 162 104 C162 140 158 160 172 196 C150 214 120 220 100 220 C80 220 50 214 28 196 C42 160 38 140 38 104Z" fill="${hc}"/>`;
+  // neck & head
+  const neck = `<path d="M84 136 L84 172 C92 180 108 180 116 172 L116 136 Z" fill="${sk}"/><path d="M84 150 C94 158 106 158 116 150 L116 140 L84 140Z" fill="${shade}"/>`;
+  const head = `<ellipse cx="54" cy="104" rx="8" ry="11" fill="${sk}"/><ellipse cx="146" cy="104" rx="8" ry="11" fill="${sk}"/><ellipse cx="100" cy="98" rx="47" ry="55" fill="${sk}"/>`;
+  // hair front
+  const H = {
+    short: `<path d="M53 94 C48 52 74 38 100 38 C128 38 154 52 147 94 C142 74 132 62 116 60 C100 66 78 62 64 70 C58 76 55 84 53 94Z" fill="${hc}"/>`,
+    neat: `<path d="M53 96 C46 50 76 36 102 37 C130 38 155 54 147 96 C143 76 138 66 128 60 C110 58 80 54 70 66 C60 76 56 86 53 96Z" fill="${hc}"/><path d="M118 40 C112 48 106 54 98 58" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none"/>`,
+    messy: `<path d="M52 96 C44 60 58 40 76 38 L80 28 L90 36 L100 24 L108 36 L120 26 L124 38 C146 42 156 62 148 96 C144 78 136 66 124 64 L116 70 L108 62 L98 70 L88 62 L78 70 C64 72 56 82 52 96Z" fill="${hc}"/>`,
+    gray: `<path d="M53 100 C48 62 66 44 84 44 C90 52 112 52 118 44 C138 46 154 62 147 100 C144 84 140 74 134 70 C130 62 124 58 118 58 C108 64 92 64 82 58 C74 60 68 64 64 72 C58 80 55 88 53 100Z" fill="${hc}"/>`,
+    bald: `<path d="M53 110 C50 92 54 80 62 74 C60 88 60 98 62 112Z M147 110 C150 92 146 80 138 74 C140 88 140 98 138 112Z" fill="${hc}"/><ellipse cx="86" cy="58" rx="16" ry="7" fill="rgba(255,255,255,.18)"/>`,
+    bob: `<path d="M52 100 C48 56 74 40 100 40 C126 40 152 56 148 100 C140 80 130 68 112 64 C96 72 76 70 62 80 C56 86 54 92 52 100Z" fill="${hc}"/>`,
+    long: `<path d="M52 104 C48 58 72 40 100 40 C128 40 152 58 148 104 C144 80 132 64 100 62 C76 64 58 76 52 104Z" fill="${hc}"/>`,
+    bun: `<path d="M54 96 C50 56 74 42 100 42 C126 42 150 56 146 96 C138 74 124 62 100 62 C78 62 62 72 54 96Z" fill="${hc}"/>`,
+    hijab: `<path d="M50 100 C50 58 74 42 100 42 C126 42 150 58 150 100 C146 72 128 54 100 54 C72 54 54 72 50 100Z" fill="${hc}" opacity=".9"/><path d="M40 108 C42 140 60 160 100 160 C140 160 158 140 160 108" fill="none" stroke="${hc}" stroke-width="12"/>`
+  };
+  front = H[L.hair] || "";
+  // face
+  const e = expr || "neutral";
+  const BR = {
+    neutral: ["M70 80 Q82 76 92 80", "M108 80 Q118 76 130 80"],
+    smile: ["M70 79 Q82 73 92 78", "M108 78 Q118 73 130 79"],
+    worried: ["M70 80 Q82 80 92 74", "M108 74 Q118 80 130 80"],
+    surprised: ["M70 72 Q82 66 92 72", "M108 72 Q118 66 130 72"],
+    serious: ["M70 76 Q82 78 93 83", "M107 83 Q118 78 130 76"],
+    think: ["M70 80 Q82 78 92 80", "M108 74 Q118 68 130 74"]
+  };
+  const MO = {
+    neutral: `<path d="M88 128 Q100 132 112 128" stroke="#7a3b2e" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+    smile: `<path d="M84 124 Q100 142 116 124 Q100 132 84 124Z" fill="#8c3b2e"/><path d="M88 126 Q100 131 112 126" fill="#fff"/>`,
+    worried: `<path d="M88 132 Q100 124 112 132" stroke="#7a3b2e" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+    surprised: `<ellipse cx="100" cy="130" rx="7" ry="9" fill="#7a2e24"/>`,
+    serious: `<path d="M89 130 L111 130" stroke="#7a3b2e" stroke-width="3.4" stroke-linecap="round"/>`,
+    think: `<path d="M90 130 Q102 132 112 125" stroke="#7a3b2e" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
+  };
+  const br = BR[e] || BR.neutral;
+  let face = `<path d="${br[0]}" stroke="${L.hair === "bald" ? "#555" : (L.hair === "gray" ? "#666" : "#2a1f1b")}" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="${br[1]}" stroke="${L.hair === "bald" ? "#555" : (L.hair === "gray" ? "#666" : "#2a1f1b")}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+  const ey = e === "surprised" ? 5.5 : 4.6;
+  face += `<g class="eyes"><ellipse cx="82" cy="96" rx="${ey}" ry="${ey + 1}" fill="#231a17"/><ellipse cx="118" cy="96" rx="${ey}" ry="${ey + 1}" fill="#231a17"/><circle cx="83.6" cy="94" r="1.5" fill="#fff"/><circle cx="119.6" cy="94" r="1.5" fill="#fff"/></g>`;
+  face += `<path d="M99 104 Q95 114 100 116 Q104 116 104 114" stroke="rgba(0,0,0,.28)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  if (e === "smile") face += `<ellipse cx="70" cy="114" rx="8" ry="4" fill="rgba(230,110,110,.3)"/><ellipse cx="130" cy="114" rx="8" ry="4" fill="rgba(230,110,110,.3)"/>`;
+  if (L.mustache) face += `<path d="M84 122 Q92 116 100 120 Q108 116 116 122 Q108 124 100 122 Q92 124 84 122Z" fill="${L.hair === "bald" ? "#8a8a8a" : hc}"/>`;
+  face += MO[e] || MO.neutral;
+  if (L.glasses) face += `<g fill="rgba(255,255,255,.12)" stroke="#2b2b2b" stroke-width="2.6"><rect x="67" y="86" width="29" height="21" rx="8"/><rect x="104" y="86" width="29" height="21" rx="8"/><path d="M96 95 Q100 92 104 95" fill="none"/></g>`;
+  if (e === "think") face += `<g fill="#c9d6ea" opacity=".85"><circle cx="162" cy="58" r="5"/><circle cx="174" cy="44" r="7"/></g>`;
+  return `<svg viewBox="0 0 200 260" role="img" aria-label="${esc(c.name)}"><defs>${defs}</defs>${back}${body}${acc}${neck}${head}${front}${face}</svg>`;
+}
+
+/* ---------------------------------------------------------------- backgrounds */
+function skyline(y, col, win) {
+  let s = "", x = 0, k = 7;
+  while (x < 1600) { k = (k * 37 + 11) % 97; const w = 60 + (k % 5) * 18, h = 120 + (k % 7) * 40; s += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${col}"/>`;
+    if (win) for (let wy = y - h + 14; wy < y - 10; wy += 22) for (let wx = x + 10; wx < x + w - 10; wx += 18) if ((wx * 7 + wy * 3 + k) % 5 < 2) s += `<rect x="${wx}" y="${wy}" width="8" height="10" fill="${win}"/>`;
+    x += w + 6; }
+  return s;
+}
+const BGS = {
+  office: () => `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc9ea"/><stop offset="1" stop-color="#e3f1fb"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="#e8e3da"/><rect x="180" y="70" width="1240" height="520" fill="url(#sk)"/>${skyline(590, "#9fb3c8", "#cfe0ef")}
+    <g stroke="#5d6b7a" stroke-width="14" fill="none"><rect x="180" y="70" width="1240" height="520"/><line x1="593" y1="70" x2="593" y2="590"/><line x1="1006" y1="70" x2="1006" y2="590"/></g>
+    <rect x="0" y="590" width="1600" height="310" fill="#cbbfac"/><rect x="0" y="700" width="1600" height="200" fill="#7b5b43"/><rect x="0" y="700" width="1600" height="14" fill="#5e4431"/>
+    <g transform="translate(1440,560)"><rect x="-30" y="60" width="60" height="80" fill="#c9653f"/><path d="M0 60 C-60 0 -40 -60 0 -20 C10 -80 60 -40 20 60Z" fill="#3f7d4e"/></g>`,
+  dawn: () => `<defs><linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27335c"/><stop offset=".55" stop-color="#c46a6a"/><stop offset="1" stop-color="#f6c27a"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="#3a3f52"/><rect x="180" y="70" width="1240" height="520" fill="url(#dk)"/>${skyline(590, "#3a3550", "#f5d28a")}
+    <g stroke="#262a38" stroke-width="14" fill="none"><rect x="180" y="70" width="1240" height="520"/><line x1="593" y1="70" x2="593" y2="590"/><line x1="1006" y1="70" x2="1006" y2="590"/></g>
+    <rect x="0" y="590" width="1600" height="310" fill="#4a4550"/><rect x="0" y="700" width="1600" height="200" fill="#5a3f30"/>
+    <g transform="translate(1180,610)"><rect x="0" y="0" width="230" height="140" rx="8" fill="#20242e"/><rect x="12" y="12" width="206" height="110" fill="#dfe8f7"/><text x="115" y="60" text-anchor="middle" font-size="18" fill="#22365a" font-family="Georgia">DRAF LAI</text><text x="115" y="88" text-anchor="middle" font-size="13" fill="#555">RSUD Sanggar Raya TA 2024</text><rect x="-30" y="140" width="290" height="12" fill="#20242e"/></g>
+    <g transform="translate(260,640) rotate(-6)"><rect width="170" height="120" fill="#fffbe9"/><text x="14" y="30" font-size="15" fill="#333" font-family="Georgia">Memo Penelaahan Mutu</text><path d="M14 50 l8 8 l14 -16 M14 74 l8 8 l14 -16" stroke="#2a7" stroke-width="3" fill="none"/><text x="14" y="108" font-size="14" fill="#c0392b" font-family="Segoe Print, cursive">Kas di bendahara…?</text></g>`,
+  night: () => `<rect width="1600" height="900" fill="#1a2236"/><rect x="180" y="70" width="1240" height="520" fill="#0e1527"/>${skyline(590, "#1d2840", "#f5cf72")}<circle cx="1260" cy="170" r="46" fill="#f2ecd0"/>
+    <g stroke="#0b0f1a" stroke-width="14" fill="none"><rect x="180" y="70" width="1240" height="520"/><line x1="593" y1="70" x2="593" y2="590"/><line x1="1006" y1="70" x2="1006" y2="590"/></g>
+    <rect x="0" y="590" width="1600" height="310" fill="#262d40"/><rect x="0" y="700" width="1600" height="200" fill="#3b2c22"/>
+    <radialGradient id="lamp"><stop offset="0" stop-color="rgba(255,214,130,.55)"/><stop offset="1" stop-color="rgba(255,214,130,0)"/></radialGradient><circle cx="330" cy="700" r="300" fill="url(#lamp)"/>
+    <path d="M300 700 L330 560 L420 520" stroke="#888" stroke-width="10" fill="none"/><path d="M400 500 L470 540 L430 560Z" fill="#ddd"/>
+    <g transform="translate(1150,650) rotate(4)"><rect width="230" height="150" fill="#fffef6"/><line x1="0" y1="40" x2="230" y2="40" stroke="#cfe0f5"/><line x1="0" y1="70" x2="230" y2="70" stroke="#cfe0f5"/><line x1="0" y1="100" x2="230" y2="100" stroke="#cfe0f5"/><text x="14" y="34" font-family="Segoe Print, cursive" font-size="15" fill="#334">1. Janji tanpa subsidi…</text><text x="14" y="64" font-family="Segoe Print, cursive" font-size="15" fill="#334">2. Selisih setoran…</text><text x="14" y="94" font-family="Segoe Print, cursive" font-size="15" fill="#334">3. Piutang BPJS…</text></g>`,
+  kapmeeting: () => `<rect width="1600" height="900" fill="#e4e8ee"/><rect x="0" y="0" width="1600" height="40" fill="#d3d9e2"/>
+    <g transform="translate(470,90)"><rect width="660" height="400" rx="10" fill="#fff" stroke="#9aa6b5" stroke-width="10"/>
+    <g font-family="Segoe Print, cursive" font-size="34" fill="#22365a"><circle cx="330" cy="200" r="130" fill="none" stroke="#22365a" stroke-width="4" stroke-dasharray="14 10"/><text x="315" y="85">A1</text><text x="455" y="212">A2</text><text x="322" y="350">B</text><text x="170" y="212">C</text></g>
+    <text x="40" y="380" font-family="Segoe Print, cursive" font-size="22" fill="#c0392b">OM · PM · trivial</text></g>
+    <rect x="0" y="600" width="1600" height="300" fill="#b9c0c9"/><path d="M120 720 L1480 720 L1560 900 L40 900Z" fill="#6d5641"/><path d="M120 720 L1480 720 L1490 740 L110 740Z" fill="#584433"/>
+    <g fill="#f4f4f4"><rect x="300" y="760" width="70" height="50" rx="4"/><rect x="760" y="770" width="80" height="54" rx="4"/><rect x="1200" y="760" width="70" height="50" rx="4"/></g>`,
+  hospital: () => `<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3e8"/><stop offset="1" stop-color="#e6f3fb"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#hs)"/><circle cx="1350" cy="140" r="60" fill="#fff3c4"/>
+    <g fill="#fff" opacity=".8"><ellipse cx="300" cy="150" rx="90" ry="28"/><ellipse cx="360" cy="130" rx="60" ry="30"/><ellipse cx="1000" cy="110" rx="80" ry="24"/></g>
+    <rect x="300" y="260" width="1000" height="460" fill="#f4f1ea" stroke="#c9c2b4" stroke-width="4"/><rect x="640" y="190" width="320" height="90" fill="#f4f1ea" stroke="#c9c2b4" stroke-width="4"/>
+    <rect x="700" y="205" width="200" height="60" fill="#17806f"/><text x="800" y="246" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Segoe UI, Arial">RSUD</text>
+    <g fill="#17806f"><rect x="780" y="120" width="40" height="110" rx="6"/><rect x="745" y="155" width="110" height="40" rx="6"/></g>
+    <rect x="470" y="300" width="660" height="54" fill="#17806f"/><text x="800" y="338" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Georgia">RSUD SANGGAR RAYA</text>
+    ${Array.from({ length: 16 }, (_, i) => `<rect x="${340 + (i % 8) * 120}" y="${390 + Math.floor(i / 8) * 120}" width="80" height="80" fill="#a9d0e8" stroke="#8aa" />`).join("")}
+    <rect x="720" y="600" width="160" height="120" fill="#7fb6d5" stroke="#557"/><text x="800" y="590" text-anchor="middle" font-size="20" fill="#c0392b" font-weight="700" font-family="Segoe UI">IGD 24 JAM</text>
+    <rect x="0" y="720" width="1600" height="180" fill="#9aa39a"/><rect x="0" y="780" width="1600" height="120" fill="#6f7770"/>
+    <g fill="#3f7d4e"><circle cx="200" cy="660" r="70"/><circle cx="1420" cy="650" r="80"/></g><g fill="#6b4a33"><rect x="190" y="700" width="20" height="40"/><rect x="1410" y="700" width="20" height="40"/></g>`,
+  rsroom: () => `<rect width="1600" height="900" fill="#dcebe8"/><rect x="0" y="0" width="1600" height="60" fill="#c5ddd8"/>
+    <g transform="translate(620,190)"><rect width="360" height="150" rx="8" fill="#fff" stroke="#17806f" stroke-width="6"/><g fill="#17806f"><rect x="40" y="35" width="26" height="80" rx="4"/><rect x="13" y="62" width="80" height="26" rx="4"/></g><text x="120" y="70" font-size="26" font-weight="700" fill="#17806f" font-family="Georgia">Ruang Rapat</text><text x="120" y="108" font-size="26" font-weight="700" fill="#17806f" font-family="Georgia">Direksi</text></g>
+    <g transform="translate(180,200)"><rect width="150" height="190" fill="#f5efe1" stroke="#a08a5a" stroke-width="8"/><circle cx="75" cy="80" r="40" fill="#c9b48a"/><rect x="30" y="130" width="90" height="40" fill="#c9b48a"/></g>
+    <g transform="translate(1270,200)"><rect width="150" height="190" fill="#f5efe1" stroke="#a08a5a" stroke-width="8"/><circle cx="75" cy="80" r="40" fill="#c9b48a"/><rect x="30" y="130" width="90" height="40" fill="#c9b48a"/></g>
+    <rect x="0" y="600" width="1600" height="300" fill="#b7c9c4"/><path d="M100 720 L1500 720 L1580 900 L20 900Z" fill="#5a4637"/><path d="M100 720 L1500 720 L1510 740 L90 740Z" fill="#4a392c"/>
+    <g fill="#fff"><rect x="420" y="760" width="90" height="56" rx="4"/><rect x="1090" y="760" width="90" height="56" rx="4"/></g><g fill="#7fb6d5"><rect x="760" y="752" width="40" height="40" rx="18"/></g>`,
+  predoffice: () => `<rect width="1600" height="900" fill="#efe4d2"/>
+    ${[0, 1].map(k => `<g transform="translate(${k ? 1180 : 120},90)"><rect width="300" height="520" fill="#6e4a30"/>${[0, 1, 2, 3].map(r => `<rect x="14" y="${18 + r * 125}" width="272" height="105" fill="#4e3322"/>${Array.from({ length: 11 }, (_, i) => `<rect x="${22 + i * 24}" y="${30 + r * 125 + (i % 3) * 6}" width="18" height="${88 - (i % 3) * 6}" fill="${["#8c2f39", "#2b4c7e", "#b8741a", "#2d6a4f", "#6a4c93"][(i + r) % 5]}"/>`).join("")}`).join("")}</g>`).join("")}
+    <g transform="translate(560,180)"><rect width="480" height="120" rx="6" fill="#8c2f39"/><text x="240" y="58" text-anchor="middle" font-size="30" fill="#fff" font-family="Georgia">KAP Srikandi, Nakula</text><text x="240" y="96" text-anchor="middle" font-size="30" fill="#fff" font-family="Georgia">&amp; Rekan</text></g>
+    <rect x="0" y="610" width="1600" height="290" fill="#c8b38f"/><path d="M160 720 L1440 720 L1520 900 L80 900Z" fill="#7a5132"/>`,
+  car: () => `<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f73"/><stop offset=".6" stop-color="#d9826a"/><stop offset="1" stop-color="#f3c58a"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#dusk)"/>${skyline(560, "#3b3550", "#f5d28a")}<path d="M0 560 L1600 560 L1600 900 L0 900Z" fill="#40404a"/><path d="M800 560 L760 900 L840 900Z" fill="#e8e0c0" opacity=".7"/>
+    <path d="M0 0 L1600 0 L1600 120 C1200 80 400 80 0 120Z" fill="#1d1f27"/><path d="M0 900 L0 640 C300 600 1300 600 1600 640 L1600 900Z" fill="#23252e"/><rect x="740" y="120" width="120" height="40" rx="8" fill="#15171d"/>`
+};
+
+/* ---------------------------------------------------------------- state */
+const S = { sc: 0, st: 0, max: [0, 0], answers: {} };
+const store = { k: "rsud-sanggar-raya-story-v1",
+  load() { try { return JSON.parse(localStorage.getItem(this.k) || "null"); } catch (e) { return null; } },
+  save() { try { localStorage.setItem(this.k, JSON.stringify(S)); } catch (e) {} } };
+const posLE = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] <= b[1]);
+function collected() {
+  const r = { docs: [], flags: [], notes: [] };
+  SCENES.forEach((sc, i) => sc.steps.forEach((st, j) => {
+    if (!posLE([i, j], S.max)) return;
+    if (st.doc) r.docs.push(st.doc); if (st.docs) r.docs.push(...st.docs);
+    if (st.flag) r.flags.push(st.flag); if (st.note) r.notes.push(st.note);
+  }));
+  r.docs = [...new Set(r.docs)]; return r;
+}
+function stageState(sc, st) {
+  const s = SCENES[sc]; let cast = [...(s.cast || [])], bg = s.bg, time = s.time;
+  for (let j = 0; j <= st; j++) { const x = s.steps[j]; if (x.cast) cast = [...x.cast]; if (x.bg) bg = x.bg; if (x.time) time = x.time; }
+  const cur = s.steps[st], who = cur.s || cur.th;
+  if (who && !cast.includes(who)) cast.push(who);
+  return { cast, bg, time, who };
+}
+
+/* ---------------------------------------------------------------- render */
+let lastBg = null, lastCast = "";
+function render(isNew) {
+  const sc = SCENES[S.sc], st = sc.steps[S.st], ss = stageState(S.sc, S.st);
+  if (ss.bg !== lastBg) { $("#bg").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${BGS[ss.bg]()}</svg>`; lastBg = ss.bg; }
+  $("#timebadge").innerHTML = `<b>${sc.part}</b>${ss.time}`;
+  $("#scenetitle").textContent = sc.title;
+  // cast
+  const castKey = ss.cast.join(",");
+  const castEl = $("#cast");
+  if (castKey !== lastCast) {
+    const prev = lastCast.split(",");
+    castEl.innerHTML = ss.cast.map(id => `<div class="ch ${prev.includes(id) ? "" : "enter"}" data-id="${id}"></div>`).join("");
+    lastCast = castKey;
+  }
+  castEl.querySelectorAll(".ch").forEach(el => {
+    const id = el.dataset.id, on = !ss.who || ss.who === id, ex = (ss.who === id && st.e) ? st.e : (el.dataset.e || "neutral");
+    const want = ss.who === id ? (st.e || "neutral") : "neutral";
+    if (el.dataset.e !== want || !el.innerHTML) { el.innerHTML = avatar(id, want); el.dataset.e = want; }
+    el.classList.toggle("on", on); el.classList.toggle("talk", ss.who === id && isNew);
+  });
+  // board / widget
+  const board = $("#board");
+  if (st.w) { board.innerHTML = `<div class="card">${WIDGETS[st.w].html(st)}</div>`; board.classList.add("show"); castEl.style.opacity = 0; WIDGETS[st.w].init && WIDGETS[st.w].init(board, st); }
+  else { board.classList.remove("show"); board.innerHTML = ""; castEl.style.opacity = 1; }
+  // dialogue
+  const who = $("#who"), line = $("#line");
+  line.className = ""; void line.offsetWidth;
+  if (st.s || st.th) {
+    const c = CHARS[st.s || st.th];
+    who.innerHTML = `<span class="tag" style="background:${ORGC[c.org]}">${c.name}</span><span class="role">${st.th ? "dalam hati" : c.role}</span>`;
+    line.className = st.th ? "thought" : "";
+    line.innerHTML = (st.th ? "" : "“") + st.t + (st.th ? "" : "”");
+  } else if (st.q) {
+    who.innerHTML = `<span class="qlabel">Bagaimana menurutmu?</span>`;
+    line.innerHTML = quizHtml(st.q);
+  } else {
+    who.innerHTML = "";
+    line.className = "narr";
+    line.innerHTML = st.n || st.t || "";
+  }
+  // chips
+  const chips = [];
+  const ds = [].concat(st.doc || [], st.docs || []);
+  ds.forEach(d => chips.push(`<span class="chip">${ICON[kb(d)] || "📄"} <span>Berkas baru: <b>${docLabel(d)}</b></span><button data-open="${d}">Buka</button></span>`));
+  if (st.flag) chips.push(`<span class="chip flag">🚩 Sinyal risiko: <b>${FLAGS[st.flag].t}</b></span>`);
+  if (st.note) chips.push(`<span class="chip note">📓 Catatan Pak Resi #${st.note} ditambahkan</span>`);
+  if (chips.length) line.insertAdjacentHTML("beforeend", `<div class="chips">${chips.join("")}</div>`);
+  line.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDoc(b.dataset.open));
+  if (st.q) bindQuiz(st.q);
+  // controls
+  const total = SCENES.reduce((a, s) => a + s.steps.length, 0);
+  let idx = 0; for (let i = 0; i < S.sc; i++) idx += SCENES[i].steps.length; idx += S.st + 1;
+  $("#pos").textContent = `${sc.title} · ${S.st + 1}/${sc.steps.length}  ·  ${Math.round(idx / total * 100)}% kisah`;
+  $("#back").disabled = S.sc === 0 && S.st === 0;
+  const last = S.sc === SCENES.length - 1 && S.st === sc.steps.length - 1;
+  const nx = $("#next");
+  nx.innerHTML = last ? "Selesai ✓" : (S.st === sc.steps.length - 1 ? "Adegan berikutnya ▶" : "Lanjut ▶<span class='k'>spasi</span>");
+  nx.disabled = !!(st.q && S.answers[qid()] === undefined);
+  renderTimeline(); counts();
+  store.save();
+}
+const kb = d => DOCS[d].kind.split(" ")[0];
+function docLabel(d) { const D = DOCS[d]; return kb(d) === "Tabel" ? `${D.kind}: ${D.title}` : D.title; }
+const qid = () => S.sc + ":" + S.st;
+function quizHtml(q) {
+  const a = S.answers[qid()];
+  return `<div>${q.t}</div><div class="opts">${q.o.map((o, i) => `<button class="opt ${a !== undefined ? (o[1] ? "ok" : (a === i ? "no" : "")) : ""}" data-i="${i}" ${a !== undefined ? "disabled" : ""}>${o[0]}</button>`).join("")}</div>${a !== undefined ? `<div class="fb">${q.o[a][1] ? "✅ " : "💡 "}${q.o[a][2]}</div>` : ""}`;
+}
+function bindQuiz(q) { document.querySelectorAll(".opt").forEach(b => b.onclick = () => { S.answers[qid()] = +b.dataset.i; render(false); }); }
+function counts() {
+  const c = collected();
+  const upd = (id, n, btn) => { const el = $(id); if (+el.textContent < n) $(btn).classList.remove("pulse"), void $(btn).offsetWidth, $(btn).classList.add("pulse"); el.textContent = n; };
+  upd("#cDocs", c.docs.length, "#hDocs"); upd("#cFlags", c.flags.length, "#hFlags"); upd("#cNotes", c.notes.length, "#hNotes");
+}
+function renderTimeline() {
+  const parts = ["Prolog", "Bab I", "Bab II"];
+  $("#timeline").innerHTML = parts.map(p => `<div class="tl-part"><div class="pl">${p}</div><div class="tl-dots">${SCENES.map((s, i) => s.part !== p ? "" :
+    `<button class="tl-dot ${i === S.sc ? "cur" : ""} ${i <= S.max[0] ? "seen" : ""}" data-sc="${i}" title="${s.title}"><i></i>${s.date}</button>`).join("")}</div></div>`).join("");
+  $("#timeline").querySelectorAll(".tl-dot").forEach(b => b.onclick = () => go(+b.dataset.sc, 0));
+  const cur = $("#timeline .cur"); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
+function go(sc, st) {
+  S.sc = sc; S.st = st;
+  if (!posLE([sc, st], S.max)) S.max = [sc, st];
+  render(true);
+}
+function next() {
+  const sc = SCENES[S.sc];
+  if ($("#next").disabled) return;
+  if (S.st < sc.steps.length - 1) go(S.sc, S.st + 1);
+  else if (S.sc < SCENES.length - 1) go(S.sc + 1, 0);
+  else showEnd();
+}
+function back() {
+  if (S.st > 0) go(S.sc, S.st - 1);
+  else if (S.sc > 0) go(S.sc - 1, SCENES[S.sc - 1].steps.length - 1);
+}
+
+/* ---------------------------------------------------------------- documents */
+function docHtml(d) {
+  const D = DOCS[d]; let h = "";
+  const paper = D.kind === "Notulen" || D.kind === "Memo" || D.kind === "Surel";
+  if (paper) h += `<div class="paper-doc"><div class="hdr">${D.kind === "Notulen" ? "Notulen Hasil Wawancara" : D.kind === "Memo" ? (d === "memoQR" ? "Memo Penelaahan Mutu" : "Memo Hasil Evaluasi") : "Surel"}</div>`;
+  if (D.meta) h += `<table class="meta">${D.meta.map(m => `<tr><td>${m[0]}</td><td>${m[1]}</td></tr>`).join("")}</table>`;
+  if (D.text) h += D.text.map(t => t.startsWith("<") ? t : `<p>${t}</p>`).join("");
+  if (D.bullets) h += `${D.kind === "Notulen" ? "<b>Hasil wawancara:</b>" : ""}<ul>${D.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`;
+  if (D.cols) {
+    const tc = D.textcols || [0];
+    h += `<div style="overflow-x:auto"><table class="doc"><thead><tr>${D.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${D.rows.map(r => {
+      const cells = r.c || r; return `<tr class="${r.b ? "b" : ""}">${cells.map((v, i) => `<td class="${(i === 0 || tc.includes(i)) ? "" : "num"}">${v}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+  }
+  if (D.notes) h += D.notes.map(n => `<div class="notes">Catatan: ${n}</div>`).join("");
+  if (D.after) h += `<div class="after">${D.after}</div>`;
+  if (D.foot) h += `<div class="foot">${D.foot}</div>`;
+  if (paper) h += `</div>`;
+  if (D.src) h += `<div class="src">${D.src}</div>`;
+  return h;
+}
+function openDoc(d) {
+  const D = DOCS[d];
+  $("#mK").innerHTML = `<span class="kind k-${kb(d)}">${D.kind}</span><span style="font-size:12px;color:var(--muted)">${D.ch}</span>`;
+  $("#mT").innerHTML = `${kb(d) === "Tabel" ? D.kind + " · " : ""}${D.title}${D.sub ? `<div class="sub">${D.sub}</div>` : ""}`;
+  $("#mB").innerHTML = docHtml(d);
+  $("#modal").classList.add("show"); $("#veil").classList.add("show");
+}
+function closeAll() { $("#modal").classList.remove("show"); $("#dr").classList.remove("open"); $("#veil").classList.remove("show"); }
+
+/* ---------------------------------------------------------------- drawers */
+function drawer(title, html, bind) { $("#drT").textContent = title; $("#drB").innerHTML = html; $("#dr").classList.add("open"); $("#veil").classList.add("show"); bind && bind($("#drB")); }
+function showDocs() {
+  const got = collected().docs, all = Object.keys(DOCS);
+  const parts = ["Prolog", "Bab I", "Bab II"];
+  let h = `<p style="font-size:13.5px;color:var(--ink2);margin-top:0">Setiap dokumen yang ditemui tim tersimpan di sini. ${got.length} dari ${all.length} berkas sudah terkumpul.</p>`;
+  parts.forEach(p => {
+    const list = got.filter(d => DOCS[d].ch === p);
+    if (!list.length) return;
+    h += `<div class="grp">${p}</div>` + list.map(d => `<button class="ditem" data-open="${d}"><span class="ic">${ICON[kb(d)] || "📄"}</span><span><span class="kind k-${kb(d)}">${DOCS[d].kind}</span><b>${DOCS[d].title}</b>${DOCS[d].sub ? `<small>${DOCS[d].sub}</small>` : ""}</span></button>`).join("");
+  });
+  const left = all.length - got.length;
+  if (left) h += `<div class="grp">Belum ditemukan</div><div class="ditem locked"><span class="ic">🔒</span><span><b>${left} berkas lagi</b><small>Lanjutkan kisah untuk menemukannya.</small></span></div>`;
+  drawer("📁 Berkas Perikatan", h, b => b.querySelectorAll("[data-open]").forEach(x => x.onclick = () => openDoc(x.dataset.open)));
+}
+function showFlags() {
+  const f = collected().flags;
+  const h = `<p style="font-size:13.5px;color:var(--ink2);margin-top:0">Sinyal yang ditangkap tim sepanjang perikatan. Belum menjadi temuan, tetapi mengarahkan perhatian.</p>` +
+    (f.length ? f.map((k, i) => `<div class="flagc"><b>🚩 ${i + 1}. ${FLAGS[k].t}</b><p>${FLAGS[k].d}</p></div>`).join("") : "<p>Belum ada sinyal.</p>");
+  drawer("🚩 Papan Sinyal Risiko", h);
+}
+function showNotes() {
+  const n = collected().notes;
+  const h = `<div class="nb"><p><u>Catatan Pak Resi, perikatan RSUD Sanggar Raya</u></p>${[1, 2, 3, 4].map(i => n.includes(i) ? `<p>${i}. ${NOTES[i]}</p>` : `<p class="lock">${i}. …</p>`).join("")}</div>`;
+  drawer("📓 Buku Catatan Pak Resi", h);
+}
+function showPeople() {
+  const orgs = ["KAP GAR", "RSUD", "Auditor pendahulu"];
+  const h = orgs.map(o => `<div class="grp">${o === "KAP GAR" ? "KAP Gatotkaca, Arjuna & Rekan (GAR)" : o === "RSUD" ? "RSUD Sanggar Raya" : "Auditor pendahulu"}</div>` +
+    Object.keys(CHARS).filter(k => CHARS[k].org === o).map(k => `<div class="pp"><div class="av">${avatar(k, "smile")}</div><div><b>${CHARS[k].name}</b><small>${CHARS[k].role}</small></div></div>`).join("")).join("");
+  drawer("👥 Tokoh", h);
+}
+function showGloss() {
+  const h = `<input id="gsearch" placeholder="Cari istilah…"><div id="glist">${GLOSS.map(g => `<div class="gl"><b>${g[0]}</b>: ${g[1]}</div>`).join("")}</div>`;
+  drawer("📖 Istilah", h, b => { b.querySelector("#gsearch").oninput = e => { const q = e.target.value.toLowerCase(); b.querySelectorAll(".gl").forEach(x => x.style.display = x.textContent.toLowerCase().includes(q) ? "" : "none"); }; });
+}
+function showScenes() {
+  const h = ["Prolog", "Bab I", "Bab II"].map(p => `<div class="grp">${p}</div>` + SCENES.map((s, i) => s.part !== p ? "" :
+    `<button class="ditem" data-sc="${i}"><span class="ic">${i === S.sc ? "▶" : (i <= S.max[0] ? "✓" : "○")}</span><span><b>${s.title}</b><small>${s.time}</small></span></button>`).join("")).join("");
+  drawer("☰ Daftar Adegan", h, b => b.querySelectorAll("[data-sc]").forEach(x => x.onclick = () => { closeAll(); go(+x.dataset.sc, 0); }));
+}
+function showEnd() {
+  const c = collected();
+  $("#board").innerHTML = `<div class="card" style="text-align:center"><div class="wtitle" style="font-size:26px">Akhir Bab II</div>
+    <p style="font-size:15.5px;line-height:1.6">Kamu sudah mengikuti tim KAP GAR dari undangan penawaran 15 Juli 2024 sampai simpulan RoMM awal 13 Januari 2025.</p>
+    <div class="wgrid" style="grid-template-columns:repeat(3,1fr);margin:14px 0">
+      <div class="wcard"><div class="big">${c.docs.length}</div><div class="lbl">berkas perikatan</div></div>
+      <div class="wcard"><div class="big">${c.flags.length}</div><div class="lbl">sinyal risiko</div></div>
+      <div class="wcard"><div class="big">${c.notes.length}</div><div class="lbl">catatan Pak Resi</div></div></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="nav" id="eD" style="background:var(--amber)">📁 Buka Berkas</button><button class="nav" id="eF" style="background:#fde7e3">🚩 Papan Sinyal</button><button class="nav" id="eN" style="background:#eef4ff">📓 Catatan</button><button class="nav" id="eR" style="background:#e9e4d8">↺ Ulang dari awal</button></div></div>`;
+  $("#board").classList.add("show"); $("#cast").style.opacity = 0;
+  $("#eD").onclick = showDocs; $("#eF").onclick = showFlags; $("#eN").onclick = showNotes; $("#eR").onclick = () => { S.answers = {}; go(0, 0); };
+}
+
+/* ---------------------------------------------------------------- tooltip helper */
+function tipBind(root) {
+  const tip = $("#tip");
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    el.addEventListener("mousemove", e => { tip.innerHTML = el.dataset.tip; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+    el.addEventListener("mouseleave", () => tip.style.display = "none");
+    el.addEventListener("click", e => { tip.innerHTML = el.dataset.tip; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+  });
+}
+function pickBind(root, data) {
+  const det = root.querySelector(".wdetail");
+  root.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { root.querySelectorAll("[data-k]").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); det.innerHTML = data[b.dataset.k]; });
+}
+
+/* ---------------------------------------------------------------- widgets */
+const WIDGETS = {
+  jadwal: { html: () => {
+    const it = [["06.40", "Pak Resi tiba. Draf LAI menunggu tanda tangan.", "#f2b84b"], ["10.00", "Rapat daring dengan Dewan Pengawas BLUD.", "#1f6fb2"], ["14.00", "Wakil Direktur Umum dan Keuangan berharap laporan sudah di tangannya.", "#1f6fb2"], ["Akhir Maret", "LK RSUD masuk konsolidasi LKPD; LKPD diserahkan Pemkab kepada BPK.", "#c8553d"]];
+    return `<div class="wtitle">Jumat, 21 Maret 2025</div><div style="position:relative;padding-left:26px">${it.map(x => `<div style="position:relative;margin-bottom:14px"><span style="position:absolute;left:-26px;top:2px;width:14px;height:14px;border-radius:50%;background:${x[2]}"></span><b style="font-size:17px">${x[0]}</b><div style="font-size:15px;color:var(--ink2)">${x[1]}</div></div>`).join("")}<div style="position:absolute;left:-20px;top:8px;bottom:18px;border-left:2px dashed #c9c0ad"></div></div>`; } },
+  profil: { html: () => {
+    const c = [["tt", "160", "tempat tidur", "🛏️"], ["igd", "24 jam", "IGD", "🚑"], ["poli", "12", "poliklinik spesialis", "🩺"], ["pen", "± Rp28 M", "pendapatan jasa layanan/tahun", "💰"], ["jkn", "± 85%", "pasien peserta JKN", "🪪"], ["blud", "2016", "PPK-BLUD penuh", "🏛️"]];
+    return `<div class="wtitle">RSUD Sanggar Raya dalam angka</div><div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${c.map(x => `<button class="wcard" data-k="${x[0]}"><div style="font-size:22px">${x[3]}</div><div class="big">${x[1]}</div><div class="lbl">${x[2]}</div></button>`).join("")}</div>
+    <div style="margin-top:12px;font-weight:700;font-size:14px">Empat sumber kas → RSUD</div>
+    <div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:6px">${[["s1", "Klaim BPJS Kesehatan"], ["s2", "Kasir: pasien umum & asuransi"], ["s3", "KSO hemodialisa & lab khusus"], ["s4", "APBD"]].map(x => `<button class="wcard" data-k="${x[0]}"><b>${x[1]}</b></button>`).join("")}</div>
+    <div class="wdetail">Klik kartu untuk melihat detail.</div>`; },
+    init: b => pickBind(b, {
+      tt: "Rumah sakit kelas C dengan 160 tempat tidur. BOR turun dari 68% (2023) menjadi 61% (2024) menurut CaLK in-house.",
+      igd: "IGD 24 jam: salah satu titik penerimaan tunai yang khas rumah sakit daerah.",
+      poli: "12 poliklinik spesialis, kamar operasi, laboratorium, radiologi, dan layanan hemodialisa.",
+      pen: "Pendapatan jasa layanan sekitar Rp28 miliar setahun: kecil bila diukur dengan rupiah dibandingkan klien korporasi.",
+      jkn: "Sekitar 85% pasien adalah peserta JKN. Klaim pending atau dispute langsung menahan kas.",
+      blud: "Sejak 2016 menerapkan PPK-BLUD penuh: pendapatan boleh dipakai langsung tanpa disetor dulu ke kas daerah, tetapi tetap kekayaan daerah yang tidak dipisahkan.",
+      s1: "Klaim BPJS Kesehatan atas pasien JKN (±85% pasien), dibayar per paket diagnosis menurut tarif INA-CBG <b>setelah klaim diverifikasi BPJS</b>. Diproses melalui E-Klaim dan V-Claim.",
+      s2: "Pembayaran pasien umum dan asuransi lain di kasir: tunai, QRIS, atau mesin EDC.",
+      s3: "Kerja sama operasional hemodialisa dan laboratorium khusus: alatnya milik mitra, pendapatannya dibagi.",
+      s4: "APBD membiayai gaji ASN melalui Dinas Kesehatan dan, bila diperlukan, alokasi tambahan untuk BLUD." }) },
+  kas: { html: st => {
+    const pts = [["Akhir 2022", 11226903, "Rp11,23 M"], ["Akhir 2023", 6580525, "Rp6,58 M"], ["30 Jun 2024", 1800000, "± Rp1,8 M"], ["Akhir 2024 (in-house)", 1709701, "Rp1,71 M"]].slice(0, st.p === 2 ? 2 : 4);
+    const W = 640, H = 260, max = 12000000, bw = 90, gap = (W - 60) / pts.length;
+    const bars = pts.map((p, i) => { const h = p[1] / max * (H - 60), x = 50 + i * gap + (gap - bw) / 2, y = H - 30 - h;
+      return `<g data-tip="${p[0]}: ${p[2]}${p[0].includes("Jun") ? " (NHW-01, perkiraan manajemen)" : ""}"><rect x="${x - 10}" y="20" width="${bw + 20}" height="${H - 50}" fill="transparent"/><path d="M${x} ${H - 30} L${x} ${y + 4} Q${x} ${y} ${x + 4} ${y} L${x + bw - 4} ${y} Q${x + bw} ${y} ${x + bw} ${y + 4} L${x + bw} ${H - 30}Z" fill="#1f6fb2"/>
+      <text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2433">${p[2]}</text><text x="${x + bw / 2}" y="${H - 10}" text-anchor="middle" font-size="13" fill="#4a5568">${p[0]}</text></g>`; }).join("");
+    return `<div class="wtitle">Kas pada BLUD</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:52vh"><line x1="40" y1="${H - 30}" x2="${W - 10}" y2="${H - 30}" stroke="#bbb"/>${bars}</svg>
+      <div class="src">Sumber: LAK (saldo awal 2023), Neraca, dan NHW-01 (posisi 30 Juni 2024, perkiraan). Arahkan kursor ke batang.</div>`; }, init: b => tipBind(b) },
+  bmm: { html: () => `<div class="wtitle">Boleh · Mampu · Mau</div><div class="wgrid" style="grid-template-columns:repeat(3,1fr)">
+      <button class="wcard" data-k="a"><div class="big">Boleh</div><div class="lbl">etika, independensi, regulasi</div></button>
+      <button class="wcard" data-k="b"><div class="big">Mampu</div><div class="lbl">kompetensi, waktu, pakar</div></button>
+      <button class="wcard" data-k="c"><div class="big">Mau</div><div class="lbl">integritas, risiko perikatan</div></button></div><div class="wdetail">Klik kartu.</div>`,
+    init: b => pickBind(b, { a: "<b>Boleh</b> berarti tidak ada hambatan etika, independensi, atau regulasi. Dasar penugasannya jelas: Pasal 99 Permendagri 79/2018 dan Peraturan Bupati menempatkan KAP yang ditunjuk sebagai pemeriksa eksternal BLUD, tanpa menggantikan pemeriksaan BPK atas LKPD.",
+      b: "<b>Mampu</b> berarti KAP memiliki personel yang kompeten di SAP dan rumah sakit, waktu yang cukup, serta akses kepada pakar.",
+      c: "<b>Mau</b> berarti integritas pengelola dan risiko perikatan masih dapat diterima." }) },
+  jam: { html: () => {
+    const r = [["Pak Resi (partner)", 40, 50], ["Penelaah mutu", 8, 12], ["Pak Ceng (manajer)", 90, 60], ["Pak Apryogi (senior)", 190, 200], ["3 auditor junior", 220, 240], ["Pak Reza + 1 staf TI", 52, 24]];
+    const mx = 240;
+    return `<div class="wtitle">Jam dibutuhkan vs jam tersedia</div><div class="legend"><span><i style="background:#1f6fb2"></i>Dibutuhkan</span><span><i style="background:#b8741a"></i>Tersedia</span></div>
+    ${r.map(x => { const d = x[2] - x[1]; return `<div class="bar-row" data-tip="${x[0]}: butuh ${x[1]} jam, tersedia ${x[2]} jam (${d >= 0 ? "+" : ""}${d})"><span>${x[0]}</span><div><div class="tk" style="margin-bottom:2px"><span style="left:0;width:${x[1] / mx * 100}%;background:#1f6fb2"></span></div><div class="tk"><span style="left:0;width:${x[2] / mx * 100}%;background:#b8741a"></span></div></div><span>${d < 0 ? `<span class="badge b-hi">⚠ ${d}</span>` : `<span style="color:var(--muted)">+${d}</span>`}</span></div>`; }).join("")}
+    <div class="bar-row"><b>Jumlah</b><span>600 dibutuhkan · 586 tersedia</span><span class="badge b-hi">⚠ −14</span></div>
+    <div class="src">Pakar koding klinis eksternal: kontrak, tersedia. Sumber: Tabel 13.</div>`; }, init: b => tipBind(b) },
+  score: { html: () => {
+    const f = DOCS.T15.rows.filter(r => !r.b);
+    return `<div class="wtitle">Matriks risiko perikatan (A.110)</div><div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px">${f.map(r => `<div class="wcard" style="padding:7px 10px" data-tip="${r[3]}"><b style="font-size:13.5px">${r[0]}</b><div style="letter-spacing:3px;color:${+r[2] >= 4 ? "var(--hi)" : "var(--navy2)"};font-size:15px">${"●".repeat(+r[2])}<span style="color:#d6d0c4">${"●".repeat(5 - r[2])}</span> <span style="letter-spacing:0;font-size:12px;color:var(--muted)">${r[2]}/5</span></div></div>`).join("")}</div>
+    <div style="margin-top:14px;font-size:13.5px"><b>Total 32</b> dari maksimum 50</div>
+    <svg viewBox="0 0 600 54" style="width:100%"><rect x="0" y="14" width="600" height="18" rx="9" fill="#eee8dc"/><rect x="0" y="14" width="${32 / 50 * 600}" height="18" rx="9" fill="#1f6fb2"/>
+      <line x1="${30 / 50 * 600}" y1="6" x2="${30 / 50 * 600}" y2="40" stroke="#b8741a" stroke-width="3"/><text x="${30 / 50 * 600 - 4}" y="52" text-anchor="end" font-size="11.5" fill="#7a4a0a">&gt;30: wajib penelaahan mutu</text>
+      <line x1="${40 / 50 * 600}" y1="6" x2="${40 / 50 * 600}" y2="40" stroke="#c0392b" stroke-width="3"/><text x="${40 / 50 * 600 + 4}" y="52" font-size="11.5" fill="#9b2a1f">&gt;40: Komite Penerimaan Klien</text></svg>`; }, init: b => tipBind(b) },
+  siklus: { html: () => `<div class="wtitle">Empat tahap siklus audit = awalan indeks KKA ATLAS</div>
+    <div class="wgrid" style="grid-template-columns:repeat(4,1fr)">${[["a1", "A1", "Pra Perikatan", "✓ baru selesai"], ["a2", "A2", "Risk Assessment", "berikutnya"], ["b", "B", "Risk Response", ""], ["c", "C", "Reporting", ""]].map(x => `<button class="wcard" data-k="${x[0]}" style="text-align:center"><div class="big" style="font-size:30px">${x[1]}</div><div><b>${x[2]}</b></div><div class="lbl">${x[3]}</div></button>`).join("")}</div><div class="wdetail">Klik setiap tahap.</div>`,
+    init: b => pickBind(b, { a1: "<b>A1 Pra Perikatan</b>: memastikan KAP dapat menerima klien. Acuan: SA 200, 210, 220, dan 300. KKA A.110–A.170.",
+      a2: "<b>A2 Risk Assessment</b>: mengidentifikasi dan menilai risiko salah saji material (RoMM). Acuan: SA 240, 260, 265, 315, 320, 520, dan 610.",
+      b: "<b>B Risk Response</b>: memperoleh bukti audit yang cukup dan tepat. Acuan: SA 330 dan kelompok bukti audit.",
+      c: "<b>C Reporting</b>: menyimpulkan hasil audit dan menerbitkan LAI. Acuan: SA 450, 700, 705, dan 706." }) },
+  tabk: { html: () => `<div class="wtitle">Alur kerja TABK</div><div class="wgrid" style="grid-template-columns:repeat(6,1fr)">${["Peroleh data", "Bersihkan data", "Uji kelengkapan", "Analisis", "Evaluasi hasil", "Dokumentasikan"].map((x, i) => `<button class="wcard" data-k="${i}" style="text-align:center${i === 2 ? ";border:2px solid var(--amber)" : ""}"><div class="big">${i + 1}</div><b style="font-size:13px">${x}</b></button>`).join("")}</div><div class="wdetail">Klik setiap langkah.</div>`,
+    init: b => pickBind(b, { 0: "Ambil data dari sumbernya: SIMRS (layanan dan billing), E-Klaim (klaim BPJS), aplikasi keuangan daerah (BKU), dan spreadsheet jurnal akrual.", 1: "Bersihkan data sebelum diolah.", 2: "<b>Uji kelengkapan</b>: rekonsiliasi total data ke neraca saldo. “Langkah ketiga paling sering dilupakan. Analisis atas data yang tidak lengkap menghasilkan simpulan yang menyesatkan.” (Pak Reza)", 3: "Analisis data dengan tools audit (Excel: Pivot Table, Filter, SUMIFS, lookup; IDEA atau ACL sebagai pembanding).", 4: "Evaluasi hasil analisis.", 5: "Dokumentasikan di KKA ATLAS sesuai SA 230." }) },
+  lapis: { html: () => `<div class="wtitle">Tiga lapis materialitas</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <button class="wcard" data-k="om" style="width:100%;text-align:center;background:#dce8f5"><b>Materialitas keseluruhan (OM)</b></button>
+      <button class="wcard" data-k="pm" style="width:72%;text-align:center;background:#e9f1fa"><b>Materialitas pelaksanaan (PM)</b></button>
+      <button class="wcard" data-k="tr" style="width:44%;text-align:center;background:#f4f8fc"><b>Batas jelas tidak material</b></button></div><div class="wdetail">Klik setiap lapis.</div>`,
+    init: b => pickBind(b, { om: "Lapis teratas: batas salah saji yang secara wajar dapat memengaruhi keputusan pengguna laporan keuangan. Bisa ditambah <b>materialitas spesifik</b> untuk pos yang lebih sensitif bagi pengguna (SA 320 par. 10).",
+      pm: "Angka yang lebih rendah untuk merancang prosedur pada tingkat akun. Menekan <b>risiko agregasi</b>: gabungan salah saji yang tidak dikoreksi dan tidak terdeteksi melampaui OM (SA 320 par. 9 dan 11).",
+      tr: "Salah saji di bawah batas ini tidak perlu diakumulasikan dalam daftar koreksi (SA 450); besarnya mengikuti kebijakan KAP." }) },
+  bench: { html: () => `<div class="wtitle">Satu laporan, tiga tolok ukur</div><div class="wgrid" style="grid-template-columns:repeat(3,1fr)">
+      ${[["lra", "Total belanja LRA", "dipilih"], ["lo", "Total pendapatan-LO", ""], ["as", "Total aset", ""]].map((x, i) => `<button class="wcard ${i === 0 ? "sel" : ""}" data-b="${x[0]}"><b>${x[1]}</b><div class="lbl">${x[2] || "&nbsp;"}</div></button>`).join("")}</div><div id="bw" style="margin-top:12px"></div>`,
+    init: b => {
+      const V = { lra: [347000, 208200], lo: [302000, 181200], as: [531000, 318600] };
+      const acc = [["Pemulihan penyisihan 2023 (surplus nonoperasional)", 261563], ["Penyisihan piutang tidak tertagih", 29544]];
+      const draw = k => {
+        const [om, pm] = V[k], mx = 560000;
+        b.querySelector("#bw").innerHTML = `<div class="legend"><span><i style="background:#1f6fb2"></i>Saldo akun</span><span><i style="background:#c0392b;width:3px"></i>Garis PM</span></div>
+          <div style="font-size:14px;margin-bottom:6px">OM <b>Rp${fmt(om)} ribu</b> · PM 60% <b>Rp${fmt(pm)} ribu</b></div>` +
+          acc.map(a => `<div class="bar-row" style="grid-template-columns:230px 1fr 110px"><span>${a[0]}</span><div class="tk" style="height:22px"><span style="left:0;width:${a[1] / mx * 100}%;background:#1f6fb2"></span><span style="left:${pm / mx * 100}%;width:3px;background:#c0392b;border-radius:0;top:-3px;bottom:-3px"></span></div><span>${a[1] >= pm ? '<span class="badge b-hi">Material</span>' : '<span class="badge b-gray">Di bawah PM</span>'}</span></div>`).join("") +
+          `<div class="src">Rp ribu. Sumber: Tabel 29 dan Tabel 33.</div>`;
+      };
+      b.querySelectorAll("[data-b]").forEach(x => x.onclick = () => { b.querySelectorAll("[data-b]").forEach(y => y.classList.remove("sel")); x.classList.add("sel"); draw(x.dataset.b); });
+      draw("lra");
+    } },
+  filter: { html: () => {
+    const R = [["Kas pada BLUD", -4870824, -74.0], ["Piutang pelayanan BLUD", 360034, 6.7, "arah"], ["Penyisihan piutang", 232019, -88.7], ["Persediaan BLUD", -838138, -48.5], ["Utang belanja", 3696851, 95.2], ["Pendapatan jasa layanan", -3304784, -10.5], ["Pendapatan APBD", 1453230, null], ["Beban pegawai", 511401, 1079.2], ["Surplus (defisit) LO", -6210097, -64.4, "sub"]];
+    const W = 820, rowH = 30, mid = 400, sc = 1.9;
+    const rows = R.map((r, i) => {
+      const y = 26 + i * rowH, p = r[2], pv = p === null ? 100 : Math.max(-100, Math.min(100, p)), w = Math.abs(pv) * sc, col = pv < 0 ? "#c8553d" : "#1f6fb2";
+      const x = pv < 0 ? mid - w : mid; const capped = p !== null && Math.abs(p) > 100;
+      const ge = Math.abs(r[1]) >= 208200, g20 = p === null || Math.abs(p) >= 20;
+      const badge = r[3] === "sub" ? "subtotal" : r[3] === "arah" ? "arah berlawanan" : (ge && g20 ? "tidak wajar" : "");
+      const lab = p === null ? "baru" : (p > 0 ? "+" : "") + p.toLocaleString("id-ID", { minimumFractionDigits: 1 }) + "%";
+      return `<g data-tip="<b>${r[0]}</b><br>Perubahan Rp${fmt(r[1])} ribu (${lab})<br>≥ PM: ${ge ? "ya" : "tidak"} · ≥ 20%: ${g20 ? "ya" : "tidak"}"><rect x="0" y="${y - 2}" width="${W}" height="${rowH - 2}" fill="transparent"/>
+        <text x="0" y="${y + 15}" font-size="13" fill="#1c2433">${r[0]}</text><line x1="0" y1="${y + 27}" x2="${W}" y2="${y + 27}" stroke="#f0ebe0"/>
+        <rect x="${x}" y="${y + 3}" width="${Math.max(w, 2)}" height="16" rx="3" fill="${col}"/>${capped ? `<path d="M${x + w} ${y + 3} l8 8 l-8 8z" fill="${col}"/>` : ""}
+        <text x="${pv < 0 ? x - 6 : x + w + (capped ? 12 : 6)}" y="${y + 15}" font-size="12.5" text-anchor="${pv < 0 ? "end" : "start"}" fill="#1c2433">${lab}</text>
+        ${badge ? `<text x="${W}" y="${y + 15}" font-size="11.5" text-anchor="end" font-weight="700" fill="${badge === "subtotal" ? "#6b7686" : "#c0392b"}">${badge === "subtotal" ? "subtotal" : "⚑ " + badge}</text>` : ""}</g>`; }).join("");
+    return `<div class="wtitle">Perubahan 2024 terhadap 2023 (%)</div><div class="legend"><span><i style="background:#c8553d"></i>Turun</span><span><i style="background:#1f6fb2"></i>Naik</span><span>⚑ = ditandai Nadia · ▶ = dipotong di 100%</span></div>
+      <svg viewBox="0 0 ${W + 10} ${R.length * rowH + 34}" style="width:100%;max-height:62vh"><line x1="${mid}" y1="18" x2="${mid}" y2="${R.length * rowH + 26}" stroke="#9aa3b2"/><text x="${mid}" y="12" font-size="11" text-anchor="middle" fill="#6b7686">0%</text>${rows}</svg>
+      <div class="src">Saringan: perubahan ≥ PM (Rp208,2 juta) dan ≥ 20%. Sumber: Tabel 30. Arahkan kursor ke baris.</div>`; }, init: b => tipBind(b) },
+  rasio: { html: () => {
+    const R = DOCS.T32.rows;
+    return `<div class="wtitle">Sembilan rasio RSUD</div><div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${R.map((r, i) => `<button class="wcard" data-k="${i}"><div class="lbl">${r[0]}</div><b style="font-size:13.5px">${r[1]}</b><div style="font-size:18px;margin-top:3px"><span style="color:var(--muted)">${r[3]}</span> → <b style="color:var(--navy2)">${r[2]}</b></div></button>`).join("")}</div><div class="wdetail">Klik kartu untuk interpretasinya.</div>`; },
+    init: b => { const d = {}; DOCS.T32.rows.forEach((r, i) => d[i] = `<b>${r[1]}</b>: ${r[3]} (2023) → ${r[2]} (2024). ${r[4]}.`); pickBind(b, d); } },
+  romm: { html: () => `<div class="wtitle">RoMM awal per akun dan asersi</div>${DOCS.T35.rows.map(r => `<div style="display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:6px 0">
+      <span class="badge ${r[3] === "Tinggi" ? "b-hi" : r[3] === "Sedang–tinggi" ? "b-mt" : "b-md"}" style="text-align:center">${r[3]}</span><div><b>${r[0]}</b> <span style="color:var(--muted);font-size:13px">· ${r[2]}</span><div style="font-size:13.5px;color:var(--ink2)">${r[1]}</div></div></div>`).join("")}`},
+  esok: { html: () => `<div class="wtitle">Selasa, 14 Januari 2025 · 09.00 · Enam narasumber</div><div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${["Wakil Direktur Umum dan Keuangan", "Kepala Bagian Keuangan dan Akuntansi", "Bendahara Penerimaan BLUD", "Kepala Instalasi SIMRS", "Koordinator Casemix dan Klaim BPJS", "Kepala Instalasi Farmasi"].map(x => `<div class="wcard" style="display:flex;gap:10px;align-items:center"><span style="font-size:28px">❔</span><b style="font-size:13.5px">${x}</b></div>`).join("")}</div>
+    <div class="wdetail">Enam pertanyaan terbuka dari Tabel 36 sudah ada di lembar wawancara Nadia. Bagaimana pasien didaftarkan, klaim diajukan, obat dipesan, dan jasa pelayanan dihitung?</div>` }
+};
+
+/* ---------------------------------------------------------------- cover */
+function cover() {
+  const saved = store.load();
+  const line = ["tangguh", "ceng", "nadia", "resi", "dimas", "apryogi", "dewi", "reza"];
+  $("#cover").innerHTML = `<div class="in"><div class="eyebrow">Studi Kasus Audit · Kisah Interaktif</div><h1>Berkas Perikatan:<br>RSUD Sanggar Raya</h1>
+    <p>Jumat, 21 Maret 2025, pukul 06.40. Draf laporan auditor menunggu tanda tangan Pak Resi. Ikuti timnya dari undangan penawaran pertama sampai simpulan risiko awal, dan kumpulkan setiap berkas di sepanjang jalan.</p>
+    <div class="lineup">${line.map((k, i) => avatar(k, i % 3 === 0 ? "smile" : "neutral")).join("")}</div>
+    <div class="btns">${saved && (saved.sc || saved.st) ? `<button class="go" id="cCont">Lanjutkan: ${SCENES[saved.sc].title}</button><button class="alt" id="cNew">Mulai dari awal</button>` : `<button class="go" id="cNew">Mulai kisah ▶</button>`}</div>
+    <div class="how"><div><b>▶ Lanjut</b>Klik tombol, tekan spasi, atau panah kanan. Panah kiri untuk kembali.</div><div><b>📁 Berkas</b>Tabel, notulen, dan memo yang ditemui tim terkumpul di panel Berkas.</div><div><b>🚩 Sinyal</b>Setiap kejanggalan masuk ke Papan Sinyal Risiko.</div><div><b>Lini masa</b>Klik titik tanggal di atas untuk melompat ke adegan mana pun.</div></div>
+    <div class="fine">Angka dalam ribuan Rupiah kecuali disebut lain. Seluruh entitas, tokoh, dan angka adalah rekaan untuk keperluan studi kasus.</div></div>`;
+  const start = s => { $("#cover").style.display = "none"; if (s) Object.assign(S, s); else Object.assign(S, { sc: 0, st: 0, max: [0, 0], answers: {} }); lastBg = null; lastCast = ""; render(true); };
+  $("#cNew").onclick = () => start(null);
+  if ($("#cCont")) $("#cCont").onclick = () => start(saved);
+}
+
+/* ---------------------------------------------------------------- wiring */
+$("#next").onclick = next; $("#back").onclick = back;
+$("#hDocs").onclick = showDocs; $("#hFlags").onclick = showFlags; $("#hNotes").onclick = showNotes; $("#hPeople").onclick = showPeople; $("#hGloss").onclick = showGloss; $("#hBab").onclick = showScenes;
+$("#mX").onclick = () => { $("#modal").classList.remove("show"); if (!$("#dr").classList.contains("open")) $("#veil").classList.remove("show"); };
+$("#drX").onclick = closeAll; $("#veil").onclick = closeAll;
+document.addEventListener("keydown", e => {
+  if ($("#cover").style.display !== "none") return;
+  if (e.target.tagName === "INPUT") return;
+  const open = $("#modal").classList.contains("show") || $("#dr").classList.contains("open");
+  if (e.key === "Escape") return closeAll();
+  if (open) return;
+  if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); next(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
+  else if (e.key.toLowerCase() === "b") showDocs();
+  else if (e.key.toLowerCase() === "s") showFlags();
+  else if (e.key.toLowerCase() === "c") showNotes();
+});
+$("#stage").addEventListener("click", e => { if (e.target.closest("#board")) return; next(); });
+const deep = /#adegan-(\d+)/.exec(location.hash);
+if (deep && SCENES[+deep[1] - 1]) { $("#cover").style.display = "none"; S.max = [SCENES.length - 1, 0]; go(+deep[1] - 1, 0); } else cover();
+</script>
+</body>
+</html>
