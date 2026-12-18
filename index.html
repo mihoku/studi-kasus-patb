@@ -102,7 +102,7 @@ header .brand small{display:block;font-family:var(--sans);font-size:11.5px;color
 .ditem small{color:var(--muted);font-size:12px}
 .ditem.locked{opacity:.45}
 .kind{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:4px;padding:1px 6px;margin-right:6px;color:#fff;background:#6b7686}
-.k-Tabel{background:var(--kap)}.k-Notulen{background:var(--rsud)}.k-Memo{background:var(--prev)}.k-Standar{background:#6a4c93}.k-Profil{background:#2d6a4f}.k-Surel{background:#8a5a00}.k-Keputusan{background:#b23a48}
+.k-Tabel{background:var(--kap)}.k-Notulen{background:var(--rsud)}.k-Memo{background:var(--prev)}.k-Standar{background:#6a4c93}.k-Profil{background:#2d6a4f}.k-Surel{background:#8a5a00}.k-Keputusan{background:#b23a48}.k-Tugas{background:#0f766e}
 #veil{position:fixed;inset:0;background:rgba(5,10,20,.55);z-index:40;display:none}
 #veil.show{display:block}
 #modal{position:fixed;inset:4vh 3vw;z-index:60;background:var(--paper);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;flex-direction:column;max-width:1100px;margin:0 auto}
@@ -203,18 +203,71 @@ button.wcard.sel{border-color:var(--amber);box-shadow:0 0 0 3px rgba(242,184,75,
   .bar-row{grid-template-columns:120px 1fr 56px}
   #board{inset:46px 2% 2% 2%}
 }
+
+/* ---- tambahan: peta proses dan taksonomi kecurangan ---- */
+.hbtn.extra{background:#3d4f2a}.hbtn.extra:hover{background:#51683a}
+#petaOv{position:fixed;inset:0;z-index:80;background:#0f172a;display:none}
+#petaOv.show{display:block}
+#petaOv iframe{width:100%;height:100%;border:0;display:block;background:#e2e8f0}
+.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:10px 12px;background:#eef3ea;border:1px solid #cfdcc4;border-radius:10px;font-size:13px;align-items:center}
+.xlinks span{color:var(--ink2);margin-right:4px}
+.xbtn{border:1px solid #6b8a4e;background:#fff;color:#2f4a1a;border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.xbtn:hover{background:#3d4f2a;color:#fff}
+.xbtn.sa{border-color:#4f5fb3;color:#1b2a8a}.xbtn.sa:hover{background:#1b2a8a;color:#fff}
+.xlinks .vnote{flex-basis:100%;font-size:12px;color:var(--muted);margin:0}
+.tx-sa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.chip.xchip{background:#eef3ea;border-color:#6b8a4e;color:#2f4a1a}
+.tx{font-size:14px;line-height:1.55;color:var(--ink)}
+.tx h4{font-family:var(--serif);font-size:17px;margin:16px 0 6px;color:var(--navy)}
+.tx h5{margin:0 0 6px;font-size:14.5px}
+.tx ul,.tx ol{padding-left:20px;margin:4px 0 8px}.tx li{margin:2px 0}
+.tx-lead{background:#fff6dc;border:1px solid #f0d48a;border-radius:10px;padding:9px 12px;margin:0 0 12px}
+.tx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;position:sticky;top:-18px;background:var(--paper);padding:6px 0;z-index:2}
+.tx-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.tx-tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tx-sec{display:none}.tx-sec.on{display:block}
+.tx-dl dt{font-weight:700;margin-top:6px}.tx-dl dd{margin:2px 0 6px 0}
+.tx-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.tx-three{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;margin:10px 0}
+.tx-card,.tx-col{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.tx-card.ffr,.tx-col.ffr{background:#f3f1fb;border-color:#cfc6ef}
+.tx-card.moa,.tx-col.moa{background:#fdf3ee;border-color:#efcdbd}
+.tx-col.cor{background:#f0f5fa;border-color:#c5d6e8}
+.tx-card h4{margin-top:2px}
+.tx-tag{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#fff;background:var(--navy2);border-radius:5px;padding:1px 7px}
+.tx-meta{font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:6px}
+.tx-map{font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:6px;margin-bottom:0}
+.tx-note{font-size:13px;background:#f4f6f9;border-radius:8px;padding:8px 11px;color:var(--ink2)}
+.tx-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.tx-tbl th{background:var(--navy);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+.tx-tbl td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.tx-tbl td ul{padding-left:16px;margin:0}
+.tx-tbl.compact td{padding:4px 8px}
+.u{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12.5px}
+.u.tek{background:#fde4dc;color:#8c2f1c}.u.pel{background:#dceefa;color:#164e7a}.u.ras{background:#efe3f7;color:#5b2a78}
+.tx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tx-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.tx-steps>li{margin-bottom:8px}
+.tx-tree{margin:6px 0;display:grid;gap:6px}
+.tx-tree .q{font-weight:700;color:var(--navy)}
+.tx-tree .a{border-radius:8px;padding:6px 10px;border:1px solid var(--line)}
+.tx-tree .a.ffr{background:#f3f1fb}.tx-tree .a.moa{background:#fdf3ee}.tx-tree .a.both{background:#f4f6f9}
+.tx-src{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
+@media (max-width:760px){.tx-two,.tx-three{grid-template-columns:1fr}.tx-tbl{font-size:12px}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="brand">Berkas Perikatan: RSUD Sanggar Raya<small>Kisah audit interaktif · Prolog, Bab I, dan Bab II</small></div>
+    <div class="brand">Berkas Perikatan: RSUD Sanggar Raya<small>Kisah audit interaktif · Prolog sampai Bab III · dengan proses bisnis dan taksonomi kecurangan</small></div>
     <button class="hbtn" id="hBab" title="Daftar adegan">☰ <span class="lb">Adegan</span></button>
     <button class="hbtn" id="hDocs" title="Berkas Perikatan (B)">📁 <span class="lb">Berkas</span><span class="cnt" id="cDocs">0</span></button>
     <button class="hbtn" id="hFlags" title="Papan Sinyal Risiko (S)">🚩 <span class="lb">Sinyal</span><span class="cnt" id="cFlags">0</span></button>
     <button class="hbtn" id="hNotes" title="Buku Catatan Pak Resi (C)">📓 <span class="lb">Catatan</span><span class="cnt" id="cNotes">0</span></button>
     <button class="hbtn" id="hPeople" title="Tokoh">👥 <span class="lb">Tokoh</span></button>
     <button class="hbtn" id="hGloss" title="Istilah">📖 <span class="lb">Istilah</span></button>
+    <button class="hbtn extra" id="hPeta" title="Proses bisnis S1–S3 dan risikonya (P)">🗺️ <span class="lb">Proses Bisnis</span></button>
+    <button class="hbtn extra" id="hTaks" title="Taksonomi kecurangan (T)">⚖️ <span class="lb">Taksonomi</span></button>
   </header>
   <nav id="timeline" aria-label="Lini masa"></nav>
   <main id="stage">
@@ -240,6 +293,169 @@ button.wcard.sel{border-color:var(--amber);box-shadow:0 0 0 3px rgba(242,184,75,
 <div id="toast"></div>
 <div class="tip" id="tip"></div>
 <div id="cover"></div>
+<div id="petaOv" role="dialog" aria-label="Proses bisnis RSUD Sanggar Raya"><iframe id="petaFr" title="Proses bisnis RSUD Sanggar Raya"></iframe></div>
+<template id="taksTpl"><div class="tx">
+  <p class="tx-lead">Panduan ini membantu mengisi kolom <b>Jenis kecurangan</b> serta <b>Akun/asersi terancam</b> pada sheet KK-4. Isinya ringkasan dengan kalimat penulis, bukan kutipan resmi. Untuk resume SA, kutip dan rujuk teks SA 240 yang berlaku.<br><b>Nomor paragraf</b> di sini mengikuti buku ajar. SA 240 versi 2025 di Ruang Baca Standar Audit menambah satu paragraf (par. 9 dan A6), jadi nomor sesudahnya bergeser satu angka: misalnya paragraf 26 di buku adalah paragraf 27 di versi 2025. Tombol 📘 membuka paragraf yang isinya sama.</p>
+  <nav class="tx-tabs" role="tablist">
+    <button class="tx-tab on" data-tx="1">1 · Dua jenis menurut SA 240</button>
+    <button class="tx-tab" data-tx="2">2 · Segitiga dan contoh faktor</button>
+    <button class="tx-tab" data-tx="3">3 · Pohon kecurangan ACFE</button>
+    <button class="tx-tab" data-tx="4">4 · Konteks RSUD dan sektor publik</button>
+    <button class="tx-tab" data-tx="5">5 · Cara mengisi KK-4</button>
+  </nav>
+
+  <!-- 1 -->
+  <section class="tx-sec on" data-tx="1">
+    <h4>Istilah dasar (SA 240 paragraf 11)</h4>
+    <dl class="tx-dl">
+      <dt>Kecurangan</dt><dd>Tindakan <b>disengaja</b> oleh satu orang atau lebih dari manajemen, pihak yang bertanggung jawab atas tata kelola (TCWG), karyawan, atau pihak ketiga, yang memakai muslihat untuk memperoleh keuntungan secara tidak adil atau melanggar hukum. Unsur pembedanya dari kekeliruan adalah kesengajaan.</dd>
+      <dt>Faktor risiko kecurangan</dt><dd>Peristiwa atau kondisi yang menunjukkan adanya dorongan atau tekanan untuk melakukan kecurangan, atau yang memberi peluang untuk melakukannya. Faktor risiko adalah <b>sinyal</b>, bukan bukti bahwa kecurangan terjadi.</dd>
+    </dl>
+    <p>SA 240 paragraf 3: kecurangan adalah konsep hukum yang luas, tetapi auditor hanya berkepentingan dengan kecurangan yang menyebabkan <b>salah saji material</b> dalam laporan keuangan. Auditor tidak membuat penetapan hukum apakah kecurangan benar-benar terjadi. Ada <b>dua jenis</b> salah saji yang disengaja, dan keduanya yang dipakai di kolom Jenis kecurangan KK-4.</p>
+    <div class="tx-two">
+      <div class="tx-card ffr">
+        <div class="tx-tag">Jenis 1</div>
+        <h4>Kecurangan pelaporan keuangan <i>(fraudulent financial reporting)</i></h4>
+        <p><b>Inti:</b> angka atau pengungkapan dalam laporan keuangan <b>sengaja</b> disajikan salah atau dihilangkan untuk mengelabui pengguna (SA 240 A2). Pendorongnya sering upaya membuat kinerja atau posisi keuangan tampak sesuai target atau harapan pihak lain.</p>
+        <p><b>Caranya (A3):</b></p>
+        <ul>
+          <li>memanipulasi, memalsukan, atau mengubah catatan akuntansi atau dokumen pendukung;</li>
+          <li>menyajikan keliru atau sengaja menghilangkan peristiwa, transaksi, atau informasi signifikan;</li>
+          <li>sengaja salah menerapkan prinsip akuntansi (pengakuan, pengukuran, klasifikasi, penyajian, pengungkapan).</li>
+        </ul>
+        <p><b>Teknik pengabaian pengendalian oleh manajemen (A4):</b> jurnal fiktif, terutama menjelang akhir periode; asumsi atau pertimbangan estimasi yang disesuaikan secara tidak tepat; menghilangkan, memajukan, atau menunda pengakuan peristiwa dan transaksi; menyembunyikan fakta; transaksi kompleks untuk menyajikan posisi atau kinerja secara keliru; mengubah catatan dan syarat transaksi signifikan yang tidak biasa.</p>
+        <p class="tx-meta"><b>Pelaku tipikal:</b> manajemen, karena mampu mengabaikan pengendalian. <b>Arah salah saji tipikal:</b> pendapatan atau aset lebih saji; kewajiban atau beban kurang saji; estimasi yang bias; pengungkapan yang tidak lengkap.</p>
+      </div>
+      <div class="tx-card moa">
+        <div class="tx-tag">Jenis 2</div>
+        <h4>Penyalahgunaan aset <i>(misappropriation of assets)</i></h4>
+        <p><b>Inti:</b> <b>aset entitas</b> diambil, dipakai, atau dibayarkan kepada pihak yang tidak berhak (SA 240 A5). Sering dilakukan karyawan dalam jumlah relatif kecil, tetapi bisa juga melibatkan manajemen yang lebih mampu menyamarkannya.</p>
+        <p><b>Caranya (A5):</b></p>
+        <ul>
+          <li>menggelapkan penerimaan, misalnya mengalihkan penerimaan kas atau tagihan ke rekening pribadi;</li>
+          <li>mencuri aset fisik atau kekayaan intelektual, misalnya persediaan untuk dipakai sendiri atau dijual;</li>
+          <li>membuat entitas membayar barang atau jasa yang tidak diterima, misalnya pemasok fiktif, <i>kickback</i> pemasok kepada pejabat pengadaan dengan imbalan harga yang digelembungkan, atau pegawai fiktif;</li>
+          <li>memakai aset entitas untuk kepentingan pribadi.</li>
+        </ul>
+        <p>Penyalahgunaan aset sering disertai catatan atau dokumen palsu untuk menutupi hilangnya aset. Penutupan itu yang membuatnya menjadi salah saji dalam laporan keuangan.</p>
+        <p class="tx-meta"><b>Pelaku tipikal:</b> pegawai yang memegang atau mencatat aset (kasir, bendahara, gudang, pengadaan), kadang bersama pihak luar. <b>Arah salah saji tipikal:</b> kas atau persediaan lebih saji (tercatat tetapi tidak ada); pembayaran atau beban yang tidak terjadi.</p>
+      </div>
+    </div>
+    <div class="tx-sa"><span>Baca di Ruang Baca:</span><button class="xbtn sa" data-sa="3"></button><button class="xbtn sa" data-sa="11"></button><button class="xbtn sa" data-sa="A2"></button><button class="xbtn sa" data-sa="A3"></button><button class="xbtn sa" data-sa="A4"></button><button class="xbtn sa" data-sa="A5"></button></div>
+    <p class="tx-note"><b>Korupsi, suap, dan pelanggaran hukum lain</b> tidak menjadi jenis ketiga dalam SA 240. Bila suap atau <i>kickback</i> membuat entitas membayar lebih dari yang seharusnya, ia termasuk penyalahgunaan aset (contoh pada A5). Bila tindakan itu menguntungkan entitas, misalnya klaim berlebih kepada pihak ketiga, auditor juga mempertimbangkan SA 250 tentang kepatuhan terhadap peraturan. Lihat tab 4.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="tx-sec" data-tx="2">
+    <h4>Segitiga kecurangan (SA 240 A1)</h4>
+    <p>Kecurangan biasanya melibatkan tiga kondisi. Faktor risiko dikelompokkan menurut ketiganya. Rasionalisasi sering tidak dapat diamati langsung, tetapi auditor dapat menangkapnya dari sikap, pernyataan, atau riwayat entitas.</p>
+    <table class="tx-tbl">
+      <thead><tr><th style="width:15%">Unsur</th><th style="width:19%">Pertanyaan kunci</th><th>Contoh kondisi: kecurangan pelaporan keuangan</th><th>Contoh kondisi: penyalahgunaan aset</th></tr></thead>
+      <tbody>
+        <tr><td><b class="u tek">Tekanan atau insentif</b></td><td>Mengapa seseorang terdorong berbuat curang?</td>
+          <td><ul><li>Stabilitas keuangan atau kinerja terancam kondisi ekonomi, industri, atau operasi (arus kas operasi negatif, ketergantungan pada pendanaan pihak lain).</li><li>Tekanan berlebihan untuk memenuhi persyaratan atau harapan pihak ketiga, termasuk target yang dijanjikan kepada pemberi dana atau atasan.</li><li>Kompensasi atau posisi manajemen bergantung pada capaian target.</li><li>Target keuangan yang ditetapkan TCWG atau pemilik terlalu menekan.</li></ul></td>
+          <td><ul><li>Kewajiban keuangan pribadi yang menekan pegawai yang memegang aset.</li><li>Hubungan buruk antara entitas dan pegawai yang memegang aset: rencana pengurangan pegawai, perubahan kompensasi atau tunjangan yang merugikan, promosi atau imbalan yang tidak sesuai harapan.</li></ul></td></tr>
+        <tr><td><b class="u pel">Peluang</b></td><td>Apa yang memungkinkan kecurangan terjadi dan tidak terdeteksi?</td>
+          <td><ul><li>Sifat operasi: estimasi signifikan yang subjektif, transaksi pihak berelasi, transaksi kompleks atau tidak biasa menjelang akhir periode.</li><li>Pemantauan manajemen tidak efektif: dominasi satu orang atau kelompok kecil, pengawasan TCWG atas pelaporan lemah.</li><li>Struktur organisasi kompleks atau tidak stabil.</li><li>Komponen pengendalian internal kurang: pemantauan lemah, staf akuntansi atau TI tidak memadai, sistem informasi tidak efektif.</li></ul></td>
+          <td><ul><li>Kas dalam jumlah besar ditangani langsung.</li><li>Persediaan bernilai tinggi, kecil, atau banyak diminati; aset mudah dipindahkan.</li><li>Pengendalian atas aset tidak memadai: pemisahan tugas kurang, rekonsiliasi tidak tepat waktu, otorisasi lemah, pengamanan fisik kurang, dokumentasi tidak lengkap, tidak ada cuti wajib bagi pegawai kunci, pengendalian akses TI lemah.</li></ul></td></tr>
+        <tr><td><b class="u ras">Rasionalisasi atau sikap</b></td><td>Bagaimana pelaku membenarkan tindakannya?</td>
+          <td><ul><li>Nilai dan standar etika tidak dikomunikasikan atau ditegakkan.</li><li>Manajemen nonkeuangan terlalu ikut menentukan kebijakan akuntansi atau estimasi.</li><li>Riwayat pelanggaran peraturan atau tuduhan kecurangan.</li><li>Komitmen kepada pihak lain atas target yang agresif atau tidak realistis.</li><li>Defisiensi signifikan pengendalian tidak diperbaiki tepat waktu.</li><li>Akuntansi yang tidak tepat dibenarkan dengan alasan “tidak material”.</li><li>Hubungan yang tegang dengan auditor.</li></ul></td>
+          <td><ul><li>Mengabaikan kebutuhan memantau atau mengurangi risiko penyalahgunaan aset.</li><li>Mengesampingkan pengendalian yang ada.</li><li>Perilaku yang menunjukkan ketidakpuasan terhadap entitas.</li><li>Perubahan perilaku atau gaya hidup.</li><li>Toleransi terhadap pencurian kecil.</li></ul></td></tr>
+      </tbody>
+    </table>
+    <p class="tx-note">Ringkasan dari contoh faktor risiko pada <b>Lampiran 1 SA 240</b>. Daftar itu tidak lengkap dan tidak harus semuanya ada. Satu kondisi dapat masuk lebih dari satu unsur, dan satu kondisi peluang (misalnya pengawasan internal yang lemah) dapat mendukung kedua jenis kecurangan.</p>
+    <div class="tx-sa"><span>Baca di Ruang Baca:</span><button class="xbtn sa" data-sa="A1"></button><button class="xbtn sa" data-sa="L1"></button><button class="xbtn sa" data-sa="26"></button></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="tx-sec" data-tx="3">
+    <h4>Pohon kecurangan ACFE <i>(Occupational Fraud and Abuse Classification System)</i></h4>
+    <p>Klasifikasi Association of Certified Fraud Examiners ini dipakai luas oleh pemeriksa kecurangan dan auditor internal. Gunanya untuk <b>menamai skema</b> secara lebih rinci. Di KK-4, jenis kecurangan tetap ditulis menurut dua jenis SA 240, sedangkan nama skema ACFE dapat membantu menulis faktor dan respons.</p>
+    <div class="tx-three">
+      <div class="tx-col cor"><h5>Korupsi <i>(corruption)</i></h5>
+        <ul><li><b>Benturan kepentingan</b>: skema pembelian, skema penjualan</li><li><b>Penyuapan</b>: <i>kickback</i> atas faktur, persekongkolan tender <i>(bid rigging)</i></li><li><b>Gratifikasi ilegal</b></li><li><b>Pemerasan ekonomi</b></li></ul>
+        <p class="tx-map">Menurut SA 240: penyalahgunaan aset bila entitas membayar lebih atau menerima kurang; perhatikan juga SA 250.</p></div>
+      <div class="tx-col moa"><h5>Penyalahgunaan aset <i>(asset misappropriation)</i></h5>
+        <p><b>Kas</b></p>
+        <ul><li>Pencurian kas di tangan</li><li>Pencurian penerimaan: <i>skimming</i> (penerimaan tidak dicatat atau dicatat lebih rendah, penghapusan piutang, <i>lapping</i>, refund palsu) dan <i>cash larceny</i> (mengambil kas yang sudah tercatat)</li><li>Pengeluaran curang: skema penagihan (perusahaan fiktif, tagihan lebih atau ganda dari pemasok, pembelian pribadi), penggajian (pegawai fiktif, upah atau insentif palsu), penggantian biaya, pemalsuan pembayaran, pembatalan atau refund palsu di kasir</li></ul>
+        <p><b>Persediaan dan aset lain</b></p>
+        <ul><li>Penyalahgunaan pemakaian <i>(misuse)</i></li><li>Pencurian <i>(larceny)</i>: permintaan dan transfer aset, pembelian dan penerimaan palsu, pengiriman palsu, pencurian terbuka</li></ul>
+        <p class="tx-map">Menurut SA 240: penyalahgunaan aset.</p></div>
+      <div class="tx-col ffr"><h5>Kecurangan laporan keuangan <i>(financial statement fraud)</i></h5>
+        <p><b>Lebih saji</b> aset atau pendapatan, atau <b>kurang saji</b>, melalui:</p>
+        <ul><li>perbedaan waktu <i>(timing differences)</i>: memajukan pendapatan, menunda beban atau kewajiban</li><li>pendapatan fiktif</li><li>kewajiban dan beban yang disembunyikan</li><li>penilaian aset yang tidak tepat</li><li>pengungkapan yang tidak tepat</li></ul>
+        <p>Termasuk juga pemalsuan dokumen nonkeuangan (internal atau eksternal) yang dipakai untuk menopangnya.</p>
+        <p class="tx-map">Menurut SA 240: kecurangan pelaporan keuangan.</p></div>
+    </div>
+    <p class="tx-note">Survei ACFE <i>Report to the Nations</i> secara konsisten menemukan penyalahgunaan aset sebagai jenis yang paling sering, sedangkan kecurangan laporan keuangan paling jarang tetapi kerugian per kasusnya paling besar.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="tx-sec" data-tx="4">
+    <h4>A. Kecurangan dalam program JKN (Permenkes 16 Tahun 2019)</h4>
+    <p>Pasal 1 angka 1: <q>Kecurangan (fraud) adalah tindakan yang dilakukan dengan sengaja untuk mendapatkan keuntungan finansial dari program Jaminan Kesehatan dalam Sistem Jaminan Sosial Nasional melalui perbuatan curang yang tidak sesuai dengan ketentuan peraturan perundang-undangan.</q> Jenis kecurangan oleh pemberi pelayanan kesehatan di rumah sakit (FKRTL) menurut Lampiran bagian C angka 2:</p>
+    <table class="tx-tbl compact">
+      <thead><tr><th>Jenis</th><th>Artinya (diringkas)</th></tr></thead>
+      <tbody>
+        <tr><td>a. Memanipulasi diagnosis dan/atau tindakan</td><td>Memalsukan diagnosis atau tindakan agar klaim lebih besar</td></tr>
+        <tr><td>b. Penjiplakan klaim pasien lain <i>(cloning)</i></td><td>Klaim dibuat dengan menyalin rekam medis atau data pasien lain</td></tr>
+        <tr><td>c. Klaim palsu <i>(phantom billing)</i></td><td>Klaim atas layanan, obat, atau alat kesehatan yang tidak pernah diberikan</td></tr>
+        <tr><td>d. Penggelembungan tagihan obat/alkes <i>(inflated bills)</i></td><td>Klaim obat atau alat kesehatan lebih besar dari yang sebenarnya</td></tr>
+        <tr><td>e–f. Pemecahan episode pelayanan <i>(services unbundling or fragmentation)</i></td><td>Satu episode atau paket ditagih terpisah agar klaim lebih besar</td></tr>
+        <tr><td>g. Rujukan semu <i>(self-referals)</i></td><td>Merujuk ke rumah sakit atau dokter tertentu bukan karena keterbatasan fasilitas</td></tr>
+        <tr><td>h. Tagihan berulang <i>(repeat billing)</i></td><td>Kasus yang sudah ditagih dan dibayar ditagih lagi</td></tr>
+        <tr><td>i. Memperpanjang lama perawatan <i>(prolonged length of stay)</i></td><td>Hari rawat ditambah bukan karena indikasi medis</td></tr>
+        <tr><td>j. Memanipulasi kelas perawatan</td><td>Kelas perawatan diubah sehingga klaim tidak sesuai</td></tr>
+        <tr><td>k. Menagihkan tindakan yang tidak dilakukan</td><td>Tindakan yang batal tetap diklaim</td></tr>
+        <tr><td>l. Tindakan tidak sesuai indikasi medis</td><td>Klaim atas pengobatan yang tidak sesuai indikasi</td></tr>
+        <tr><td>m. Admisi berulang <i>(readmisi)</i></td><td>Satu episode diklaim seolah-olah lebih dari satu episode</td></tr>
+        <tr><td>n–p. Lainnya</td><td>Menarik biaya dari peserta di luar ketentuan; memberi atau menerima suap terkait JKN; memalsukan izin praktik atau izin operasional</td></tr>
+      </tbody>
+    </table>
+    <p class="tx-note"><b>Kaitannya dengan audit laporan keuangan RSUD.</b> Kecurangan klaim JKN pada dasarnya pelanggaran peraturan yang menguntungkan entitas (SA 250). Dampaknya pada laporan keuangan ada pada pendapatan dan piutang BPJS (keterjadian, akurasi, penilaian) serta kemungkinan kewajiban pengembalian. Bila manajemen sengaja mengakui pendapatan yang bukan haknya atau menyembunyikan kewajiban pengembalian agar laporan keuangan tampak lebih baik, itu termasuk <b>kecurangan pelaporan keuangan</b> dan berkaitan dengan presumsi risiko pengakuan pendapatan (SA 240 paragraf 26).</p>
+    <h4>B. Tindak pidana korupsi (UU 31/1999 jo. UU 20/2001)</h4>
+    <p>RSUD berstatus BLUD milik pemerintah daerah, sehingga kas, piutang, dan persediaannya adalah keuangan daerah. KPK mengelompokkan 30 bentuk tindak pidana korupsi dalam undang-undang tersebut menjadi tujuh kelompok:</p>
+    <div class="tx-chips"><span>Kerugian keuangan negara</span><span>Suap-menyuap</span><span>Penggelapan dalam jabatan</span><span>Pemerasan</span><span>Perbuatan curang</span><span>Benturan kepentingan dalam pengadaan</span><span>Gratifikasi</span></div>
+    <p class="tx-note"><b>Batas peran auditor.</b> Auditor laporan keuangan tidak menetapkan apakah suatu perbuatan merupakan kecurangan atau tindak pidana secara hukum (SA 240 paragraf 3). Itu kewenangan aparat pengawasan dan penegak hukum. Di KKA, tulis kondisi dan risikonya dengan bahasa netral, misalnya “risiko penyalahgunaan kas penerimaan”, bukan “bendahara menggelapkan uang”. Kerugian daerah yang sudah ditetapkan diselesaikan melalui tuntutan ganti kerugian (TGR/TP) dan dicatat sesuai ketentuannya.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="tx-sec" data-tx="5">
+    <h4>Langkah mengisi satu baris KK-4</h4>
+    <ol class="tx-steps">
+      <li><b>Faktor risiko (fakta).</b> Tulis kondisi yang benar-benar ada di kasus, lengkap dengan sumbernya (bab, T-xx, atau nomor fakta sheet Soal). Kembangkan dari sumber primernya; jangan sekadar menyalin Tabel 50.</li>
+      <li><b>Unsur.</b> Pilih dari daftar: <span class="u tek">Tekanan/insentif</span> bila menjawab “mengapa terdorong”; <span class="u pel">Peluang</span> bila menjawab “apa yang memungkinkan”; <span class="u ras">Rasionalisasi</span> bila menjawab “bagaimana dibenarkan”. Pengendalian yang lemah adalah <b>peluang</b>, bukan tekanan.</li>
+      <li><b>Jenis kecurangan.</b> Bayangkan faktor itu benar-benar dimanfaatkan, lalu tanyakan:
+        <div class="tx-tree">
+          <div class="q">Apa yang terjadi pada laporan keuangan?</div>
+          <div class="a ffr"><b>Angka atau pengungkapan digeser</b> agar kinerja atau posisi tampak lebih baik, sesuai target, atau menutupi masalah → <b>Kecurangan pelaporan keuangan</b></div>
+          <div class="a moa"><b>Aset entitas</b> (kas, piutang, obat, barang, pembayaran) <b>berpindah</b> kepada pihak yang tidak berhak → <b>Penyalahgunaan aset</b></div>
+          <div class="a both">Faktor umum (misalnya lemahnya pengawasan) dapat mendukung <b>keduanya</b>: tulis keduanya dengan akun dan arah salah saji masing-masing, atau pilih yang paling relevan dan beri alasan.</div>
+        </div></li>
+      <li><b>Akun/asersi terancam.</b> Sebutkan akun, asersi, dan arah salah saji. Pelaporan keuangan biasanya: keterjadian atau pisah batas pendapatan (lebih saji), kelengkapan kewajiban atau beban (kurang saji), penilaian estimasi. Penyalahgunaan aset biasanya: keberadaan kas atau persediaan, keterjadian pembayaran atau beban.</li>
+      <li><b>Respons yang direncanakan.</b> Hubungkan dengan SA 240: respons menyeluruh (penugasan staf, unsur tidak terduga paragraf 29(c), evaluasi kebijakan akuntansi 29(b)); prosedur tingkat asersi (sifat, saat, luas); dan untuk pengabaian pengendalian, pengujian jurnal, telaah bias estimasi, serta transaksi tidak biasa (paragraf 32).</li>
+    </ol>
+    <div class="tx-sa"><span>Baca di Ruang Baca:</span><button class="xbtn sa" data-sa="29"></button><button class="xbtn sa" data-sa="31"></button><button class="xbtn sa" data-sa="32"></button><button class="xbtn sa" data-sa="A41" data-sa-end="A44"></button></div>
+    <h4>Contoh format dari entitas lain (bukan RSUD)</h4>
+    <table class="tx-tbl compact">
+      <thead><tr><th>Unsur</th><th>Faktor risiko (fakta)</th><th>Jenis kecurangan</th><th>Akun/asersi terancam</th><th>Respons</th></tr></thead>
+      <tbody>
+        <tr><td>Tekanan/insentif</td><td>Bonus direksi PT X dibayar bila laba bersih mencapai target; laba kuartal III masih jauh di bawah target (notulen RUPS)</td><td>Kecurangan pelaporan keuangan</td><td>Keterjadian dan pisah batas penjualan (lebih saji); kelengkapan beban akrual (kurang saji)</td><td>Uji pisah batas penjualan Desember–Januari; uji jurnal manual akhir tahun ke akun pendapatan</td></tr>
+        <tr><td>Peluang</td><td>Gudang suku cadang bernilai tinggi tanpa opname sejak dua tahun; kunci dipegang satu orang (wawancara kepala gudang)</td><td>Penyalahgunaan aset</td><td>Keberadaan persediaan (lebih saji)</td><td>Observasi opname tanpa pemberitahuan; bandingkan pemakaian dengan perintah kerja</td></tr>
+      </tbody>
+    </table>
+    <h4>Kesalahan yang sering terjadi</h4>
+    <ul>
+      <li>Menulis “korupsi”, “fraud”, atau nama skema saja di kolom Jenis kecurangan. Pakai dua jenis SA 240; nama skema boleh ditambahkan sebagai keterangan.</li>
+      <li>Menulis faktor sebagai tuduhan kepada orang tertentu. Faktor risiko adalah sinyal; sikap yang diminta adalah skeptisisme profesional (SA 240 paragraf 12).</li>
+      <li>Menukar unsur, misalnya menulis kelemahan pengendalian sebagai tekanan.</li>
+      <li>Akun/asersi tidak sejalan dengan jenis kecurangan, misalnya penyalahgunaan kas tetapi asersinya “penilaian piutang”.</li>
+      <li>Respons umum (“lakukan prosedur substantif”) tanpa sifat, saat, luas, dan unsur tidak terduga.</li>
+    </ul>
+  </section>
+
+  <p class="tx-src"><b>Rujukan:</b> SA 240 Tanggung Jawab Auditor terkait dengan Kecurangan dalam Suatu Audit atas Laporan Keuangan (IAPI), paragraf 3, 11, 12, 26, 29, 31–32, A1–A5, dan Lampiran 1; SA 250; ACFE, <i>Occupational Fraud and Abuse Classification System</i> (Fraud Tree) dan <i>Report to the Nations</i>; Permenkes Nomor 16 Tahun 2019, Pasal 1 angka 1 dan Lampiran bagian C angka 2; UU Nomor 31 Tahun 1999 jo. UU Nomor 20 Tahun 2001 dan KPK, <i>Memahami untuk Membasmi</i> (pengelompokan tujuh jenis tindak pidana korupsi).</p>
+</div></template>
 
 <script>
 /* Dokumen kasus RSUD Sanggar Raya: angka persis dari buku ajar (ribuan Rupiah bila tidak disebut lain). */
@@ -841,9 +1057,214 @@ const NOTES = {
   4: "Defisit yang membesar ditutup dengan dua angka yang paling mudah diatur: pemulihan penyisihan dan piutang klaim. Besok, tanyakan siapa yang memutuskan keduanya."
 };
 
+/* Berkas Bab III: Tabel 41–53, kotak standar, dan kotak tugas. Isi mengikuti Buku Ajar Bab III (Final). */
+Object.assign(DOCS, {
+  T41: {
+    ch: "Bab III", kind: "Tabel 41", title: "Peta Narasumber, Topik, dan Dokumen Konfirmasi Wawancara",
+    cols: ["Narasumber", "Topik utama", "Transkrip", "Dokumen konfirmasi"],
+    rows: [
+      ["Wakil Direktur Umum dan Keuangan", "Profil RSUD, jasa pelayanan, lingkungan pengendalian, penilaian risiko, pemantauan", "T-02, T-47, T-55 sampai T-59", "Perbup remunerasi, SK SPI, notulen Dewan Pengawas, laporan tindak lanjut"],
+      ["Kepala Bagian Keuangan dan Akuntansi", "Kerangka pelaporan, pengakuan pendapatan, penyisihan, utang, jasa pelayanan, aset, KSO, penyusunan LK", "T-04, T-18 sampai T-31, T-39, T-49 sampai T-53, T-63", "CaLK, kertas kerja jurnal penyesuaian, daftar utang, perjanjian KSO"],
+      ["Bendahara Penerimaan BLUD", "Kasir, penyetoran, rekonsiliasi", "T-12 sampai T-16", "Laporan kasir, BKU, rekening koran, SKTJM"],
+      ["Kepala Instalasi SIMRS", "Pendaftaran, <i>billing</i>, akses dan perubahan program", "T-06 sampai T-10, T-61", "Log aktivitas SIMRS, daftar pengguna, master tarif"],
+      ["Koordinator <i>Casemix</i> dan Klaim BPJS", "Pengajuan, verifikasi, dan pelunasan klaim", "T-22 sampai T-27", "Rekap pengajuan, BA verifikasi BPJS, rekap pembayaran"],
+      ["Kepala Instalasi Farmasi", "Perencanaan, pemesanan, penerimaan, distribusi, stok opname", "T-33 sampai T-45", "RKO, surat pesanan, BA penerimaan, BA stok opname"]
+    ], src: "Sumber: Transkrip wawancara 14 Januari 2025, T-01 sampai T-64 (Tabel 37, Bab II), diolah penulis.", textcols: [0, 1, 2, 3]
+  },
+  T42: {
+    ch: "Bab III", kind: "Tabel 42", title: "Faktor Eksternal RSUD Sanggar Raya dan Dampaknya pada Laporan Keuangan",
+    cols: ["Faktor eksternal", "Fakta pada RSUD", "Dampak pada laporan keuangan", "Asersi berisiko"],
+    rows: [
+      ["Program JKN dan tarif INA-CBG", "85% pasien BPJS; klaim layak, <i>pending</i>, atau <i>dispute</i> (T-02, T-22)", "Pendapatan dan piutang bergantung pada hasil verifikasi; selisih koding baru diketahui saat bayar", "Keterjadian, akurasi, penilaian"],
+      ["Batas waktu klaim BPJS", "Klaim diajukan paling lambat tanggal 10 bulan berikutnya (T-22)", "Pelayanan Desember baru diajukan Januari", "Pisah batas, kelengkapan"],
+      ["Pengesahan pendapatan oleh BUD", "SP3B triwulan IV baru disahkan Maret 2025 (T-20)", "Pendapatan-LRA dan saldo kas SP2B tidak sinkron dengan rekening koran", "Kelengkapan, pisah batas, penyajian"],
+      ["SAP berbasis akrual dan PSAP 13", "LRA dan LAK berbasis kas; Neraca, LO, dan LPE berbasis akrual (T-04)", "Kebijakan basis kas pada LO menyimpang dari akrual", "Kelengkapan, pisah batas"],
+      ["Tekanan fiskal dan kemandirian BLUD", "Janji tanpa subsidi APBD; muncul pendapatan APBD Rp1,45 miliar (T-02; Prolog Tabel 2; Bab I NHW-01)", "Insentif menaikkan pendapatan dan menunda pengakuan kewajiban", "Keterjadian pendapatan, kelengkapan kewajiban"],
+      ["Pasar distributor obat", "Distributor menghentikan pengiriman sejak November (T-45)", "Persediaan menipis; utang belanja menumpuk; risiko gugatan", "Kelengkapan utang, pengungkapan"]
+    ], src: "Sumber: Transkrip T-02 sampai T-45 (Tabel 37, Bab II); Tabel 2 (Prolog); Bab I (NHW-01), diolah penulis.", textcols: [0, 1, 2, 3]
+  },
+  T43: {
+    ch: "Bab III", kind: "Tabel 43", title: "Aspek Internal RSUD Sanggar Raya, Risiko Bisnis, dan Implikasinya",
+    cols: ["Aspek internal", "Fakta pada RSUD", "Risiko bisnis", "Implikasi pada laporan keuangan"],
+    rows: [
+      ["Struktur dan status organisasi", "Unit kerja Dinas Kesehatan; PPK-BLUD penuh sejak 2016; kekayaan daerah yang tidak dipisahkan", "Bergantung pada pengesahan BUD dan kebijakan Pemerintah Kabupaten", "Pisah batas pendapatan-LRA; penyajian dan konsolidasi ke LKPD"],
+      ["Kepemilikan dan tata kelola", "Direktur dievaluasi Bupati; Dewan Pengawas diketuai Sekretaris Daerah; Wakil Direktur Umum dan Keuangan merangkap pejabat penatausahaan keuangan", "Pengawasan oleh pihak yang berkepentingan atas capaian kemandirian; rangkap fungsi keuangan", "Risiko pengabaian pengendalian oleh manajemen; pengungkapan pihak berelasi"],
+      ["Model bisnis dan sumber pendapatan", "Klaim BPJS (85% pasien), pasien umum dan asuransi lain, KSO hemodialisa dan laboratorium, serta APBD", "Ketergantungan pada verifikasi dan waktu pembayaran BPJS; bagi hasil KSO", "Keterjadian dan penilaian piutang BPJS; klasifikasi pendapatan KSO"],
+      ["Sasaran dan strategi", "Mandiri tanpa tambahan subsidi APBD mulai 2024", "Sasaran tidak tercapai saat volume layanan turun", "Keterjadian pendapatan; kelengkapan kewajiban"],
+      ["Pengukuran kinerja", "Kemandirian menjadi indikator kinerja Direktur; remunerasi pejabat dikaitkan dengan capaian pendapatan", "Insentif mengejar angka pendapatan", "Pendapatan, piutang, serta beban dan utang jasa pelayanan"],
+      ["Volume layanan dan likuiditas", "BOR turun dari 68% menjadi 61%; kunjungan rawat jalan dan rawat inap turun sekitar 9%; kas turun tajam", "Pendapatan turun sementara biaya tetap; pemasok menghentikan pengiriman", "Kelengkapan utang belanja; pengungkapan kelangsungan layanan"],
+      ["Sumber daya manusia dan sistem informasi", "Tenaga kontrak dan dokter mitra (12% beban barang dan jasa); SIMRS, aplikasi keuangan daerah, dan <i>spreadsheet</i> tidak terintegrasi", "Ketergantungan pada orang kunci dan proses manual", "Akurasi beban; keandalan informasi yang dihasilkan entitas"]
+    ], src: "Sumber: Profil RSUD dan Tabel 6 (Prolog); Bab I (NHW-01); transkrip T-02 sampai T-55, diolah penulis.", textcols: [0, 1, 2, 3]
+  },
+  T44: {
+    ch: "Bab III", kind: "Tabel 44", title: "Ringkasan KK-1 Siklus Pendapatan Layanan dan Piutang (S1)",
+    cols: ["Kode", "Tahapan", "Alur ringkas dan sistem", "Jurnal (praktik entitas)", "Ref."],
+    rows: [
+      ["S1-1", "Pendaftaran dan verifikasi penjamin", "Loket <i>input</i> identitas di SIMRS; cek kepesertaan di V-Claim; terbit Surat Eligibilitas Peserta (SEP)", "Belum ada jurnal", "T-06, T-08"],
+      ["S1-2", "Pelayanan dan <i>billing</i>", "Unit layanan <i>input</i> tindakan; resep elektronik; tarif dari master tarif Perbup", "Belum ada jurnal; <i>billing</i> menjadi dasar pendapatan", "T-10"],
+      ["S1-3", "Pembayaran pasien umum", "Kasir menerima tunai, QRIS, atau EDC; kuitansi bernomor urut; laporan per <i>shift</i>", "Dr Kas di Bendahara Penerimaan; Cr Pendapatan-LO", "T-12"],
+      ["S1-4", "Penyetoran ke rekening BLUD", "Kasir ke bendahara pembantu ke bendahara penerimaan; setor paling lambat satu hari kerja", "Dr Kas pada BLUD; Cr Kas di Bendahara Penerimaan", "T-14, T-16"],
+      ["S1-5", "Pengajuan klaim BPJS", "Koding ICD-10 dan ICD-9-CM, <i>grouping</i> di E-Klaim, verifikasi internal, kirim ke BPJS", "Dr Piutang BPJS; Cr Pendapatan-LO sebesar nilai pengajuan", "T-22"],
+      ["S1-6", "Pelunasan klaim dan penyisihan", "Hasil verifikasi BPJS; pembayaran; kartu piutang Excel; umur piutang", "Dr Kas; Cr Piutang; selisih dikoreksi saat bayar; pemulihan penyisihan ke surplus non operasional", "T-24 sampai T-29"],
+      ["S1-7", "Pengesahan dan pelaporan", "SP3B triwulanan ke BUD; SP2B; konsolidasi ke LKPD", "Pengesahan pendapatan-LRA; LO tetap akrual", "T-18, T-20"]
+    ], src: "Sumber: KK-1 tim KAP GAR; transkrip T-06 sampai T-29 (Tabel 37, Bab II).", textcols: [0, 1, 2, 3, 4]
+  },
+  T45: {
+    ch: "Bab III", kind: "Tabel 45", title: "Ringkasan KK-1 Siklus Pengadaan dan Persediaan (S2) serta Jasa Pelayanan (S3)",
+    cols: ["Kode", "Tahapan", "Alur ringkas dan sistem", "Jurnal (praktik atau seharusnya)", "Ref."],
+    rows: [
+      ["S2-1", "Perencanaan kebutuhan", "RKO dari pemakaian rata-rata dan formularium, masuk RBA", "Tidak ada jurnal", "T-33"],
+      ["S2-2", "Pemesanan", "Usulan gudang (stok minimum manual), verifikasi kepala instalasi, surat pesanan PPK, <i>e-purchasing</i>", "Tidak ada jurnal (komitmen)", "T-35"],
+      ["S2-3", "Penerimaan barang", "Cocokkan faktur, surat pesanan, fisik, <i>batch</i>, dan tanggal kedaluwarsa; BA penerimaan; <i>input</i> SIMRS", "Dr Persediaan; Cr Utang belanja (sering tertunda bila faktur menyusul)", "T-37"],
+      ["S2-4", "Distribusi ke depo dan pasien", "Amprahan SIMRS; resep elektronik menjadi tagihan; BMHP ruangan dicatat manual", "Dr Beban persediaan; Cr Persediaan (melalui hasil opname)", "T-41"],
+      ["S2-5", "Pembayaran utang belanja", "Surat Permintaan Pembayaran (SPP) dan Surat Perintah Membayar (SPM); otorisasi PPK dan Direktur; transfer", "Dr Utang belanja; Cr Kas pada BLUD", "T-39"],
+      ["S2-6", "Stok opname dan kedaluwarsa", "Opname Juni dan Desember; harga pembelian terakhir; obat kedaluwarsa dikarantina", "Seharusnya: Dr Beban persediaan; Cr Persediaan atas obat kedaluwarsa", "T-43"],
+      ["S3-1", "Kebijakan dan indeks remunerasi", "Perbup remunerasi: 35% dari pendapatan yang diterima kas; sistem indeks", "Tidak ada jurnal", "T-47"],
+      ["S3-2", "Perhitungan jaspel bulanan", "Tim remunerasi menghitung di Excel dari data SIMRS", "Tidak ada jurnal (dasar perhitungan)", "T-47, T-49"],
+      ["S3-3", "Pengesahan dan pembayaran", "SK pembagian oleh Direktur; transfer ke rekening pegawai", "Dr Beban jasa pelayanan; Cr Kas (saat bayar)", "T-47"],
+      ["S3-4", "Pencatatan beban dan kewajiban", "Jaspel diakui saat dibayar; jaspel terutang tidak dicatat", "Seharusnya: Dr Beban jasa pelayanan; Cr Utang jasa pelayanan", "T-49"]
+    ], src: "Sumber: KK-1 tim KAP GAR; transkrip T-33 sampai T-49 (Tabel 37, Bab II).", textcols: [0, 1, 2, 3, 4]
+  },
+  T46: {
+    ch: "Bab III", kind: "Tabel 46", title: "Evaluasi Lima Komponen Pengendalian Internal RSUD (KK-2 Bagian A)",
+    cols: ["Komponen (SA 315)", "Hasil pemahaman", "Evaluasi", "Implikasi terhadap RoMM"],
+    rows: [
+      ["Lingkungan pengendalian (par. 21)", "SPI merangkap tanpa program kerja; Dewan Pengawas fokus mutu; kode etik tanpa saluran pelaporan pelanggaran; pemisahan tugas keuangan terbatas (T-55)", "Ada kelemahan", "Pengawasan pihak yang bertanggung jawab atas tata kelola (TCWG) lemah; risiko pervasif dan risiko kecurangan atas kas"],
+      ["Proses penilaian risiko entitas (par. 22–23)", "Tidak ada <i>risk register</i> keuangan; penurunan kas belum dimitigasi formal (T-57)", "Ada kelemahan", "Risiko likuiditas dan klaim tidak dikelola; auditor menilai sendiri dampaknya pada utang, jaspel, dan penyisihan"],
+      ["Pemantauan (par. 24)", "Bergantung pada Inspektorat dan BPK; tindak lanjut baru sekitar 40% (T-59)", "Ada kelemahan", "Defisiensi tahun lalu berulang: penyisihan piutang dan aset rusak berat"],
+      ["Sistem informasi dan komunikasi (par. 25)", "SIMRS, aplikasi keuangan daerah, dan <i>spreadsheet</i> tidak terintegrasi; reviu jurnal tidak terdokumentasi; jadwal tutup buku tidak baku (T-04, T-63)", "Ada kelemahan", "Risiko salah saji saat penyusunan LK; jurnal manual menjadi sasaran pengujian jurnal (SA 240)"],
+      ["Aktivitas pengendalian, termasuk pengendalian umum TI (par. 26)", "Ubah penjamin tanpa otorisasi; <i>user ID</i> dipakai bersama; vendor akses jarak jauh tanpa <i>change request</i>; <i>backup</i> di ruangan yang sama; <i>password</i> tidak diganti berkala (T-08, T-61)", "Ada kelemahan", "Pengendalian otomatis SIMRS tidak dapat diandalkan tanpa pengujian tambahan; keandalan laporan SIMRS terbatas"]
+    ], src: "Sumber: KK-2 Bagian A tim KAP GAR; transkrip T-04 sampai T-63 (Tabel 37, Bab II).", textcols: [0, 1, 2, 3]
+  },
+  T47: {
+    ch: "Bab III", kind: "Tabel 47", title: "Defisiensi Pengendalian per Tahapan Siklus (KK-2 Bagian B)",
+    cols: ["Kode", "Defisiensi", "Klasifikasi", "Asersi", "Rencana respons"],
+    rows: [
+      ["S1-1", "Status penjamin dapat diubah tanpa otorisasi; <i>user ID</i> dipakai bersama", "Defisiensi", "Kelengkapan pendapatan umum", "Analisis log perubahan penjamin; uji sampel kunjungan"],
+      ["S1-3", "Tidak ada rekonsiliasi independen laporan kasir dengan SIMRS", "Defisiensi", "Kelengkapan kas dan pendapatan", "Hitung kas mendadak; uji nomor urut kuitansi"],
+      { b: 1, c: ["S1-4", "Setoran tertunda; penerimaan tidak disetor; rekonsiliasi tiga arah tidak rutin", "Signifikan", "Keberadaan kas, kelengkapan pendapatan", "Konfirmasi bank; rekonsiliasi Januari–Desember; telaah SKTJM"] },
+      ["S1-5", "Pelayanan Desember yang belum diajukan tidak dicatat", "Defisiensi", "Pisah batas, kelengkapan", "Uji pasien pulang Desember dengan klaim Januari"],
+      { b: 1, c: ["S1-6", "Kartu piutang tidak direkonsiliasi dengan BA verifikasi BPJS", "Signifikan", "Keterjadian, penilaian piutang", "Konfirmasi BPJS; rekonsiliasi per bulan pelayanan; hitung ulang penyisihan"] },
+      ["S1-7", "SP3B triwulan IV terlambat; selisih SP2B dengan rekening koran", "Defisiensi", "Pisah batas, penyajian", "Rekonsiliasi LRA, LO, dan Neraca"],
+      ["S2-3", "Stok diinput tanpa faktur; BA penerimaan terlambat sampai di keuangan", "Defisiensi", "Kelengkapan utang", "Cocokkan BA penerimaan Desember dengan daftar utang"],
+      ["S2-4", "Pemakaian BMHP ruangan dicatat manual dan tidak semuanya ditagih", "Defisiensi", "Kelengkapan pendapatan, keberadaan persediaan", "Analitis pemakaian BMHP terhadap jumlah tindakan"],
+      ["S2-5", "Daftar utang hanya dari faktur di keuangan; tanpa rekonsiliasi pemasok", "Defisiensi", "Kelengkapan utang", "Konfirmasi distributor; uji pembayaran setelah tanggal neraca"],
+      ["S2-6", "Obat kedaluwarsa tetap dinilai sebagai persediaan", "Defisiensi", "Penilaian persediaan", "Observasi opname; koreksi penilaian"],
+      ["S3-2", "Perhitungan jaspel di Excel tanpa reviu; pernah memakai klaim <i>pending</i>", "Defisiensi", "Akurasi beban", "Hitung ulang jaspel sampel bulan"],
+      ["S3-4", "Tidak ada pengendalian atas pengakuan kewajiban jaspel", "Defisiensi", "Kelengkapan kewajiban dan beban", "Usulan koreksi akrual jaspel September–Desember"]
+    ], notes: ["Lima tahapan lainnya dinilai tanpa defisiensi untuk tujuan audit laporan keuangan: S1-2, S2-1, S2-2, S3-1, dan S3-3."],
+    src: "Sumber: KK-2 Bagian B tim KAP GAR; transkrip pada Tabel 37 (Bab II), diolah penulis.", textcols: [0, 1, 2, 3, 4]
+  },
+  T48: {
+    ch: "Bab III", kind: "Tabel 48", title: "Evaluasi Kebijakan Akuntansi Signifikan RSUD terhadap SAP (KK-3)",
+    cols: ["No", "Akun atau area", "Kebijakan atau praktik entitas", "Evaluasi", "Alasan utama"],
+    rows: [
+      ["1", "Dasar penyusunan LK", "SAP akrual, PSAP 13, dan Perkada", "Sesuai", "Kerangka tepat untuk BLUD yang dikonsolidasikan ke LKPD"],
+      ["2", "Pendapatan-LRA", "Diakui saat disahkan BUD melalui SP3B dan SP2B", "Perlu klarifikasi", "Pengesahan triwulan IV terlambat; saldo SP2B berbeda dengan rekening koran"],
+      ["3", "Pendapatan-LO pasien umum", "Diakui saat kas diterima di kasir", "Tidak sesuai", "PSAP 12: diakui saat hak timbul; pasien belum lunas per 31 Desember tidak tercatat"],
+      ["4", "Pendapatan-LO BPJS", "Diakui saat klaim diajukan sebesar nilai pengajuan", "Tidak sesuai", "Pelayanan Desember tidak dicatat; tidak ada koreksi estimasi; pengakuan ganda"],
+      ["5", "Pendapatan KSO", "Dicatat neto (bagian RSUD saja)", "Perlu klarifikasi", "Indikasi RSUD sebagai prinsipal sehingga seharusnya bruto"],
+      ["6", "Piutang dan penyisihan", "Umur 0,5%/10%/50%/100% dengan SK Direktur; BPJS dianggap lancar; pemulihan ke surplus non operasional", "Tidak sesuai", "Dasar bukan Perkada; klaim <i>pending</i> dan <i>dispute</i> diabaikan; klasifikasi pemulihan keliru"],
+      ["7", "Kas dan kekurangan kas", "Saldo rekening; kasus ditangani Inspektorat dengan Surat Keterangan Tanggung Jawab Mutlak (SKTJM)", "Perlu klarifikasi", "Penerimaan tidak disetor jangan tersaji sebagai kas; SKTJM menjadi piutang Tuntutan Ganti Rugi (TGR)"],
+      ["8", "Persediaan", "Hasil opname kali harga pembelian terakhir", "Tidak sesuai", "Obat kedaluwarsa Rp234 juta masih dinilai sebagai persediaan (PSAP 05)"],
+      ["9", "Aset tetap dan aset lain-lain", "Harga perolehan; garis lurus; aset rusak berat ke aset lain-lain", "Sesuai dengan catatan", "Inventarisasi terakhir 2022; aset rusak berat Rp7,92 miliar tertahan sejak 2023"],
+      ["10", "Utang belanja", "Disusun dari faktur yang ada di bagian keuangan", "Tidak sesuai", "PSAP 09: kewajiban timbul saat barang diterima, bukan saat faktur diproses"],
+      ["11", "Jasa pelayanan", "Diakui saat dibayar; jaspel terutang tidak dicatat", "Tidak sesuai", "Jaspel September–Desember sudah menjadi kewajiban berdasarkan Perbup"]
+    ], notes: ["Rekap: satu sesuai, satu sesuai dengan catatan, enam tidak sesuai, dan tiga perlu klarifikasi."],
+    src: "Sumber: KK-3 tim KAP GAR; kutipan CaLK nomor 1–7; transkrip T-04 sampai T-53 (Tabel 37, Bab II).", textcols: [1, 2, 3, 4]
+  },
+  T49: {
+    ch: "Bab III", kind: "Tabel 49", title: "Pemutakhiran RoMM Tingkat Asersi setelah Pemahaman Entitas",
+    cols: ["Akun atau area", "RoMM awal (Bab II)", "Temuan pemahaman entitas", "Asersi", "RoMM mutakhir"],
+    rows: [
+      ["Kas pada BLUD", "Tinggi", "Penerimaan Rp1,53 miliar tidak disetor; rekonsiliasi tiga arah tidak rutin; defisiensi signifikan S1-4", "Keberadaan, kelengkapan", "Tinggi; risiko signifikan"],
+      ["Pendapatan dan piutang BPJS", "Tinggi", "Pengakuan sebesar pengajuan; pengakuan ganda Rp2,46 miliar; pelayanan Desember tidak dicatat; defisiensi signifikan S1-6", "Keterjadian, akurasi, pisah batas, penilaian", "Tinggi; risiko signifikan (SA 240 paragraf 26)"],
+      ["Penyisihan piutang", "Tinggi", "Pemulihan penyisihan 2023; BPJS dianggap lancar; dasar SK Direktur", "Penilaian, klasifikasi", "Tinggi"],
+      ["Utang belanja", "Tinggi", "Daftar utang hanya dari faktur di keuangan; distributor menghentikan pengiriman", "Kelengkapan, pisah batas", "Tinggi"],
+      ["Utang dan beban jasa pelayanan", "Sedang (dalam beban barang dan jasa)", "Jaspel September–Desember tidak diakui; perhitungan Excel tanpa reviu", "Kelengkapan, pisah batas, akurasi", "Tinggi"],
+      ["Persediaan obat dan BMHP", "Sedang", "Obat kedaluwarsa Rp234 juta masih dinilai; BMHP ruangan manual", "Penilaian, keberadaan", "Tinggi"],
+      ["Aset tetap dan aset lain-lain", "Sedang–tinggi", "Inventarisasi terakhir 2022; aset rusak berat tertahan", "Keberadaan, penilaian", "Sedang–tinggi"],
+      ["Pendapatan KSO", "Belum dinilai", "Penyajian neto padahal RSUD indikasi prinsipal", "Klasifikasi, penyajian", "Sedang"],
+      ["Penyusunan LK dan jurnal penyesuaian", "Belum dinilai", "Jurnal manual di <i>spreadsheet</i>; reviu tidak terdokumentasi; jadwal tutup buku tidak baku", "Seluruh asersi (pengabaian pengendalian)", "Risiko signifikan (SA 240 paragraf 31)"]
+    ], src: "Sumber: Tabel 35 (Bab II); Tabel 42 sampai Tabel 48, diolah penulis.", textcols: [0, 1, 2, 3, 4]
+  },
+  T50: {
+    ch: "Bab III", kind: "Tabel 50", title: "Faktor Risiko Kecurangan RSUD Sanggar Raya menurut Segitiga Kecurangan",
+    cols: ["Unsur", "Fakta pada RSUD Sanggar Raya", "Sumber", "Akun atau asersi yang terancam"],
+    rows: [
+      ["Tekanan atau insentif", "Janji Direktur kepada DPRD bahwa RSUD tidak lagi meminta subsidi APBD; kemandirian keuangan menjadi indikator kinerja Direktur", "Prolog; Bab I (NHW-01); T-02", "Keterjadian pendapatan; kelengkapan kewajiban"],
+      ["Tekanan atau insentif", "Remunerasi pejabat pengelola dikaitkan dengan capaian pendapatan; jaspel 35% dari pendapatan", "Bab I (NHW-01); T-47", "Pendapatan dan beban jasa pelayanan"],
+      ["Tekanan atau insentif", "Kas turun tajam; distributor menghentikan pengiriman; defisit membesar", "Bab II (Tabel 30 dan 32); T-39, T-45", "Utang belanja; pengungkapan kelangsungan layanan"],
+      ["Peluang", "SPI tidak aktif; tidak ada saluran pelaporan pelanggaran; pemisahan tugas keuangan terbatas", "T-55", "Kas; seluruh asersi"],
+      ["Peluang", "Status penjamin dapat diubah tanpa otorisasi; <i>user ID</i> dipakai bersama; log tidak direviu", "T-08, T-61", "Kelengkapan pendapatan pasien umum"],
+      ["Peluang", "Jurnal penyesuaian dibuat di Excel dan direviu tanpa jejak tertulis", "T-63", "Seluruh asersi melalui jurnal manual"],
+      ["Rasionalisasi", "“Kewajiban baru timbul saat dibayarkan”; pemulihan penyisihan diperlakukan sebagai surplus", "T-29, T-49", "Kelengkapan kewajiban; penilaian piutang"],
+      ["Rasionalisasi", "Selisih setoran muncul setelah libur panjang; pengembalian kerugian baru sebagian kecil", "Bab I (NHW-03); T-14", "Keberadaan kas"]
+    ], src: "Sumber: SA 240 paragraf A1; Prolog; Bab I (NHW-01 dan NHW-03); Bab II; transkrip T-02 sampai T-63.", textcols: [0, 1, 2, 3]
+  },
+  T51: {
+    ch: "Bab III", kind: "Tabel 51", title: "Cakupan Resume SA 240 Tugas Pertemuan 3",
+    cols: ["Bagian", "Bagian standar", "Fokus resume dan kaitannya dengan RSUD"],
+    rows: [
+      ["1", "SA 240 paragraf 12–24", "Skeptisisme profesional, diskusi tim, permintaan keterangan kepada manajemen dan Dewan Pengawas, serta faktor risiko kecurangan (Tabel 50)"],
+      ["2", "SA 240 paragraf 25–30", "Identifikasi dan penilaian risiko kecurangan, presumsi risiko pada pengakuan pendapatan BPJS, dan respons menyeluruh"],
+      ["3", "SA 240 paragraf 31–33 dan A41–A44", "Risiko pengabaian pengendalian oleh manajemen, pengujian jurnal, telaah estimasi, dan karakteristik jurnal berisiko"]
+    ], src: "Sumber: RPS Praktikum Audit dan TABK 2026/2027, diolah penulis.", textcols: [1, 2]
+  },
+  T52: {
+    ch: "Bab III", kind: "Tabel 52", title: "Area Fokus Pemilihan Jurnal pada KK-7",
+    cols: ["No", "Area fokus", "Akun dan asersi utama", "Kaitan dengan faktor risiko"],
+    rows: [
+      ["1", "Utang belanja dan kewajiban jasa pelayanan", "Kelengkapan kewajiban dan beban; pisah batas", "Rasionalisasi “kewajiban timbul saat dibayar”; tekanan likuiditas"],
+      ["2", "Pendapatan dan piutang BPJS", "Keterjadian, akurasi, dan pisah batas pendapatan; penilaian piutang", "Presumsi risiko pengakuan pendapatan; insentif kemandirian"],
+      ["3", "Ekuitas, surplus non operasional, dan penyesuaian akhir tahun", "Klasifikasi; seluruh asersi melalui jurnal manual", "Peluang dari jurnal Excel tanpa reviu; pengabaian pengendalian"]
+    ], src: "Sumber: Tabel 49 dan Tabel 50, diolah penulis.", textcols: [1, 2, 3]
+  },
+  T53: {
+    ch: "Bab III", kind: "Tabel 53", title: "Kriteria Penilaian Tugas Pertemuan 3",
+    cols: ["No", "Kriteria", "Bagian yang dinilai"],
+    rows: [
+      ["1", "Ketepatan analisis faktor risiko kecurangan", "KK-4"],
+      ["2", "Ketepatan kriteria dan pelaksanaan JET dengan TABK", "KK-5 dan KK-6"],
+      ["3", "Ketepatan evaluasi dan simpulan", "KK-7"],
+      ["4", "Pelengkap: ketepatan resume SA 240 dan keterkaitannya dengan KKA ATLAS", "<i>Sheet</i> Resume SA"]
+    ], src: "Sumber: RPS Praktikum Audit dan TABK 2026/2027 (Pertemuan 4).", textcols: [1, 2]
+  },
+
+  /* Kotak standar Bab III */
+  S_defisiensi: { ch: "Bab III", kind: "Standar", title: "Defisiensi Pengendalian Internal", bullets: [
+    "<b>SA 265 paragraf 6(a):</b> defisiensi terjadi bila pengendalian dirancang, diimplementasikan, atau dioperasikan sedemikian rupa sehingga tidak mampu mencegah atau mendeteksi dan mengoreksi salah saji secara tepat waktu, atau bila pengendalian yang diperlukan tidak ada.",
+    "<b>SA 265 paragraf 6(b):</b> defisiensi signifikan adalah defisiensi, atau kombinasi defisiensi, yang menurut pertimbangan profesional auditor cukup penting untuk mendapat perhatian TCWG.",
+    "<b>SA 265 paragraf 9:</b> defisiensi signifikan dikomunikasikan secara tertulis kepada TCWG secara tepat waktu. Untuk RSUD, TCWG adalah Dewan Pengawas BLUD.",
+    "<b>Pertimbangan klasifikasi (SA 265 paragraf A6–A7):</b> kemungkinan dan besaran salah saji, kerentanan aset terhadap kerugian atau kecurangan, subjektivitas estimasi, serta apakah defisiensi itu berulang."] },
+  S_fraud: { ch: "Bab III", kind: "Standar", title: "Risiko Kecurangan yang Dipresumsikan (SA 240)", bullets: [
+    "<b>Paragraf 26:</b> auditor mempresumsikan adanya risiko kecurangan dalam pengakuan pendapatan dan menentukan jenis pendapatan atau asersi mana yang menimbulkan risiko itu. Untuk RSUD, presumsi ini paling kuat pada pendapatan dan piutang BPJS.",
+    "<b>Paragraf 31:</b> risiko pengabaian pengendalian oleh manajemen ada pada semua entitas dan merupakan risiko signifikan.",
+    "<b>Paragraf 32(a):</b> auditor menguji ketepatan jurnal di buku besar dan penyesuaian lain, termasuk memilih jurnal yang dibuat pada akhir periode pelaporan.",
+    "<b>Paragraf A41–A44:</b> karakteristik jurnal berisiko antara lain jurnal pada akun yang tidak terkait atau jarang dipakai, dibuat oleh orang yang biasanya tidak membuat jurnal, dicatat pada akhir periode atau setelah penutupan dengan sedikit atau tanpa penjelasan, tanpa nomor akun, atau berisi angka bulat atau angka akhir yang konsisten."] },
+
+  /* Kotak tugas */
+  TUGAS3: { ch: "Bab III", kind: "Tugas", title: "Tugas Pertemuan 3: Resume SA 240 dan Persiapan JET RSUD Sanggar Raya", sub: "Kelompok 1–6 · dipresentasikan pada Pertemuan 4",
+    meta: [["Data", "<i>Sheet</i> Data GL memuat 3.626 baris buku besar Accurate TA 2024 dalam format tabel datar; <i>sheet</i> Soal memuat ketentuan otorisasi RSUD dan ringkasan fakta Bab I–III."],
+      ["Uji kelengkapan data", "Sebelum memfilter, cocokkan total debit, total kredit, dan jumlah baris Data GL dengan Neraca Saldo (Rp153.428.116.035; 3.626 baris)."],
+      ["Susunan workbook", "Delapan <i>sheet</i>: Petunjuk, Resume SA, Soal, Data GL, KK-4, KK-5, KK-6, dan KK-7. Seluruh angka memakai rumus, dan setiap kriteria merujuk SA 240 paragraf A41–A44."],
+      ["Standar", "SA 240 paragraf 12–33 dan A41–A44; SA 315 paragraf 26(a)(ii) dan 28; SA 500 paragraf 9."],
+      ["Pengumpulan", "Templat <i>STAN - STRASP - PATB - Kertas Kerja Tugas Pertemuan 3 - RSUD.xlsx</i>; diunggah ke LMS sebelum Pertemuan 4 dengan nama <i>STAN - STRASP - PATB - TM3 - Tugas Kelompok [X] [Kelas]</i>."]],
+    bullets: [
+      "<b>Resume SA:</b> seluruh bagian SA 240 pada Tabel 51, lengkap dengan penerapannya pada RSUD dan indeks KKA ATLAS.",
+      "<b>KK-4:</b> minimal tiga faktor untuk setiap unsur segitiga kecurangan, beserta sumber (bab atau T-xx) dan akun atau asersi yang terancam.",
+      "<b>KK-5:</b> hasil uji kelengkapan dan distribusi baris per sumber transaksi dengan <i>pivot table</i>.",
+      "<b>KK-6:</b> minimal enam kriteria jurnal berisiko tinggi, lengkap dengan alasan, rumus atau fitur Excel, dan jumlah baris tersaring; catat kriteria yang tidak dapat diuji.",
+      "<b>KK-7:</b> minimal lima jurnal yang mencakup ketiga area fokus (Tabel 52), alasan risikonya, dampak potensial pada laporan keuangan, dan bukti yang akan diminta."],
+    after: "Pada awal Pertemuan 4 dosen mengundi satu kelompok penyaji resume SA (Sesi 1) dan satu kelompok penyaji JET (Sesi 3). Setiap kelompok harus siap mempresentasikan keduanya." }
+});
+
+/* Tabel 37: transkrip T-01–T-64, dihasilkan dari data peta proses. */
+DOCS.T37 = {"ch":"Bab II","kind":"Tabel 37","title":"Transkrip Wawancara Manajemen RSUD Sanggar Raya","sub":"Selasa, 14 Januari 2025, 09.00–12.30 · Ruang Rapat Direksi","cols":["Kode","Pembicara","Keterangan"],"rows":[["T-01","Auditor (Pak Apryogi)","Terima kasih atas waktu Bapak/Ibu. Sesuai surat perikatan, hari ini kami ingin memahami proses bisnis utama, pengendalian internal, dan kebijakan akuntansi signifikan RSUD untuk audit laporan keuangan TA 2024. Mungkin bisa diawali dengan gambaran umum rumah sakit?"],["T-02","Pak Dedi (Wadir Umum & Keuangan)","RSUD Sanggar Raya rumah sakit kelas C milik Pemkab, sudah BLUD penuh sejak 2016. Kapasitas 160 tempat tidur. Sekitar 85% pasien kami peserta BPJS Kesehatan, sisanya pasien umum dan sedikit asuransi swasta. Pendapatan utama dari jasa layanan; tahun 2024 kami juga menerima alokasi APBD karena kas BLUD sempat menurun tajam."],["T-03","Auditor (Pak Apryogi)","Kerangka pelaporan dan sistem yang dipakai untuk menyusun laporan keuangan?"],["T-04","Bu Maria (Kabag Keuangan & Akuntansi)","Kami pakai SAP berbasis akrual, khususnya PSAP 13 untuk LK BLU, ditambah Perkada kebijakan akuntansi. Laporannya LRA, LP-SAL, Neraca, LO, LAK, LPE dan CALK, kemudian dikonsolidasikan ke LKPD. Transaksi layanan ada di SIMRS, penatausahaan kas di aplikasi keuangan daerah, tetapi jurnal akrual dan neraca kami susun di spreadsheet oleh dua staf akuntansi."],["T-05","Auditor (Pak Apryogi)","Baik. Kita mulai dari siklus pendapatan. Bagaimana alurnya sejak pasien datang?"],["T-06","Pak Andi (Ka. Instalasi SIMRS)","Pasien mendaftar di loket rawat jalan, IGD, atau admisi rawat inap. Petugas input identitas ke SIMRS dan menentukan penjamin. Untuk BPJS, petugas cek kepesertaan lewat V-Claim dan menerbitkan SEP. Pasien tanpa SEP otomatis berstatus pasien umum. Setelah itu terbit nomor rekam medis dan nomor registrasi kunjungan."],["T-07","Auditor (Pak Apryogi)","Siapa saja yang dapat mengubah status penjamin pasien setelah registrasi?"],["T-08","Pak Andi (Ka. Instalasi SIMRS)","Petugas pendaftaran dan admin kasir bisa mengubahnya, misalnya pasien umum yang belakangan menyerahkan kartu BPJS. Tidak ada persetujuan atasan. Log aktivitas tersimpan di SIMRS, tetapi belum pernah ada yang mereview. Terus terang, pada shift malam user ID kadang dipakai bergantian."],["T-09","Auditor (Pak Apryogi)","Setelah pasien dilayani, bagaimana tindakan dan obat dicatat?"],["T-10","Pak Andi (Ka. Instalasi SIMRS)","Setiap unit layanan, misalnya poli, ruang rawat, laboratorium, radiologi, menginput tindakan dan visite ke SIMRS. Obat masuk lewat resep elektronik dari depo farmasi. Tarif ditarik otomatis dari master tarif sesuai Peraturan Bupati tentang tarif layanan. Master tarif hanya bisa diubah admin SIMRS berdasarkan memo Wakil Direktur. Semua itu terakumulasi menjadi billing pasien."],["T-11","Auditor (Pak Apryogi)","Untuk pasien umum, pembayaran dilakukan di mana dan bagaimana?"],["T-12","Bu Yohana (Bendahara Penerimaan)","Di kasir. Ada tiga loket dalam dua shift, plus kasir IGD 24 jam. Kasir mencetak kuitansi dari SIMRS dengan nomor urut otomatis. Pembayaran bisa tunai, QRIS, atau EDC. Di akhir shift kasir membuat laporan penerimaan harian dari SIMRS, menyerahkan uang tunai ke bendahara penerimaan pembantu, lalu diteruskan ke saya."],["T-13","Auditor (Pak Apryogi)","Kapan uang tersebut disetor ke rekening BLUD?"],["T-14","Bu Yohana (Bendahara Penerimaan)","Ketentuannya paling lambat satu hari kerja. Praktiknya, kalau akhir pekan atau libur panjang bisa tertahan tiga sampai empat hari di brankas. Yang berat, pada Januari sampai April 2024 sewaktu bendahara lama masih menjabat, ada penerimaan pasien umum sekitar Rp1,53 miliar yang tercatat di SIMRS dan laporan kasir tetapi tidak ada bukti setornya ke bank. Kasusnya sudah ditangani Inspektorat dan yang bersangkutan sudah menandatangani SKTJM, tetapi pengembaliannya baru sebagian kecil."],["T-15","Auditor (Pak Apryogi)","Bagaimana rekonsiliasi penerimaan kasir dengan buku kas dan rekening koran?"],["T-16","Bu Yohana (Bendahara Penerimaan)","Sejak Mei saya mencocokkan laporan kasir dengan BKU setiap hari. Namun rekonsiliasi tiga arah SIMRS, BKU, dan rekening koran belum rutin bulanan; yang lengkap terakhir dilakukan untuk bulan Oktober. Penerimaan QRIS dan EDC masuk langsung ke rekening dengan settlement H+1 dan sering selisih karena potongan MDR, selisihnya belum kami catat sebagai beban."],["T-17","Auditor (Pak Apryogi)","Lalu bagaimana bagian akuntansi mencatat pendapatan tersebut?"],["T-18","Bu Maria (Kabag Keuangan & Akuntansi)","Penerimaan dicatat di BKU penerimaan. Setiap triwulan kami ajukan SP3B ke BUD untuk disahkan menjadi pendapatan-LRA melalui SP2B. Untuk LO, pendapatan pasien umum kami akui pada saat kas diterima di kasir. Untuk BPJS, kami akui piutang dan pendapatan-LO pada saat berkas klaim diajukan, sebesar nilai pengajuan INA-CBG."],["T-19","Auditor (Pak Apryogi)","Apakah pengesahan SP3B/SP2B tahun 2024 tepat waktu?"],["T-20","Bu Maria (Kabag Keuangan & Akuntansi)","Belum. SP3B triwulan IV baru disahkan pertengahan Maret 2025 karena SPJ bendahara belum lengkap. Selain itu, saldo kas pada SP2B tidak sama dengan saldo rekening koran per 31 Desember; selisihnya masih kami telusuri, sebagian diduga karena setoran yang tertunda tadi."],["T-21","Auditor (Pak Apryogi)","Sekarang proses klaim BPJS. Mohon dijelaskan dari pasien pulang sampai klaim dibayar."],["T-22","dr. Rian (Koord. Casemix/Klaim)","Setelah pasien pulang, berkas rekam medis dan resume medis dikirim ke tim casemix. Koder menginput diagnosis dan prosedur dengan kode ICD-10 dan ICD-9-CM ke aplikasi E-Klaim, lalu grouping menghasilkan tarif INA-CBG. Verifikator internal memeriksa kelengkapan, kemudian berkas dikirim ke BPJS paling lambat tanggal 10 bulan berikutnya. Hasil verifikasi BPJS ada tiga: layak, pending, atau dispute. Klaim layak dibayar paling lambat 15 hari kerja setelah berkas lengkap."],["T-23","Auditor (Pak Apryogi)","Bagaimana klaim pending dan dispute diperlakukan dalam pembukuan?"],["T-24","dr. Rian (Koord. Casemix/Klaim)","Klaim pending kami perbaiki lalu ajukan ulang. Di pembukuan, piutangnya tetap sebesar nilai pengajuan awal. Kalau BPJS membayar lebih kecil karena koreksi koding, selisihnya baru dikoreksi ketika pembayaran diterima. Pelayanan pasien Desember yang berkasnya belum diajukan per 31 Desember belum dicatat sama sekali."],["T-25","Bu Maria (Kabag Keuangan & Akuntansi)","Saya perlu menambahkan, tahun ini ditemukan pengakuan ganda: klaim pelayanan November-Desember 2023 yang sudah diakui sebagai piutang tahun lalu, ternyata dicatat lagi sebagai pendapatan saat pembayarannya masuk tahun 2024, nilainya sekitar Rp2,46 miliar. Koreksinya sedang kami siapkan."],["T-26","Auditor (Pak Apryogi)","Apakah ada rekonsiliasi piutang BPJS antara tim klaim dan bagian keuangan?"],["T-27","dr. Rian (Koord. Casemix/Klaim)","BPJS mengirim berita acara hasil verifikasi dan rekap pembayaran setiap bulan. Dokumen itu kami arsipkan, tetapi belum dicocokkan secara rutin dengan kartu piutang di bagian keuangan. Kartu piutang dibuat per bulan pelayanan di Excel."],["T-28","Auditor (Pak Apryogi)","Bagaimana kebijakan penyisihan piutang tidak tertagih?"],["T-29","Bu Maria (Kabag Keuangan & Akuntansi)","Piutang dicatat sebesar nominal. Penyisihan dihitung berdasarkan umur: sampai 1 tahun 0,5%, lebih dari 1 sampai 2 tahun 10%, lebih dari 2 sampai 4 tahun 50%, dan di atas 4 tahun 100%. Dasarnya SK Direktur tahun 2021; belum ditetapkan dalam Perkada. Tahun 2024 seluruh piutang BPJS kami anggap lancar sehingga penyisihannya kecil. Penyisihan tahun 2023 kami batalkan dan pemulihannya dicatat sebagai surplus kegiatan non operasional."],["T-30","Auditor (Pak Apryogi)","Apakah terdapat piutang pasien umum yang sudah lama?"],["T-31","Bu Maria (Kabag Keuangan & Akuntansi)","Ada, sekitar Rp38 juta dari pasien umum yang pulang tanpa melunasi atau pasien tidak mampu, sebagian sudah lebih dari tiga tahun. Belum pernah diusulkan penghapusan."],["T-32","Auditor (Pak Apryogi)","Kita lanjut ke siklus pengadaan dan persediaan obat serta BMHP. Bagaimana perencanaannya?"],["T-33","apt. Lusi (Ka. Instalasi Farmasi)","Setiap tahun Instalasi Farmasi menyusun Rencana Kebutuhan Obat berdasarkan pemakaian rata-rata dan formularium, lalu dimasukkan dalam RBA. Pengadaan dilakukan PPK BLUD melalui e-purchasing katalog elektronik, dan pengadaan langsung untuk item non-katalog sesuai Perkada pengadaan barang/jasa BLUD."],["T-34","Auditor (Pak Apryogi)","Bagaimana proses pemesanan sehari-hari?"],["T-35","apt. Lusi (Ka. Instalasi Farmasi)","Petugas gudang farmasi membuat usulan pemesanan berdasarkan stok minimum di modul farmasi SIMRS. Perhitungannya masih manual, belum ada fitur reorder otomatis. Usulan diverifikasi kepala instalasi, lalu PPK menerbitkan surat pesanan ke distributor."],["T-36","Auditor (Pak Apryogi)","Saat barang datang, siapa yang menerima dan apa yang diperiksa?"],["T-37","apt. Lusi (Ka. Instalasi Farmasi)","Barang diterima tim penerima bersama petugas gudang. Kami cocokkan faktur, surat pesanan, jumlah fisik, nomor batch, dan tanggal kedaluwarsa, lalu dibuat berita acara penerimaan dan stok diinput ke SIMRS. Kalau faktur menyusul, stok tetap kami input berdasarkan surat jalan."],["T-38","Auditor (Pak Apryogi)","Bagaimana proses pembayaran ke distributor dan pencatatan utangnya?"],["T-39","Bu Maria (Kabag Keuangan & Akuntansi)","Berdasarkan berita acara penerimaan, faktur, dan surat pesanan, bendahara pengeluaran BLUD memproses SPP dan SPM yang diotorisasi PPK dan Direktur, lalu dibayar melalui transfer. Karena kas menurun, akhir 2024 banyak faktur belum dibayar, sehingga utang belanja naik menjadi sekitar Rp7,58 miliar, sebagian besar obat. Daftar utang kami susun dari faktur yang sudah ada di bagian keuangan; faktur yang masih tertahan di farmasi bisa saja belum masuk."],["T-40","Auditor (Pak Apryogi)","Bagaimana distribusi dari gudang ke pasien?"],["T-41","apt. Lusi (Ka. Instalasi Farmasi)","Dari gudang ke depo rawat jalan, rawat inap, IGD, dan kamar operasi menggunakan amprahan di SIMRS. Depo menyerahkan obat ke pasien berdasarkan resep elektronik, otomatis menjadi tagihan pasien. Tetapi pemakaian BMHP di ruangan masih dicatat manual di buku ruangan dan tidak semuanya ditagihkan."],["T-42","Auditor (Pak Apryogi)","Kapan stok opname dilakukan dan bagaimana hasilnya dibukukan?"],["T-43","apt. Lusi (Ka. Instalasi Farmasi)","Stok opname dua kali setahun, Juni dan Desember, oleh tim farmasi bersama bagian keuangan. Selisih fisik dengan SIMRS disesuaikan di SIMRS berdasarkan berita acara. Nilai persediaan di neraca adalah hasil opname dikali harga pembelian terakhir. Obat dan BMHP kedaluwarsa sekitar Rp234 juta sudah dipisahkan di gudang karantina, tetapi belum dimusnahkan karena menunggu SK dan anggaran pemusnahan; nilainya masih ikut tercatat sebagai persediaan."],["T-44","Auditor (Pak Apryogi)","Persediaan turun cukup tajam dibanding tahun lalu. Apa penyebabnya?"],["T-45","apt. Lusi (Ka. Instalasi Farmasi)","Karena keterlambatan pembayaran, beberapa distributor menghentikan pengiriman sejak November. Stok di gudang menipis pada akhir tahun."],["T-46","Auditor (Pak Apryogi)","Berikutnya mengenai jasa pelayanan. Bagaimana mekanismenya?"],["T-47","Pak Dedi (Wadir Umum & Keuangan)","Sesuai Perbup remunerasi, jasa pelayanan sebesar 35% dari pendapatan jasa layanan yang sudah diterima kas. Tim remunerasi menghitung setiap bulan di Excel dengan data SIMRS per dokter dan perawat menggunakan sistem indeks. Direktur mengesahkan SK pembagian, lalu bendahara mentransfer ke rekening pegawai."],["T-48","Auditor (Pak Apryogi)","Apakah pembayarannya tepat waktu dan bagaimana pencatatannya?"],["T-49","Bu Maria (Kabag Keuangan & Akuntansi)","Jasa pelayanan September sampai Desember 2024 belum dibayar karena kas tidak cukup. Kami tidak mencatatnya sebagai utang, karena menurut pemahaman kami kewajiban baru timbul saat dibayarkan. Pernah juga terjadi perhitungan memakai pendapatan klaim yang masih pending, sehingga dasar perhitungannya lebih besar dari yang seharusnya."],["T-50","Auditor (Pak Apryogi)","Tentang aset tetap, bagaimana kebijakan dan kondisinya?"],["T-51","Bu Maria (Kabag Keuangan & Akuntansi)","Batas kapitalisasi peralatan Rp1 juta dan gedung Rp20 juta, disusutkan garis lurus tanpa nilai sisa sesuai tabel masa manfaat dalam Perkada. Alat kesehatan rusak berat sekitar Rp7,92 miliar sudah kami reklasifikasi ke aset lain-lain sejak 2023 dan menunggu proses penghapusan oleh Bupati. Inventarisasi fisik aset terakhir dilakukan 2022."],["T-52","Auditor (Pak Apryogi)","Bagaimana dengan kerja sama operasional (KSO)?"],["T-53","Bu Maria (Kabag Keuangan & Akuntansi)","Ada KSO hemodialisa dan laboratorium khusus dengan pihak ketiga. Alat milik mitra, tenaga medis dari RSUD, dan pasiennya pasien RSUD. Tarif ke pasien dan klaim ke BPJS atas nama RSUD, tetapi pendapatannya kami catat neto, yaitu hanya bagian RSUD setelah dikurangi bagian mitra."],["T-54","Auditor (Pak Apryogi)","Bagaimana lingkungan pengendalian di RSUD, misalnya pengawasan internal dan budaya integritas?"],["T-55","Pak Dedi (Wadir Umum & Keuangan)","SK pembentukan Satuan Pengawas Internal sudah ada, tetapi personelnya merangkap jabatan struktural dan belum ada program kerja audit internal. Dewan Pengawas rapat triwulanan, lebih banyak membahas mutu layanan. Kode etik pegawai ada, tetapi belum ada saluran pelaporan pelanggaran. Pembagian tugas di keuangan juga terbatas karena stafnya sedikit."],["T-56","Auditor (Pak Apryogi)","Apakah RSUD memiliki proses penilaian risiko, terutama risiko keuangan?"],["T-57","Pak Dedi (Wadir Umum & Keuangan)","Belum ada risk register untuk risiko keuangan. Penilaian risiko yang ada terkait akreditasi dan keselamatan pasien. Penurunan kas tahun ini juga belum dibahas secara formal dalam rencana mitigasi."],["T-58","Auditor (Pak Apryogi)","Bagaimana pemantauan dan tindak lanjut hasil pemeriksaan?"],["T-59","Pak Dedi (Wadir Umum & Keuangan)","Kami diperiksa Inspektorat setiap tahun dan BPK dalam rangka LKPD. Tindak lanjut rekomendasi tahun lalu baru sekitar 40% yang tuntas, terutama yang terkait penghapusan aset dan penyisihan piutang belum selesai."],["T-60","Auditor (Pak Apryogi)","Terkait TI, bagaimana pengelolaan akses dan perubahan program SIMRS?"],["T-61","Pak Andi (Ka. Instalasi SIMRS)","Server ada di ruang SIMRS, backup mingguan ke hard disk eksternal yang disimpan di ruangan yang sama. Vendor bisa mengakses jarak jauh untuk perbaikan program tanpa formulir permintaan perubahan yang formal. Password tidak dipaksa diganti berkala. Hak akses master tarif hanya admin SIMRS."],["T-62","Auditor (Pak Apryogi)","Terakhir, bagaimana proses penyusunan laporan keuangan dan jurnal penyesuaian akhir tahun?"],["T-63","Bu Maria (Kabag Keuangan & Akuntansi)","Jurnal penyesuaian akhir tahun dibuat staf akuntansi di Excel, saya review sebelum laporan ditandatangani Direktur. Review itu tidak didokumentasikan tertulis. Jadwal penutupan buku juga tidak baku."],["T-64","Auditor (Pak Apryogi)","Terima kasih. Kami akan meminta dokumen pendukung: SOP pendaftaran dan kasir, laporan kasir dan BKU, rekening koran, rekap klaim dan BA verifikasi BPJS, kartu piutang dan umur piutang, berita acara stok opname, daftar utang belanja, perhitungan jasa pelayanan, perjanjian KSO, serta daftar aset rusak berat."]],"textcols":[0,1,2],"src":"Sumber: Tabel 37 (Bab II); lembar 1. Soal pada templat Tugas Pertemuan 2."};
+
 </script>
 <script>
-/* Naskah adegan: Prolog, Bab I, Bab II kasus RSUD Sanggar Raya. */
+/* Naskah adegan: Prolog, Bab I, Bab II kasus RSUD Sanggar Raya (Bab III di story3.js). */
 const CHARS = {
   resi:    { name: "Pak Resi Ariyasa Qadri", short: "Pak Resi", role: "Partner penanggung jawab perikatan, KAP GAR", org: "KAP GAR",
              look: { skin: "#e0ac7e", hair: "gray", hairC: "#8d8d8d", cloth: "#22324a", shirt: "#ffffff", tie: "#8a2432", glasses: 1 } },
@@ -1230,9 +1651,210 @@ const SCENES = [
     { note: 4, th: "resi", e: "serious", t: "Empat. Defisit yang membesar ditutup dengan dua angka yang paling mudah diatur: pemulihan penyisihan dan piutang klaim. Besok, tanyakan siapa yang memutuskan keduanya." },
     { n: "Langkah pertama tahap penilaian risiko selesai: materialitas ditetapkan beserta alasannya, sinyal analitis dibaca, akun material dipetakan, dan semuanya dirangkum menjadi RoMM awal. Berikutnya: memahami entitas dan lingkungannya, supaya setiap sinyal punya penjelasan, atau justru menjadi dugaan yang lebih tajam." },
     { time: "Esok pagi · Selasa, 14 Januari 2025 · 09.00", w: "esok", t: "Tim Pak Resi akan mewawancarai enam pejabat RSUD. Transkrip wawancara itulah babak berikutnya." },
-    { n: "<b>Bersambung.</b> Dan di ujung perjalanan, pagi 21 Maret 2025 masih menunggu Pak Resi di lantai 11." }
+    { n: "Langkah berikutnya: mengolah jawaban keenam pejabat itu menjadi pemahaman atas entitas dan lingkungannya. Bab III dimulai di ruang rapat direksi RSUD." }
   ]}
 ];
+
+/* Naskah Bab III: Pemahaman Entitas dan Lingkungannya. Ditambahkan setelah story.js. */
+Object.assign(CHARS, {
+  yohana: { name: "Ibu Yohana Lestari", short: "Bu Yohana", role: "Bendahara Penerimaan BLUD RSUD Sanggar Raya", org: "RSUD",
+            look: { skin: "#d9a57b", hair: "bun", hairC: "#2a1f1b", cloth: "#9b4f2f", batik: 1, female: 1 } },
+  andi:   { name: "Bapak Andi Saputra", short: "Pak Andi", role: "Kepala Instalasi SIMRS RSUD Sanggar Raya", org: "RSUD",
+            look: { skin: "#c99364", hair: "short", hairC: "#1c1816", cloth: "#34495e", polo: 1, glasses: 1 } },
+  rian:   { name: "dr. Rian Pratama", short: "dr. Rian", role: "Koordinator Casemix dan Klaim BPJS RSUD Sanggar Raya", org: "RSUD",
+            look: { skin: "#d6a072", hair: "neat", hairC: "#201a18", cloth: "#f7f7f7", coat: 1, shirt: "#cfe3d4" } },
+  lusi:   { name: "apt. Lusi Handayani", short: "apt. Lusi", role: "Kepala Instalasi Farmasi RSUD Sanggar Raya", org: "RSUD",
+            look: { skin: "#e3ad85", hair: "hijab", hairC: "#4a6fa5", cloth: "#f7f7f7", coat: 1, shirt: "#e9f1fb", female: 1 } }
+});
+
+Object.assign(FLAGS, {
+  kontradiksi: { t: "Setoran “setiap hari” vs rekening koran", d: "Bendahara Penerimaan menyebut setoran dilakukan setiap hari; rekening koran memperlihatkan setoran menumpuk pada awal pekan. Ditulis berdampingan, menjadi pertanyaan lanjutan." },
+  ganda: { t: "Pengakuan ganda klaim BPJS ±Rp2,46 miliar", d: "Klaim November–Desember 2023 diakui dua kali dan lolos sampai tahun berikutnya (T-25), karena kartu piutang tidak pernah dicocokkan dengan BA verifikasi BPJS (T-27)." },
+  faktur: { t: "Utang hanya dari faktur di meja keuangan", d: "Barang tanpa faktur diinput ke SIMRS berdasarkan surat jalan (T-37), tetapi daftar utang hanya disusun dari faktur yang sudah sampai di keuangan (T-39). Persediaan bertambah, utangnya bisa tidak tercatat." },
+  kedaluwarsa: { t: "Obat kedaluwarsa ±Rp234 juta masih dinilai", d: "Sudah dipisahkan di gudang karantina, tetapi nilainya masih ikut dihitung sebagai persediaan (T-43; PSAP 05)." },
+  jaspel: { t: "Jaspel September–Desember tidak dicatat", d: "Belum dibayar karena kas tidak cukup dan tidak dicatat sebagai utang (T-49), padahal sudah menjadi kewajiban berdasarkan Perbup remunerasi." },
+  userid: { t: "User ID dipakai bersama; vendor tanpa change request", d: "Log aktivitas SIMRS tidak bisa menunjukkan siapa mengubah apa (T-08, T-61). Laporan SIMRS perlu diuji kelengkapan dan akurasinya sebagai IPE (SA 500 paragraf 9)." },
+  setor153: { t: "Penerimaan ±Rp1,53 miliar tidak disetor", d: "Setoran tertahan tiga sampai empat hari; penerimaan Januari–April 2024 tidak disetor; rekonsiliasi tiga arah SIMRS–BKU–rekening koran tidak bulanan (T-14, T-16). Defisiensi signifikan S1-4." },
+  kso: { t: "Pendapatan KSO dicatat neto", d: "Hanya bagian RSUD yang dicatat, padahal ada indikasi RSUD bertindak sebagai prinsipal sehingga seharusnya bruto. Area baru pada pemutakhiran RoMM." },
+  excel: { t: "Jurnal penyesuaian di Excel tanpa jejak reviu", d: "Dibuat dua staf akuntansi, direviu tanpa jejak tertulis, lalu masuk ke LK (T-63). Risiko pengabaian pengendalian oleh manajemen (SA 240 paragraf 31)." },
+  nouser: { t: "Ekspor buku besar tanpa nama pengguna", d: "Kriteria “pengguna tidak berwenang” belum dapat diuji dari ekspor Accurate. Perlu diminta jejak audit Accurate dan daftar hak akses pengguna." }
+});
+NOTES[5] = "Tiga siklus, satu pola: pendapatan diakui secepat mungkin, kewajiban selambat mungkin. Kalau ada yang ingin menutup celah terakhir, ia akan melakukannya di jurnal penyesuaian bulan Desember. Minta buku besarnya, semuanya.";
+
+Object.assign(DOCS, {
+  A270: { ch: "Bab III", kind: "Keputusan", title: "Draf Surat Defisiensi Signifikan kepada Dewan Pengawas", sub: "Indeks A.270 · disetujui Pak Resi, Kamis 16 Januari 2025",
+    bullets: [
+      "<b>S1-4 Penyetoran ke rekening BLUD:</b> setoran tertahan tiga sampai empat hari, penerimaan Januari–April 2024 sekitar Rp1,53 miliar tidak disetor, dan rekonsiliasi tiga arah SIMRS–BKU–rekening koran tidak dilakukan setiap bulan (T-14, T-16).",
+      "<b>S1-6 Pelunasan klaim dan penyisihan:</b> kartu piutang tidak pernah direkonsiliasi dengan berita acara verifikasi dan rekap pembayaran BPJS, sehingga pengakuan ganda tidak terdeteksi (T-24 sampai T-27).",
+      "Dasar: SA 265 paragraf 9. Defisiensi signifikan dikomunikasikan secara tertulis kepada TCWG secara tepat waktu; untuk RSUD, TCWG adalah Dewan Pengawas BLUD."],
+    after: "“Kas yang tidak disetor dan piutang yang tidak direkonsiliasi adalah masalah hari ini, bukan masalah laporan tahunan.” Draf dijadwalkan dibahas dengan Dewan Pengawas pada minggu berikutnya." }
+});
+
+GLOSS.push(
+  ["BUD, SP3B, SP2B", "Bendahara Umum Daerah; Surat Permintaan Pengesahan Pendapatan dan Belanja; Surat Pengesahan Pendapatan dan Belanja."],
+  ["BOR", "Bed occupancy rate: tingkat hunian tempat tidur."],
+  ["SEP", "Surat Eligibilitas Peserta BPJS yang diterbitkan saat pendaftaran."],
+  ["RKO", "Rencana Kebutuhan Obat yang masuk ke RBA."],
+  ["SPI", "Satuan Pengawas Internal RSUD."],
+  ["SKTJM / TGR", "Surat Keterangan Tanggung Jawab Mutlak / Tuntutan Ganti Rugi."],
+  ["WCGW", "What could go wrong: titik dalam alur transaksi tempat salah saji dapat terjadi."],
+  ["ITGC", "IT general controls: pengendalian umum TI (akses, perubahan program, operasi, backup)."],
+  ["IPE", "Information produced by the entity: informasi yang dihasilkan entitas dan dipakai sebagai bukti (SA 500 paragraf 9)."],
+  ["Walkthrough", "Penelusuran satu transaksi dari awal sampai akhir untuk membuktikan pengendalian benar-benar ada."],
+  ["Defisiensi signifikan", "Defisiensi yang cukup penting untuk mendapat perhatian TCWG (SA 265 paragraf 6(b))."],
+  ["Segitiga kecurangan", "Tekanan atau insentif, peluang, dan rasionalisasi (SA 240 paragraf A1)."],
+  ["JET", "Journal entry testing: pengujian jurnal yang diwajibkan SA 240 paragraf 32(a)."]
+);
+
+SCENES.push(
+  /* =========================== BAB III =========================== */
+  { id: "b3a", part: "Bab III", date: "14 Jan 2025", time: "Selasa, 14 Januari 2025 · 08.45", title: "Enam Kursi di Ruang Direksi", bg: "rsroom", cast: ["apryogi", "nadia", "dimas"], steps: [
+    { n: "Ruang Rapat Direksi RSUD Sanggar Raya masih dingin oleh pendingin udara yang baru dinyalakan. Pak Apryogi akan memimpin wawancara pukul 09.00. Nadia duduk di sebelahnya dengan laptop terbuka untuk mencatat, Dimas menyiapkan daftar dokumen yang akan diminta." },
+    { n: "Pak Reza datang setengah jam kemudian, khusus untuk sesi SIMRS." },
+    { w: "narasumber", t: "Enam pejabat hadir. Klik setiap narasumber untuk melihat topik, nomor transkrip, dan dokumen konfirmasinya.", doc: "T41" },
+    { cast: ["ceng"], n: "Sebelum berangkat tadi pagi, Pak Ceng Kodir mengingatkan satu hal." },
+    { s: "ceng", e: "serious", t: "Wawancara adalah prosedur penilaian risiko, bukan bukti audit yang cukup." },
+    { n: "SA 315 paragraf 14 menyebut tiga prosedur penilaian risiko: permintaan keterangan, prosedur analitis, serta observasi dan inspeksi. Ketiganya saling menguji. Jawaban manajemen dicatat apa adanya, lalu dicocokkan dengan angka A.220 dan dokumen yang diminta pada T-64. Jawaban yang tidak cocok tidak dibuang; jawaban itu menjadi pertanyaan berikutnya." },
+    { cast: ["nadia", "dimas"], s: "nadia", t: "Untuk setiap jawaban penting saya tandai tiga hal: siapa yang mengatakan, dokumen apa yang bisa mengonfirmasi, dan akun mana yang terpengaruh. Nanti tinggal disalin ke kolom Ref. Transkrip." },
+    { s: "dimas", e: "smile", t: "Yang belum punya dokumen pendukung diberi tanda tanya merah. Itu tagihan saya sebelum kertas kerja ditutup." },
+    { n: "SA 230 paragraf 8 meminta dokumentasi audit cukup jelas bagi auditor berpengalaman yang tidak terlibat dalam perikatan, termasuk siapa yang memberi keterangan dan kapan. Dengan tanda tanya merah, jawaban lisan tidak pernah berdiri sendiri di dalam KKA." },
+    { cast: ["apryogi", "yohana"], q: { t: "Bu Yohana menyebut setoran dilakukan setiap hari. Rekening koran memperlihatkan setoran menumpuk pada awal pekan. Bagaimana Nadia mencatatnya?",
+      o: [["Pakai versi narasumber, karena ia yang paling tahu prosesnya.", 0, "Jawaban lisan bukan bukti yang cukup. Rekening koran justru membantahnya."],
+          ["Tulis keduanya berdampingan dan jadikan pertanyaan lanjutan.", 1, "Tepat. Itu kebiasaan yang diminta Pak Apryogi: pertentangan adalah bahan terbaik untuk pertanyaan lanjutan."],
+          ["Rangkum menjadi satu versi agar KK-1 ringkas.", 0, "Merangkum menghapus pertentangan, padahal pertentangan itulah sinyalnya."]] } },
+    { flag: "kontradiksi", s: "apryogi", t: "Jawaban yang saling bertentangan antarnarasumber ditulis berdampingan, jangan dirangkum menjadi satu versi. Peta narasumber ini juga jadi daftar periksa: siapa yang perlu diwawancarai ulang dan dokumen apa yang masih tertunda." },
+    { n: "Wawancara berlangsung sampai pukul 12.30 dan menghasilkan 64 butir transkrip, T-01 sampai T-64. Seluruh nomor T-xx di bab ini merujuk ke transkrip itu.", doc: "T37" },
+    { cast: ["resi"], n: "Peta itu juga memperlihatkan siapa yang tidak hadir. Direktur, dr. Fadli Rahman, mengirim pesan bahwa ia sedang rapat di Pemerintah Kabupaten." },
+    { s: "resi", e: "think", t: "Tidak apa-apa. Tapi jadwalkan pertemuan terpisah dengan dr. Fadli sebelum pengujian jurnal dimulai. Janji kemandirian di depan DPRD datang dari beliau sendiri, dan SA 240 paragraf 17 meminta kita menanyakan risiko kecurangan langsung kepada manajemen. Pertanyaan itu tidak bisa diwakilkan." }
+  ]},
+  { id: "b3b", part: "Bab III", date: "14 Jan 2025", time: "Selasa, 14 Januari 2025 · siang", title: "Dunia Tempat Rumah Sakit Hidup", bg: "office", cast: ["apryogi", "dimas"], steps: [
+    { s: "apryogi", t: "Dimas, mulai dari luar, bukan dari dalam. Sebelum menilai cara kasir menyetor uang, pahami dulu dunia tempat rumah sakit ini hidup." },
+    { n: "SA 315 paragraf 19(a) meminta auditor memahami faktor industri, regulasi, dan faktor eksternal lain, termasuk kerangka pelaporan yang berlaku. Untuk BLUD rumah sakit, faktor eksternal itu langsung menyentuh angka." },
+    { s: "dimas", e: "think", t: "Faktor terbesar JKN. Sekitar 85% pasien peserta BPJS (T-02), jadi pendapatan ditentukan tarif paket INA-CBG dan hasil verifikasi BPJS, bukan tarif rumah sakit. Klaim <i>pending</i> dan <i>dispute</i> bisa bertahan berbulan-bulan." },
+    { w: "eksternal", t: "Enam faktor eksternal versi Dimas. Klik setiap kartu untuk melihat dampaknya pada laporan keuangan dan asersi yang berisiko.", doc: "T42" },
+    { s: "apryogi", t: "Setiap faktor harus dihubungkan dengan akun dan asersi, bukan dicatat sebagai latar belakang. Faktor yang tidak bisa dihubungkan dengan akun mana pun cukup masuk memo perencanaan, tidak di KKA." },
+    { s: "dimas", t: "Saya bandingkan juga dengan rumah sakit daerah sejenis. Klaim terlambat dibayar dan utang obat menumpuk ternyata keluhan umum, jadi bukan tanda kesalahan dengan sendirinya." },
+    { s: "dimas", e: "serious", t: "Yang membedakan RSUD Sanggar Raya adalah tekanan tambahan dari janji kemandirian, dan pengakuan ganda klaim yang belum dikoreksi." },
+    { q: { t: "Dimas menarik satu benang merah dari keenam faktor. Ke arah mana hampir semua faktor itu mendorong?",
+      o: [["Pendapatan diakui terlambat; kewajiban diakui terlalu cepat.", 0, "Kebalikannya. Tekanan kemandirian mendorong pendapatan naik dan kewajiban tertunda."],
+          ["Pendapatan diakui terlalu cepat atau terlalu besar; kewajiban diakui terlambat.", 1, "Tepat. Itu benang merah yang diminta Pak Apryogi dibawa ke setiap siklus."],
+          ["Tidak ada pola; setiap faktor berdiri sendiri.", 0, "Hampir semua faktor justru mendorong ke arah yang sama."]] } },
+    { s: "apryogi", e: "serious", t: "Bawa benang merah itu ke setiap siklus. Kalau alur transaksi memperlihatkan pola yang sama, risiko itu bukan kebetulan." }
+  ]},
+  { id: "b3c", part: "Bab III", date: "14 Jan 2025", time: "Selasa, 14 Januari 2025 · sore", title: "Melihat ke Dalam", bg: "office", cast: ["dimas", "apryogi"], steps: [
+    { n: "Setelah faktor eksternal, Pak Apryogi meminta Dimas melihat ke dalam: struktur organisasi, kepemilikan dan tata kelola, model bisnis, serta ukuran kinerja (SA 315 paragraf 19(a)). Di bagian dalam inilah <b>risiko bisnis</b>, risiko yang mengancam tercapainya sasaran entitas, berubah menjadi risiko salah saji." },
+    { s: "apryogi", t: "Tidak semua risiko bisnis berdampak pada laporan keuangan. Tugasmu memilah mana yang berdampak, dan pada asersi apa." },
+    { w: "volume", t: "Volume layanan RSUD 2023 → 2024. Arahkan kursor ke setiap batang." },
+    { s: "dimas", e: "think", t: "Pendapatan yang dilaporkan seharusnya bergerak searah dengan jumlah pasien yang dilayani. Kalau pendapatan turun lebih lambat daripada volume layanan, selisihnya perlu dijelaskan." },
+    { n: "Dimas merangkum tujuh aspek internal bersama risiko bisnis dan implikasinya pada laporan keuangan.", doc: "T43" },
+    { s: "dimas", e: "serious", t: "Aspek internal memperkuat temuan dari luar. Sasaran kemandirian dan ukuran kinerja yang bertumpu pada pendapatan bertemu dengan volume layanan yang justru turun." },
+    { s: "apryogi", t: "Selisih antara sasaran dan kenyataan itu yang harus dicari jejaknya dalam alur transaksi. Besok, KK-1." }
+  ]},
+  { id: "b3d", part: "Bab III", date: "15 Jan 2025", time: "Rabu, 15 Januari 2025 · 09.00", title: "KK-1: Dua Jalur yang Bertemu", bg: "office", cast: ["nadia"], steps: [
+    { n: "Nadia mulai menyusun KK-1 siklus pendapatan layanan dan piutang (S1). SA 315 paragraf 25(a) meminta auditor memahami bagaimana transaksi dimulai, dicatat, diproses, dikoreksi, dimasukkan ke buku besar, dan dilaporkan." },
+    { s: "nadia", t: "Setiap baris KK-1 harus menjawab lima pertanyaan: siapa melakukan apa, dengan dokumen apa, di sistem mana, dengan jurnal apa, dan akun apa yang terdampak." },
+    { w: "alur", t: "Siklus S1 punya dua jalur yang bertemu di bagian akuntansi. Klik setiap tahapan.", doc: "T44" },
+    { th: "nadia", e: "think", t: "Dua tahapan membuat saya berhenti lama. Di S1-5, piutang dan pendapatan BPJS diakui sebesar nilai pengajuan, bukan sebesar yang diperkirakan akan dibayar. Klaim <i>pending</i> tetap tercatat sebesar pengajuan awal; selisih koding baru dikoreksi saat uang masuk (T-24)." },
+    { flag: "ganda", th: "nadia", e: "surprised", t: "Di S1-6, kartu piutang tidak pernah dicocokkan dengan berita acara verifikasi BPJS (T-27). Di celah inilah pengakuan ganda klaim November–Desember 2023, sekitar Rp2,46 miliar, lolos sampai tahun berikutnya (T-25)." },
+    { q: { t: "Pelayanan Desember 2024 sudah selesai, tetapi klaimnya baru diajukan Januari 2025. Jurnal apa yang seharusnya ada per 31 Desember 2024?",
+      o: [["Tidak ada jurnal sampai klaim diajukan.", 0, "Itu praktik entitas. Menurut PSAP 12, hak atas pendapatan sudah timbul saat pelayanan selesai."],
+          ["Dr Piutang Pelayanan BPJS (estimasi); Cr Pendapatan-LO, sebesar nilai yang diperkirakan dapat ditagih.", 1, "Tepat. Itu jurnal yang ditulis Nadia di KK-1."],
+          ["Dr Kas; Cr Pendapatan-LRA.", 0, "Belum ada kas yang diterima. Pendapatan-LRA berbasis kas."]] } },
+    { cast: ["nadia", "apryogi"], s: "apryogi", e: "smile", t: "Bagus. KK-1 bukan hanya foto proses. KK-1 juga harus menunjukkan di mana praktik menyimpang dari standar." },
+    { s: "nadia", t: "Saya tambahkan catatan di bawah KK-1: estimasi pelayanan Desember dihitung dari data pasien pulang di SIMRS, lalu dicocokkan dengan pengajuan klaim Januari 2025." },
+    { n: "Catatan kecil itu kelak menjadi prosedur pisah batas pada pengujian pendapatan." }
+  ]},
+  { id: "b3e", part: "Bab III", date: "15 Jan 2025", time: "Rabu, 15 Januari 2025 · siang", title: "Retakan di Meja Keuangan", bg: "office", cast: ["dimas"], steps: [
+    { n: "Siklus pengadaan dan persediaan obat serta BMHP (S2) dikerjakan Dimas. Di atas kertas siklus ini rapi: RKO dalam RBA, surat pesanan dari PPK, berita acara penerimaan, amprahan di SIMRS, dan stok opname dua kali setahun." },
+    { n: "Kerapian itu mulai retak ketika Dimas menelusuri titik pertemuan antara gudang farmasi dan bagian keuangan." },
+    { flag: "faktur", s: "dimas", e: "think", t: "Retakan pertama di S2-3. Barang yang datang tanpa faktur tetap diinput ke SIMRS berdasarkan surat jalan (T-37), tapi daftar utang hanya disusun dari faktur yang sudah sampai di keuangan (T-39). Persediaan bertambah, utangnya bisa tidak tercatat." },
+    { flag: "kedaluwarsa", s: "dimas", e: "serious", t: "Retakan kedua di S2-6. Obat dan BMHP kedaluwarsa sekitar Rp234 juta sudah dipisahkan di gudang karantina, tapi nilainya masih ikut dihitung sebagai persediaan (T-43)." },
+    { cast: ["nadia"], n: "Siklus jasa pelayanan (S3) dikerjakan Nadia setelah makan siang. Hanya empat tahapan, tetapi dampaknya besar." },
+    { flag: "jaspel", s: "nadia", e: "serious", t: "Jaspel ditetapkan 35% dari pendapatan jasa layanan yang sudah diterima kas (T-47), dihitung di Excel, disahkan Direktur, lalu ditransfer. Jaspel September sampai Desember 2024 belum dibayar karena kas tidak cukup, dan tidak dicatat sebagai utang (T-49)." },
+    { n: "Kedua siklus diringkas dalam satu tabel, termasuk jurnal yang seharusnya bila praktik entitas keliru.", doc: "T45" },
+    { cast: ["nadia", "dimas", "apryogi"], w: "tigapola", t: "Ketika ketiga siklus dijajarkan, muncul pola yang sama dengan benang merah faktor eksternal. Klik setiap siklus." },
+    { s: "apryogi", t: "Saya tulis di simpulan KK-1: titik pencatatan manual, perpindahan data antarsistem, dan dokumen yang terlambat sampai di keuangan adalah titik <i>what could go wrong</i> (WCGW). Semuanya dievaluasi di KK-2." }
+  ]},
+  { id: "b3f", part: "Bab III", date: "16 Jan 2025", time: "Kamis, 16 Januari 2025 · 08.30", title: "Lingkungan yang Buruk", bg: "kapmeeting", cast: ["dewi", "nadia", "dimas"], steps: [
+    { n: "Bu Dewi Hariyani, manajer pendamping, mengambil alih reviu KK-2. Ia memulai dari Bagian A: lima komponen pengendalian internal." },
+    { s: "dewi", e: "serious", t: "Aktivitas pengendalian yang baik tidak akan bertahan di lingkungan yang buruk. Karena itu SA 315 paragraf 21–25 meminta kita menilai komponen tidak langsung lebih dulu, sebelum aktivitas pengendalian di paragraf 26." },
+    { n: "Hasilnya tidak menggembirakan. SPI sudah dibentuk dengan SK, tetapi personelnya merangkap jabatan struktural dan tidak punya program kerja. Dewan Pengawas rapat triwulanan, tetapi lebih banyak membahas mutu layanan (T-55). Tidak ada <i>risk register</i> keuangan (T-57), dan tindak lanjut rekomendasi tahun lalu baru sekitar 40% (T-59)." },
+    { w: "komponen", t: "Kelima komponen dinilai ada kelemahan. Klik setiap komponen untuk melihat implikasinya terhadap RoMM.", doc: "T46" },
+    { cast: ["reza", "dewi"], s: "reza", t: "Satu catatan dari sisi TI. Kelemahan pengendalian umum TI membuat laporan SIMRS tidak otomatis bisa dipercaya. Padahal nanti kita akan memakai rekap kunjungan dan rekap klaim sebagai bukti." },
+    { flag: "userid", s: "reza", e: "serious", t: "Kalau user ID dipakai bergantian, log aktivitas tidak bisa menunjukkan siapa yang mengubah apa. Kita perlu menguji kelengkapan dan akurasi laporannya sendiri." },
+    { n: "SA 500 paragraf 9 meminta auditor menilai keandalan informasi yang dihasilkan entitas (<i>information produced by the entity</i>, IPE) sebelum memakainya sebagai bukti." }
+  ]},
+  { id: "b3g", part: "Bab III", date: "16 Jan 2025", time: "Kamis, 16 Januari 2025 · siang", title: "Dua Belas Defisiensi", bg: "kapmeeting", cast: ["dewi", "nadia", "dimas"], steps: [
+    { s: "dewi", t: "Bagian B menilai aktivitas pengendalian per tahapan. Untuk setiap baris, jawab tiga pertanyaan berurutan. Satu, apa yang bisa salah dan asersi apa yang terancam. Dua, pengendalian apa yang ada dan apakah desainnya mampu mencegah atau mendeteksi kesalahan itu. Tiga, apakah pengendalian itu benar-benar dijalankan." },
+    { n: "Evaluasi desain dan implementasi ini (SA 315 paragraf 26(d)) berbeda dengan pengujian efektivitas operasi, yang baru dilakukan bila auditor berencana mengandalkan pengendalian. Ketiga pertanyaan ditulis sebagai kolom terpisah di KK-2 supaya reviewer dapat melihat alur penalarannya." },
+    { s: "nadia", t: "Untuk bukti implementasi, saya menelusuri satu kunjungan pasien umum dari loket pendaftaran sampai setoran di rekening koran." },
+    { s: "dimas", t: "Saya satu surat pesanan obat, dari usulan gudang sampai pembayaran ke distributor. Langkah yang diceritakan di wawancara tapi tidak ditemukan di dokumen langsung saya tandai calon defisiensi." },
+    { n: "Penelusuran satu transaksi (<i>walkthrough</i>) belum menguji efektivitas, tetapi cukup untuk membuktikan pengendalian itu benar-benar ada. Nomor dokumen yang dilihat dicatat di kolom bukti implementasi.", doc: "S_defisiensi" },
+    { q: { t: "Dari 17 tahapan, tim menemukan 12 defisiensi. Dua diklasifikasikan sebagai defisiensi signifikan. Yang mana?",
+      o: [["S1-4 Penyetoran dan S1-6 Pelunasan klaim", 1, "Tepat. Kas yang tidak disetor rentan terhadap kecurangan, dan piutang yang tidak direkonsiliasi membuat pengakuan ganda tidak terdeteksi (SA 265 paragraf A6–A7)."],
+          ["S2-3 Penerimaan barang dan S2-6 Stok opname", 0, "Keduanya defisiensi (kelengkapan utang dan penilaian persediaan), tetapi tim tidak menilainya signifikan."],
+          ["S3-2 Perhitungan jaspel dan S3-4 Pencatatan kewajiban", 0, "Keduanya defisiensi biasa. Kewajiban jaspel dijawab dengan usulan koreksi akrual."]] } },
+    { flag: "setor153", w: "defisiensi", t: "Peta 17 tahapan. Klik setiap tahapan untuk melihat defisiensi, asersi, dan rencana respons.", doc: "T47" },
+    { s: "dewi", e: "serious", t: "Ingat, tidak ada defisiensi bukan berarti pengendalian itu akan diandalkan. Dengan lima komponen yang lemah, kita tidak menguji efektivitas operasi. Risiko pengendalian ditetapkan maksimum." },
+    { n: "Respons audit akan didominasi prosedur substantif, dengan sampel yang diperluas pada asersi yang ditandai." },
+    { cast: ["resi", "dewi"], s: "resi", e: "serious", t: "Surat kepada Dewan Pengawas tentang dua defisiensi signifikan itu jangan menunggu akhir audit. Kas yang tidak disetor dan piutang yang tidak direkonsiliasi adalah masalah hari ini, bukan masalah laporan tahunan.", doc: "A270" }
+  ]},
+  { id: "b3h", part: "Bab III", date: "16 Jan 2025", time: "KK-3 · Kebijakan akuntansi signifikan", title: "Setiap Kebijakan Dinilai Dua Kali", bg: "office", cast: ["apryogi", "nadia"], steps: [
+    { n: "KK-3 dikerjakan Pak Apryogi bersama Nadia. SA 315 paragraf 19(b) meminta auditor memahami kerangka pelaporan dan kebijakan akuntansi entitas; paragraf 20 meminta auditor mengevaluasi apakah kebijakan itu tepat dan konsisten dengan kerangka pelaporan. Kerangkanya: SAP berbasis akrual, khususnya PSAP 13, ditambah Perkada kebijakan akuntansi (T-04)." },
+    { s: "apryogi", t: "Aturan kerjanya: setiap kebijakan dinilai dua kali. Pertama, kebijakan tertulis di CaLK dibandingkan dengan PSAP. Kedua, praktik yang diceritakan di wawancara dibandingkan dengan kebijakan tertulis itu." },
+    { s: "apryogi", e: "think", t: "Contohnya utang belanja. Kebijakannya tertulis wajar, tapi praktiknya hanya mencatat faktur yang sudah sampai di keuangan." },
+    { q: { t: "Pendapatan-LRA diakui saat disahkan BUD melalui SP3B dan SP2B. SP3B triwulan IV terlambat dan saldo SP2B berbeda dengan rekening koran. Evaluasi KK-3 yang tepat?",
+      o: [["Tidak sesuai", 0, "Itu juga pertanyaan Nadia. Kebijakannya sendiri benar menurut PSAP 13; yang bermasalah ketepatan waktu dan rekonsiliasinya."],
+          ["Perlu klarifikasi", 1, "Tepat. Masalah ketepatan waktu dan rekonsiliasi belum cukup untuk menyatakan kebijakan keliru."],
+          ["Sesuai", 0, "Selisih SP2B dengan rekening koran belum terjelaskan, jadi belum bisa dinyatakan sesuai."]] } },
+    { s: "apryogi", e: "smile", t: "Perlu klarifikasi berarti kita butuh dokumen, bukan berarti kita ragu-ragu." },
+    { flag: "kso", w: "kk3", t: "Hasil evaluasi 11 akun dan area. Klik setiap kebijakan untuk membaca alasannya.", doc: "T48" },
+    { n: "Ketidaksesuaian kebijakan bukan sekadar catatan akuntansi. Menurut SA 315 paragraf 20 dan faktor risiko inheren pada paragraf 19(c), kebijakan yang menyimpang menunjukkan subjektivitas, kompleksitas, atau kerentanan terhadap bias manajemen. Enam ketidaksesuaian itu langsung masuk ke penilaian RoMM tingkat asersi." }
+  ]},
+  { id: "b3i", part: "Bab III", date: "17 Jan 2025", time: "Jumat, 17 Januari 2025 · 14.00", title: "RoMM yang Dimutakhirkan", bg: "kapmeeting", cast: ["ceng", "apryogi", "nadia", "dimas"], steps: [
+    { s: "ceng", t: "Kita satukan KK-1, KK-2, dan KK-3 dengan RoMM awal di Tabel 35. SA 315 paragraf 28: RoMM dinilai pada tingkat laporan keuangan dan tingkat asersi, dan penilaiannya dimutakhirkan setiap kali ada informasi baru." },
+    { n: "Sebagian penilaian naik. Persediaan naik dari sedang menjadi tinggi karena obat kedaluwarsa masih dinilai sebagai persediaan. Beban dan utang jasa pelayanan naik karena kewajiban jaspel tidak dicatat. Sebagian lagi tetap tinggi, tetapi kini punya penjelasan yang tajam: kas turun bukan hanya karena defisit, tetapi juga karena penerimaan yang tidak disetor." },
+    { q: { t: "Manajemen berjanji mulai bulan depan piutang BPJS direkonsiliasi setiap bulan. Bagaimana pengaruhnya pada RoMM pendapatan dan piutang BPJS per 31 Desember 2024?",
+      o: [["Diturunkan menjadi sedang, karena manajemen sudah berkomitmen.", 0, "Pak Ceng melarang ini. Janji perbaikan baru berarti bila sudah dijalankan dan dapat diuji."],
+          ["Tetap tinggi, karena saldo 31 Desember 2024 terbentuk oleh praktik yang lama.", 1, "Tepat. Saldo per tanggal neraca tetap lahir dari praktik lama."]] } },
+    { s: "ceng", e: "serious", t: "Jangan turunkan penilaian mana pun hanya karena manajemen sudah berjanji memperbaiki. Saldo per 31 Desember 2024 tetap terbentuk oleh praktik yang lama." },
+    { s: "ceng", t: "Dua area baru saya tambahkan: pendapatan KSO dan proses penyusunan laporan keuangan. Di Bab II keduanya belum dinilai. Kolom terakhir menandai risiko signifikan menurut SA 315 paragraf 32." },
+    { flag: "excel", s: "ceng", e: "think", t: "Baris terakhir saya tulis sendiri. Jurnal penyesuaian akhir tahun dibuat di Excel oleh dua staf, direviu tanpa jejak tertulis, lalu masuk ke laporan keuangan (T-63). SA 240 paragraf 31: risiko pengabaian pengendalian oleh manajemen ada di setiap entitas." },
+    { w: "romm2", t: "RoMM awal (Bab II) → RoMM mutakhir. Klik setiap baris untuk melihat temuan yang mendasari perubahannya.", doc: "T49" },
+    { n: "Dengan tambahan itu, Tabel 49 menjadi peta kerja untuk sisa audit. Setiap risiko signifikan mendapat prosedur substantif yang dirancang khusus, bukan sekadar prosedur standar dengan sampel lebih besar. Pengujian jurnal (SA 240 paragraf 32(a)) berlaku untuk seluruh area, apa pun hasil penilaian risikonya." }
+  ]},
+  { id: "b3j", part: "Bab III", date: "17 Jan 2025", time: "Jumat, 17 Januari 2025 · sore", title: "Segitiga di Papan Tulis", bg: "kapmeeting", cast: ["resi", "dimas", "nadia"], steps: [
+    { n: "Rapat Jumat sore ditutup dengan diskusi tim yang diminta SA 240 paragraf 15: bagaimana dan di mana laporan keuangan RSUD rentan terhadap salah saji material akibat kecurangan." },
+    { s: "resi", t: "Saya gambar tiga sudut: tekanan atau insentif, peluang, dan rasionalisasi. Isi setiap sudut dengan fakta dari Bab I sampai Bab III, lengkap dengan sumbernya." },
+    { w: "segitiga", t: "Segitiga kecurangan RSUD Sanggar Raya. Klik setiap sudut.", doc: "T50" },
+    { s: "dimas", e: "worried", t: "Pak, apakah tabel ini berarti manajemen melakukan kecurangan?" },
+    { s: "resi", e: "serious", t: "Faktor risiko bukan tuduhan. Segitiga ini hanya memberi tahu kita di mana harus melihat lebih teliti. Sikap kita tetap skeptisisme profesional: tidak menganggap manajemen jujur begitu saja, juga tidak menganggapnya curang." },
+    { n: "SA 240 paragraf 12 meminta sikap itu dipertahankan sepanjang audit. Untuk RSUD artinya dua hal: setiap penjelasan manajemen tentang pendapatan dan kewajiban akhir tahun harus didukung dokumen, dan prosedur respons kecurangan harus mengandung unsur yang tidak terduga oleh manajemen (SA 240 paragraf 29(c))." },
+    { q: { t: "Prosedur mana yang memenuhi unsur tidak terduga?",
+      o: [["Memberi tahu kasir sehari sebelumnya agar kas siap dihitung.", 0, "Hitung kas yang diberitahukan lebih dulu kehilangan unsur kejutannya."],
+          ["Hitung kas mendadak, dan memilih jurnal tidak hanya berdasarkan nilai terbesar.", 1, "Tepat. Itu contoh yang diberikan Pak Resi."],
+          ["Menguji sepuluh jurnal dengan nilai terbesar saja.", 0, "Mudah ditebak. Jurnal besar yang rapi sering bukan yang paling berisiko."]] } },
+    { s: "resi", e: "think", t: "Jurnal kecil yang dibuat berulang, atau jurnal yang nilainya sedikit di bawah batas otorisasi, sering justru lebih penting daripada jurnal besar yang terdokumentasi rapi." },
+    { cast: ["ceng", "resi"], n: "Diskusi itu dicatat sebagai notulen dan dirujuk silang ke KKA penilaian risiko (SA 240 paragraf 44). Pak Ceng menambahkan bahwa diskusi serupa akan diulang menjelang akhir pekerjaan lapangan, karena informasi baru dapat mengubah penilaian risiko kecurangan.", doc: "S_fraud" }
+  ]},
+  { id: "b3k", part: "Bab III", date: "17 Jan 2025", time: "Malam, 17 Januari 2025", title: "Catatan Kelima", bg: "night", cast: ["resi"], steps: [
+    { n: "Jumat malam, Pak Resi membuka buku kecilnya dan menambahkan satu baris di bawah empat catatan sebelumnya." },
+    { note: 5, th: "resi", e: "serious", t: "Lima. Tiga siklus, satu pola: pendapatan diakui secepat mungkin, kewajiban selambat mungkin. Kalau ada yang ingin menutup celah terakhir, ia akan melakukannya di jurnal penyesuaian bulan Desember. Minta buku besarnya, semuanya." },
+    { n: "Langkah kedua tahap penilaian risiko selesai. Tim sudah memahami entitas dan lingkungannya, mendokumentasikan alur tiga siklus, mengevaluasi pengendalian dan kebijakan akuntansi, serta memutakhirkan RoMM. Berikutnya: menguji dugaan paling tajam dari bab ini, yaitu apakah ada jurnal yang dibuat untuk menggeser angka." }
+  ]},
+  { id: "b3l", part: "Bab III", date: "20 Jan 2025", time: "Senin, 20 Januari 2025 · pagi", title: "3.626 Baris", bg: "office", cast: ["reza", "resi"], steps: [
+    { n: "Senin pagi, Pak Reza menerima ekspor buku besar Accurate TA 2024 dari Bagian Keuangan: <b>3.626 baris</b> transaksi dari berbagai sumber, mulai dari penerimaan kasir sampai bukti jurnal yang dibuat manual oleh staf akuntansi." },
+    { s: "reza", t: "Pengujian jurnal diwajibkan SA 240 paragraf 32(a) di setiap audit, apa pun hasil penilaian risikonya. Di RSUD, arahnya sudah jelas dari segitiga Jumat kemarin." },
+    { s: "resi", e: "think", t: "Jurnal penyesuaian akhir tahun lahir dari peluang di T-63. Jurnal yang menaikkan pendapatan atau menurunkan kewajiban sejalan dengan tekanan kemandirian." },
+    { s: "reza", t: "Sheet Data GL sudah saya ubah dari format laporan Accurate menjadi tabel datar, satu baris untuk satu baris buku besar. Bisa langsung difilter dan diringkas dengan <i>pivot table</i>." },
+    { w: "jet", t: "Empat langkah persiapan JET. Klik setiap langkah.", docs: ["T51", "T52"] },
+    { flag: "nouser", s: "reza", e: "serious", t: "Satu keterbatasan: ekspor Accurate tidak memuat nama pengguna yang membuat jurnal. Kriteria “pengguna tidak berwenang” belum bisa diuji. Kita minta jejak audit Accurate dan daftar hak akses penggunanya." },
+    { s: "resi", e: "serious", t: "Telusuri jurnal dari tiga sisi: kewajiban, pendapatan, serta ekuitas dan penyesuaian akhir tahun. Jurnal yang menaikkan pendapatan sering sekaligus menurunkan kewajiban atau memindahkan saldo ke ekuitas. Kalau satu jurnal terpilih dari dua atau tiga sisi, hampir pasti itu yang paling berisiko." },
+    { n: "Pada Tugas Pertemuan 3, kelas berperan sebagai tim itu. Seluruh kelompok mengerjakan resume SA 240 dan praktik JET atas data yang sama, lalu mempresentasikannya pada Pertemuan 4.", docs: ["TUGAS3", "T53"] },
+    { w: "tugas3", t: "Kotak tugas Pertemuan 3." },
+    { n: "<b>Bersambung.</b> Dan di ujung perjalanan, pagi 21 Maret 2025 masih menunggu Pak Resi di lantai 11." }
+  ]}
+);
 
 </script>
 <script>
@@ -1240,7 +1862,7 @@ const SCENES = [
 const $ = s => document.querySelector(s);
 const esc = s => String(s);
 const fmt = n => n.toLocaleString("id-ID");
-const ICON = { Tabel: "📊", Notulen: "🗒️", Memo: "📝", Standar: "📘", Profil: "🏥", Surel: "✉️", Keputusan: "✅" };
+const ICON = { Tabel: "📊", Notulen: "🗒️", Memo: "📝", Standar: "📘", Profil: "🏥", Surel: "✉️", Keputusan: "✅", Tugas: "📋" };
 const ORGC = { "KAP GAR": "var(--kap)", "RSUD": "var(--rsud)", "Auditor pendahulu": "var(--prev)" };
 
 /* ---------------------------------------------------------------- avatar */
@@ -1446,6 +2068,9 @@ function render(isNew) {
   const chips = [];
   const ds = [].concat(st.doc || [], st.docs || []);
   ds.forEach(d => chips.push(`<span class="chip">${ICON[kb(d)] || "📄"} <span>Berkas baru: <b>${docLabel(d)}</b></span><button data-open="${d}">Buka</button></span>`));
+  { const L = [].concat(...ds.map(d => XLINK[d] || [])), pk = L.find(x => x[0] === "p"), tk = L.find(x => x[0] === "t");
+    if (pk) chips.push(`<span class="chip xchip">🗺️ <span>${pk[1]}</span><button data-peta="${pk[2]}">Buka</button></span>`);
+    if (tk) chips.push(`<span class="chip xchip">⚖️ <span>Rujukan jenis dan unsur kecurangan</span><button data-taks="1">Taksonomi</button></span>`); }
   if (st.flag) chips.push(`<span class="chip flag">🚩 Sinyal risiko: <b>${FLAGS[st.flag].t}</b></span>`);
   if (st.note) chips.push(`<span class="chip note">📓 Catatan Pak Resi #${st.note} ditambahkan</span>`);
   if (chips.length) line.insertAdjacentHTML("beforeend", `<div class="chips">${chips.join("")}</div>`);
@@ -1477,7 +2102,7 @@ function counts() {
   upd("#cDocs", c.docs.length, "#hDocs"); upd("#cFlags", c.flags.length, "#hFlags"); upd("#cNotes", c.notes.length, "#hNotes");
 }
 function renderTimeline() {
-  const parts = ["Prolog", "Bab I", "Bab II"];
+  const parts = ["Prolog", "Bab I", "Bab II", "Bab III"];
   $("#timeline").innerHTML = parts.map(p => `<div class="tl-part"><div class="pl">${p}</div><div class="tl-dots">${SCENES.map((s, i) => s.part !== p ? "" :
     `<button class="tl-dot ${i === S.sc ? "cur" : ""} ${i <= S.max[0] ? "seen" : ""}" data-sc="${i}" title="${s.title}"><i></i>${s.date}</button>`).join("")}</div></div>`).join("");
   $("#timeline").querySelectorAll(".tl-dot").forEach(b => b.onclick = () => go(+b.dataset.sc, 0));
@@ -1520,11 +2145,84 @@ function docHtml(d) {
   if (D.src) h += `<div class="src">${D.src}</div>`;
   return h;
 }
+
+/* ---------------------------------------------------------------- proses bisnis, taksonomi, Ruang Baca SA */
+const PETA_URL = "proses-bisnis-rsud.html";
+const WIKI = "https://mihoku.github.io/spap-wiki/";
+/* Buku ajar memakai penomoran SA 240 lama. SA 240 versi 2025 di Ruang Baca menambah satu paragraf
+   (par. 9 dan A6), sehingga nomor sesudahnya bergeser +1: par. 26 buku = par. 27 versi 2025. */
+function sa240(no) {
+  const m = /^(A?)(\d+)/.exec(no); if (!m) return no;
+  let n = +m[2];
+  if (m[1] ? n >= 6 : n >= 9) n++;
+  return m[1] + n;
+}
+function saUrl(no) { return no === "L1" ? WIKI + "#/sa/240/h/sa240-h188" : no ? WIKI + "#/sa/240/p/" + sa240(no) : WIKI + "#/sa/240"; }
+function saLabel(a, b) {
+  if (!a) return "SA 240 di Ruang Baca";
+  if (a === "L1") return "SA 240 Lampiran 1";
+  const r = b ? `${a}–${b}` : a, r2 = b ? `${sa240(a)}–${sa240(b)}` : sa240(a);
+  return r === r2 ? `SA 240 par. ${r}` : `SA 240 par. ${r} <small>(versi 2025: ${r2})</small>`;
+}
+function openSA(no) { window.open(saUrl(no), "ruangbacaSA"); }
+/* Proses bisnis dibuka di lapisan layar penuh di dalam kisah (iframe, mode ?embed=1).
+   Tombol "← Kembali ke kisah" dan Esc di dalam peta mengirim pesan "peta-tutup". */
+let petaHash = "S1";
+function openPeta(h) {
+  if (h) petaHash = h;
+  const fr = $("#petaFr"), url = PETA_URL + "?embed=1#" + petaHash;
+  if (!fr.getAttribute("src")) fr.setAttribute("src", url);
+  else { try { fr.contentWindow.location.replace(url); } catch (e) { fr.setAttribute("src", url); } }
+  $("#petaOv").classList.add("show");
+  setTimeout(() => { try { fr.contentWindow.focus(); } catch (e) {} }, 50);
+}
+function closePeta() { $("#petaOv").classList.remove("show"); window.focus(); }
+window.addEventListener("message", e => { if (e.data && e.data.type === "peta-tutup") closePeta(); });
+/* Jenis tautan: ["p", label, rute peta] · ["t"] taksonomi · ["s", par, par akhir] SA 240 */
+const XLINK = {
+  T44: [["p", "S1 di proses bisnis", "S1"]],
+  T45: [["p", "S2 di proses bisnis", "S2"], ["p", "S3 di proses bisnis", "S3"]],
+  T46: [["p", "Pil risiko KK-2 di proses bisnis", "S1"]],
+  T47: [["p", "Defisiensi signifikan S1-4", "S1/risk/S1-4"], ["p", "Defisiensi signifikan S1-6", "S1/risk/S1-6"]],
+  S_defisiensi: [["p", "Defisiensi pada proses bisnis S1", "S1/risk/S1-4"]],
+  T49: [["p", "Tabel 49 pada proses bisnis", "S1/bab3/semua"]],
+  T50: [["t"], ["s", "A1"], ["s", "L1"]],
+  S_fraud: [["s", "26"], ["s", "31"], ["s", "32"], ["s", "A41", "A44"], ["t"]],
+  T51: [["s", "12", "24"], ["s", "25", "30"], ["s", "31", "33"], ["s", "A41", "A44"], ["t"]],
+  T52: [["p", "Risiko Bab III pada proses bisnis", "S1/bab3/semua"], ["s", "32"], ["t"]],
+  TUGAS3: [["t"], ["p", "Risiko Bab III pada proses bisnis", "S1/bab3/semua"], ["s"]],
+  T53: [["t"], ["s"]]
+};
+function xlinkBtn(x) {
+  if (x[0] === "p") return `<button class="xbtn" data-peta="${x[2]}">🗺️ ${x[1]}</button>`;
+  if (x[0] === "t") return `<button class="xbtn" data-taks="1">⚖️ Taksonomi kecurangan</button>`;
+  return `<button class="xbtn sa" data-sa="${x[1] || ""}">📘 ${saLabel(x[1], x[2])}</button>`;
+}
+function xlinkHtml(d) {
+  const L = XLINK[d]; if (!L) return "";
+  const shift = L.some(x => x[0] === "s" && x[1] && x[1] !== "L1" && sa240(x[1]) !== x[1]);
+  return `<div class="xlinks"><span>Bahan bantu:</span>${L.map(xlinkBtn).join("")}${shift ? `<p class="vnote">Nomor paragraf di buku mengikuti SA 240 sebelum pemutakhiran. Ruang Baca memuat SA 240 versi 2025 yang nomornya bergeser satu angka; tombol 📘 membuka paragraf dengan isi yang sama.</p>` : ""}</div>`;
+}
+function showTaks(tab) {
+  $("#mK").innerHTML = `<span class="kind k-Standar">Rujukan</span><span style="font-size:12px;color:var(--muted)">Bahan bantu Tugas Pertemuan 3</span>`;
+  $("#mT").innerHTML = `Taksonomi Kecurangan<div class="sub">Jenis, unsur, dan skema kecurangan untuk mengisi KK-4 Faktor Kecurangan</div>`;
+  $("#mB").innerHTML = $("#taksTpl").innerHTML;
+  $("#mB").querySelectorAll("[data-sa]").forEach(b => { if (!b.innerHTML.trim()) b.innerHTML = "📘 " + saLabel(b.dataset.sa, b.dataset.saEnd); });
+  const sel = n => { $("#mB").querySelectorAll("[data-tx]").forEach(x => x.classList.toggle("on", x.dataset.tx === String(n))); $("#mB").scrollTop = 0; };
+  $("#mB").querySelectorAll(".tx-tab").forEach(b => b.onclick = () => sel(b.dataset.tx));
+  if (tab) sel(tab);
+  $("#modal").classList.add("show"); $("#veil").classList.add("show");
+}
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-peta]"); if (p) { e.preventDefault(); return openPeta(p.dataset.peta); }
+  const t = e.target.closest("[data-taks]"); if (t) { e.preventDefault(); return showTaks(t.dataset.taksTab); }
+  const a = e.target.closest("[data-sa]"); if (a) { e.preventDefault(); return openSA(a.dataset.sa); }
+});
 function openDoc(d) {
   const D = DOCS[d];
   $("#mK").innerHTML = `<span class="kind k-${kb(d)}">${D.kind}</span><span style="font-size:12px;color:var(--muted)">${D.ch}</span>`;
   $("#mT").innerHTML = `${kb(d) === "Tabel" ? D.kind + " · " : ""}${D.title}${D.sub ? `<div class="sub">${D.sub}</div>` : ""}`;
-  $("#mB").innerHTML = docHtml(d);
+  $("#mB").innerHTML = xlinkHtml(d) + docHtml(d);
   $("#modal").classList.add("show"); $("#veil").classList.add("show");
 }
 function closeAll() { $("#modal").classList.remove("show"); $("#dr").classList.remove("open"); $("#veil").classList.remove("show"); }
@@ -1533,7 +2231,7 @@ function closeAll() { $("#modal").classList.remove("show"); $("#dr").classList.r
 function drawer(title, html, bind) { $("#drT").textContent = title; $("#drB").innerHTML = html; $("#dr").classList.add("open"); $("#veil").classList.add("show"); bind && bind($("#drB")); }
 function showDocs() {
   const got = collected().docs, all = Object.keys(DOCS);
-  const parts = ["Prolog", "Bab I", "Bab II"];
+  const parts = ["Prolog", "Bab I", "Bab II", "Bab III"];
   let h = `<p style="font-size:13.5px;color:var(--ink2);margin-top:0">Setiap dokumen yang ditemui tim tersimpan di sini. ${got.length} dari ${all.length} berkas sudah terkumpul.</p>`;
   parts.forEach(p => {
     const list = got.filter(d => DOCS[d].ch === p);
@@ -1552,7 +2250,7 @@ function showFlags() {
 }
 function showNotes() {
   const n = collected().notes;
-  const h = `<div class="nb"><p><u>Catatan Pak Resi, perikatan RSUD Sanggar Raya</u></p>${[1, 2, 3, 4].map(i => n.includes(i) ? `<p>${i}. ${NOTES[i]}</p>` : `<p class="lock">${i}. …</p>`).join("")}</div>`;
+  const h = `<div class="nb"><p><u>Catatan Pak Resi, perikatan RSUD Sanggar Raya</u></p>${[1, 2, 3, 4, 5].map(i => n.includes(i) ? `<p>${i}. ${NOTES[i]}</p>` : `<p class="lock">${i}. …</p>`).join("")}</div>`;
   drawer("📓 Buku Catatan Pak Resi", h);
 }
 function showPeople() {
@@ -1566,14 +2264,14 @@ function showGloss() {
   drawer("📖 Istilah", h, b => { b.querySelector("#gsearch").oninput = e => { const q = e.target.value.toLowerCase(); b.querySelectorAll(".gl").forEach(x => x.style.display = x.textContent.toLowerCase().includes(q) ? "" : "none"); }; });
 }
 function showScenes() {
-  const h = ["Prolog", "Bab I", "Bab II"].map(p => `<div class="grp">${p}</div>` + SCENES.map((s, i) => s.part !== p ? "" :
+  const h = ["Prolog", "Bab I", "Bab II", "Bab III"].map(p => `<div class="grp">${p}</div>` + SCENES.map((s, i) => s.part !== p ? "" :
     `<button class="ditem" data-sc="${i}"><span class="ic">${i === S.sc ? "▶" : (i <= S.max[0] ? "✓" : "○")}</span><span><b>${s.title}</b><small>${s.time}</small></span></button>`).join("")).join("");
   drawer("☰ Daftar Adegan", h, b => b.querySelectorAll("[data-sc]").forEach(x => x.onclick = () => { closeAll(); go(+x.dataset.sc, 0); }));
 }
 function showEnd() {
   const c = collected();
-  $("#board").innerHTML = `<div class="card" style="text-align:center"><div class="wtitle" style="font-size:26px">Akhir Bab II</div>
-    <p style="font-size:15.5px;line-height:1.6">Kamu sudah mengikuti tim KAP GAR dari undangan penawaran 15 Juli 2024 sampai simpulan RoMM awal 13 Januari 2025.</p>
+  $("#board").innerHTML = `<div class="card" style="text-align:center"><div class="wtitle" style="font-size:26px">Akhir Bab III</div>
+    <p style="font-size:15.5px;line-height:1.6">Kamu sudah mengikuti tim KAP GAR dari undangan penawaran 15 Juli 2024 sampai pemutakhiran RoMM, segitiga kecurangan, dan persiapan pengujian jurnal pada 20 Januari 2025.</p>
     <div class="wgrid" style="grid-template-columns:repeat(3,1fr);margin:14px 0">
       <div class="wcard"><div class="big">${c.docs.length}</div><div class="lbl">berkas perikatan</div></div>
       <div class="wcard"><div class="big">${c.flags.length}</div><div class="lbl">sinyal risiko</div></div>
@@ -1704,16 +2402,138 @@ const WIDGETS = {
   esok: { html: () => `<div class="wtitle">Selasa, 14 Januari 2025 · 09.00 · Enam narasumber</div><div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${["Wakil Direktur Umum dan Keuangan", "Kepala Bagian Keuangan dan Akuntansi", "Bendahara Penerimaan BLUD", "Kepala Instalasi SIMRS", "Koordinator Casemix dan Klaim BPJS", "Kepala Instalasi Farmasi"].map(x => `<div class="wcard" style="display:flex;gap:10px;align-items:center"><span style="font-size:28px">❔</span><b style="font-size:13.5px">${x}</b></div>`).join("")}</div>
     <div class="wdetail">Enam pertanyaan terbuka dari Tabel 36 sudah ada di lembar wawancara Nadia. Bagaimana pasien didaftarkan, klaim diajukan, obat dipesan, dan jasa pelayanan dihitung?</div>` }
 };
+/* Visual Bab III. Disisipkan setelah objek WIDGETS. */
+(function () {
+  const row = r => r.c || r;
+  const evalBadge = v => v === "Sesuai" ? "b-ok" : v === "Sesuai dengan catatan" ? "b-md" : v === "Perlu klarifikasi" ? "b-gray" : "b-hi";
+  const lvl = v => /signifikan/i.test(v) ? "b-hi" : /^Tinggi/.test(v) ? "b-hi" : /Sedang–tinggi/.test(v) ? "b-mt" : /Sedang/.test(v) ? "b-md" : /Belum/.test(v) ? "b-gray" : "b-hi";
+  const pick = (b, d) => { pickBind(b, d); b.querySelectorAll("[data-k]").forEach(x => x.addEventListener("click", () => b.querySelector(".wdetail").scrollIntoView({ block: "nearest", behavior: "smooth" }))); };
+  const avBox = (k, e) => `<div style="width:54px;height:62px;flex:0 0 54px;background:#eef1f5;border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center">${avatar(k, e || "smile").replace("<svg ", '<svg style="height:100%" ')}</div>`;
+
+  Object.assign(WIDGETS, {
+    narasumber: { html: () => {
+      const who = ["dedi", "maria", "yohana", "andi", "rian", "lusi"];
+      return `<div class="wtitle">Selasa, 14 Januari 2025 · 09.00–12.30 · Peta narasumber</div><div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr))">${who.map((k, i) =>
+        `<button class="wcard" data-k="${i}" style="display:flex;gap:10px;align-items:center">${avBox(k)}<span><b style="font-size:14px">${CHARS[k].name}</b><div class="lbl">${DOCS.T41.rows[i][0]}</div><div style="font-size:12px;color:var(--navy2);font-weight:700">${DOCS.T41.rows[i][2]}</div></span></button>`).join("")}</div>
+        <div class="wdetail">Direktur, dr. Fadli Rahman, tidak hadir. Klik narasumber.</div>`; },
+      init: b => { const d = {}; DOCS.T41.rows.forEach((r, i) => d[i] = `<b>Topik:</b> ${r[1]}<br><b>Transkrip:</b> ${r[2]}<br><b>Dokumen konfirmasi:</b> ${r[3]} <span style="color:#c0392b;font-weight:700">❓ ditagih Dimas sampai ada</span>`); pick(b, d); } },
+
+    eksternal: { html: () => {
+      const ic = ["🪪", "⏳", "🏛️", "📐", "💸", "🚚"];
+      return `<div class="wtitle">Faktor eksternal → akun dan asersi</div><div class="wgrid" style="grid-template-columns:repeat(3,1fr)">${DOCS.T42.rows.map((r, i) =>
+        `<button class="wcard" data-k="${i}"><b style="font-size:14px">${ic[i]} ${r[0]}</b><div class="lbl" style="margin-top:3px">${r[3]}</div></button>`).join("")}</div><div class="wdetail">Benang merah: ke mana semua faktor ini mendorong?</div>`; },
+      init: b => { const d = {}; DOCS.T42.rows.forEach((r, i) => d[i] = `<b>Fakta:</b> ${r[1]}<br><b>Dampak pada LK:</b> ${r[2]}<br><b>Asersi berisiko:</b> ${r[3]}`); pick(b, d); } },
+
+    volume: { html: () => {
+      const R = [["BOR (tingkat hunian tempat tidur)", 68, 61, "%"], ["Kunjungan rawat jalan", 81560, 74210, ""], ["Pasien keluar rawat inap", 9870, 8940, ""]];
+      return `<div class="wtitle">Volume layanan turun</div><div class="legend"><span><i style="background:#9aa3b2"></i>2023</span><span><i style="background:#c8553d"></i>2024</span></div>${R.map(r => {
+        const p = (r[2] - r[1]) / r[1] * 100, pct = p.toLocaleString("id-ID", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+        const tip = `<b>${r[0]}</b><br>2023: ${fmt(r[1])}${r[3]} · 2024: ${fmt(r[2])}${r[3]}<br>Perubahan ${pct}%${r[3] ? " (" + (r[2] - r[1]) + " poin)" : ""}`;
+        return `<div data-tip="${tip}" style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${r[0]}</b><span style="color:#9b2a1f;font-weight:700">${pct}%</span></div>
+          <div style="height:14px;background:#9aa3b2;border-radius:4px;width:100%;margin-top:4px"></div><div style="height:14px;background:#c8553d;border-radius:4px;width:${r[2] / r[1] * 100}%;margin-top:2px"></div>
+          <div class="lbl">${fmt(r[1])}${r[3]} → ${fmt(r[2])}${r[3]}</div></div>`; }).join("")}
+        <div class="src">Batang 2024 diskalakan terhadap 2023. Sumber: Bab III bagian B.</div>`; }, init: b => tipBind(b) },
+
+    alur: { html: () => {
+      const R = DOCS.T44.rows, card = (i, warn) => `<button class="wcard" data-k="${i}" style="min-width:0;${warn ? "border-color:#c0392b;background:#fff6f4" : ""}"><div class="lbl">${R[i][0]}${warn ? ' <b style="color:#c0392b">⚑</b>' : ""}</div><b style="font-size:13px">${R[i][1]}</b></button>`;
+      const arrow = `<div style="align-self:center;color:var(--muted);font-size:20px">→</div>`;
+      return `<div class="wtitle">KK-1 Siklus S1: pendapatan layanan dan piutang</div>
+        <div style="display:grid;grid-template-columns:1fr auto 1fr auto 2.2fr auto 1fr;gap:8px;align-items:stretch">
+          ${card(0)}${arrow}${card(1)}${arrow}
+          <div style="display:grid;gap:8px"><div style="font-size:11.5px;font-weight:700;color:var(--rsud)">Jalur pasien umum</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${card(2)}${card(3)}</div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--kap)">Jalur pasien BPJS</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${card(4, 1)}${card(5, 1)}</div></div>${arrow}${card(6)}</div>
+        <div class="wdetail">Kedua jalur bertemu di bagian akuntansi, yang menyusun jurnal akrual di spreadsheet (T-04). <b style="color:#c0392b">⚑</b> = tahapan yang membuat Nadia berhenti lama.</div>`; },
+      init: b => { const d = {}; DOCS.T44.rows.forEach((r, i) => d[i] = `<b>${r[0]} ${r[1]}</b><br><b>Alur dan sistem:</b> ${r[2]}<br><b>Jurnal (praktik entitas):</b> ${r[3]}<br><b>Ref.:</b> ${r[4]}`); pick(b, d); } },
+
+    tigapola: { html: () => {
+      const C = [["s1", "S1 Pendapatan", "Diakui sebesar <b>pengajuan</b>; tidak dikoreksi tepat waktu", "var(--kap)"], ["s2", "S2 Pengadaan", "Utang diakui bila <b>faktur</b> sampai di meja keuangan", "var(--rsud)"], ["s3", "S3 Jasa pelayanan", "Kewajiban diakui bila <b>kas</b> tersedia", "#7a3e65"]];
+      return `<div class="wtitle">Tiga siklus, satu pola</div><div class="wgrid" style="grid-template-columns:repeat(3,1fr)">${C.map(c => `<button class="wcard" data-k="${c[0]}" style="border-top:0;background:#fff"><div style="font-weight:800;color:${c[3]};font-size:15px">${c[1]}</div><div style="font-size:13.5px;margin-top:4px">${c[2]}</div></button>`).join("")}</div>
+        <div style="text-align:center;font-size:22px;color:var(--muted);margin:6px 0">↓ ↓ ↓</div>
+        <div style="text-align:center;background:#fde7e3;border-radius:10px;padding:10px;font-weight:700;color:#9b2a1f">Defisit terlihat lebih kecil daripada yang sebenarnya</div>
+        <div class="wdetail">Klik setiap siklus.</div>`; },
+      init: b => pick(b, {
+        s1: "<b>S1-5 dan S1-6:</b> pendapatan dan piutang BPJS diakui sebesar nilai pengajuan; klaim <i>pending</i> tetap sebesar pengajuan awal; selisih koding baru dikoreksi saat bayar (T-24); kartu piutang tidak dicocokkan dengan BA verifikasi (T-27). Pelayanan Desember yang belum diajukan tidak dicatat.",
+        s2: "<b>S2-3, S2-5, S2-6:</b> barang tanpa faktur masuk SIMRS berdasarkan surat jalan (T-37), daftar utang hanya dari faktur di keuangan (T-39); obat kedaluwarsa ±Rp234 juta masih dinilai sebagai persediaan (T-43).",
+        s3: "<b>S3-4:</b> jaspel 35% dari pendapatan yang diterima kas (T-47); jaspel September–Desember 2024 belum dibayar dan tidak dicatat sebagai utang (T-49)." }) },
+
+    komponen: { html: () => {
+      const ic = ["🏛️", "🎯", "🔭", "💻", "🔐"];
+      return `<div class="wtitle">KK-2 Bagian A: lima komponen pengendalian internal</div><div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${DOCS.T46.rows.map((r, i) =>
+        `<button class="wcard" data-k="${i}"><div style="font-size:22px">${ic[i]}</div><b style="font-size:13.5px">${r[0]}</b><div style="margin-top:5px"><span class="badge b-hi">✕ ${r[2]}</span></div></button>`).join("")}</div><div class="wdetail">Komponen tidak langsung dinilai lebih dulu (SA 315 paragraf 21–25), baru aktivitas pengendalian (paragraf 26).</div>`; },
+      init: b => { const d = {}; DOCS.T46.rows.forEach((r, i) => d[i] = `<b>Hasil pemahaman:</b> ${r[1]}<br><b>Implikasi terhadap RoMM:</b> ${r[3]}`); pick(b, d); } },
+
+    defisiensi: { html: () => {
+      const st = { "S1": ["S1-1", "S1-2", "S1-3", "S1-4", "S1-5", "S1-6", "S1-7"], "S2": ["S2-1", "S2-2", "S2-3", "S2-4", "S2-5", "S2-6"], "S3": ["S3-1", "S3-2", "S3-3", "S3-4"] };
+      const map = {}; DOCS.T47.rows.forEach(r => { const c = row(r); map[c[0]] = c; });
+      const nm = { S1: "S1 Pendapatan dan piutang", S2: "S2 Pengadaan dan persediaan", S3: "S3 Jasa pelayanan" };
+      const cell = k => { const c = map[k], sig = c && c[2] === "Signifikan"; const bg = !c ? "#e8f3ec" : sig ? "#c0392b" : "#f6d2b8", fg = sig ? "#fff" : "#1c2433";
+        return `<button class="wcard" data-k="${k}" style="background:${bg};color:${fg};text-align:center;padding:8px 4px"><b>${k}</b><div style="font-size:11px">${!c ? "✓ tanpa defisiensi" : sig ? "⚠ signifikan" : "defisiensi"}</div></button>`; };
+      return `<div class="wtitle">KK-2 Bagian B: 17 tahapan, 12 defisiensi, 2 signifikan</div>
+        <div class="legend"><span><i style="background:#c0392b"></i>Defisiensi signifikan (2)</span><span><i style="background:#f6d2b8"></i>Defisiensi (10)</span><span><i style="background:#e8f3ec;border:1px solid #9cc"></i>Tanpa defisiensi (5)</span></div>
+        ${Object.keys(st).map(s => `<div style="margin:6px 0"><div class="lbl" style="font-weight:700">${nm[s]}</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${st[s].map(cell).join("")}</div></div>`).join("")}
+        <div class="wdetail">Klik tahapan.</div>`; },
+      init: b => { const d = {}; ["S1-2", "S2-1", "S2-2", "S3-1", "S3-3"].forEach(k => d[k] = `<b>${k}</b>: dinilai tanpa defisiensi untuk tujuan audit laporan keuangan. Tetapi “tidak ada defisiensi” bukan berarti pengendalian itu akan diandalkan.`);
+        DOCS.T47.rows.forEach(r => { const c = row(r); d[c[0]] = `<b>${c[0]}</b> <span class="badge ${c[2] === "Signifikan" ? "b-hi" : "b-mt"}">${c[2]}</span><br>${c[1]}<br><b>Asersi:</b> ${c[3]}<br><b>Rencana respons:</b> ${c[4]}`; }); pick(b, d); } },
+
+    kk3: { html: () => {
+      const R = DOCS.T48.rows, cnt = {}; R.forEach(r => cnt[r[3]] = (cnt[r[3]] || 0) + 1);
+      const order = ["Sesuai", "Sesuai dengan catatan", "Tidak sesuai", "Perlu klarifikasi"];
+      return `<div class="wtitle">KK-3: 11 kebijakan akuntansi signifikan</div>
+        <div class="wgrid" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">${order.map(o => `<div class="wcard" style="text-align:center"><div class="big">${cnt[o] || 0}</div><span class="badge ${evalBadge(o)}">${o}</span></div>`).join("")}</div>
+        <div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${R.map((r, i) => `<button class="wcard" data-k="${i}"><div class="lbl">${r[0]}.</div><b style="font-size:13.5px">${r[1]}</b><div style="margin-top:4px"><span class="badge ${evalBadge(r[3])}">${r[3]}</span></div></button>`).join("")}</div>
+        <div class="wdetail">Klik kebijakan.</div>`; },
+      init: b => { const d = {}; DOCS.T48.rows.forEach((r, i) => d[i] = `<b>${r[1]}</b><br><b>Kebijakan atau praktik:</b> ${r[2]}<br><b>Evaluasi:</b> ${r[3]}<br><b>Alasan:</b> ${r[4]}`); pick(b, d); } },
+
+    romm2: { html: () => `<div class="wtitle">Pemutakhiran RoMM tingkat asersi</div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr 24px 1.3fr;gap:6px 8px;align-items:center;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px"><span>Akun atau area</span><span>Awal (Bab II)</span><span></span><span>Mutakhir</span></div>
+      ${DOCS.T49.rows.map((r, i) => `<button class="wcard" data-k="${i}" style="display:grid;grid-template-columns:1.5fr 1fr 24px 1.3fr;gap:8px;align-items:center;width:100%;margin-bottom:5px;padding:7px 10px">
+        <b style="font-size:13.5px">${r[0]}</b><span><span class="badge ${lvl(r[1])}">${r[1]}</span></span><span style="color:var(--muted)">→</span><span><span class="badge ${lvl(r[4])}">${/signifikan/i.test(r[4]) ? "⚠ " : ""}${r[4]}</span></span></button>`).join("")}
+      <div class="wdetail">Klik baris untuk melihat temuan yang mendasarinya.</div>`,
+      init: b => { const d = {}; DOCS.T49.rows.forEach((r, i) => d[i] = `<b>${r[0]}</b> · asersi: ${r[3]}<br>${r[2]}`); pick(b, d); } },
+
+    segitiga: { html: () => {
+      const corner = (k, x, y, lab, col) => `<g data-k="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="46" fill="${col}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">${lab}</text></g>`;
+      return `<div class="wtitle">Segitiga kecurangan di papan tulis Pak Resi</div>
+        <div style="display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:16px;align-items:center">
+        <svg viewBox="0 0 360 320" style="width:100%;max-height:46vh"><path d="M180 50 L320 270 L40 270 Z" fill="#f4efe4" stroke="#6b7686" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="180" y="200" text-anchor="middle" font-size="13" fill="#6b7686">bukan tuduhan,</text><text x="180" y="218" text-anchor="middle" font-size="13" fill="#6b7686">peta untuk melihat lebih teliti</text>
+          ${corner("tek", 180, 54, "Tekanan", "#c0392b")}${corner("pel", 316, 262, "Peluang", "#2b4c7e")}${corner("ras", 44, 262, "Rasionalisasi", "#7a3e65")}</svg>
+        <div class="wdetail" style="margin-top:0;min-height:180px;max-height:46vh;overflow:auto">Klik setiap sudut segitiga.</div></div>`; },
+      init: b => {
+        const g = { "Tekanan atau insentif": "tek", "Peluang": "pel", "Rasionalisasi": "ras" }, d = { tek: "", pel: "", ras: "" }, ttl = { tek: "Tekanan atau insentif", pel: "Peluang", ras: "Rasionalisasi" };
+        DOCS.T50.rows.forEach(r => d[g[r[0]]] += `<li>${r[1]} <span style="color:var(--muted)">(${r[2]})</span><br><i style="font-size:13px">Terancam: ${r[3]}</i></li>`);
+        Object.keys(d).forEach(k => d[k] = `<b>${ttl[k]}</b><ul style="margin:6px 0 0 18px;padding:0">${d[k]}</ul>`);
+        const det = b.querySelector(".wdetail");
+        b.querySelectorAll("g[data-k]").forEach(el => el.onclick = () => { b.querySelectorAll("g[data-k] circle").forEach(c => c.setAttribute("stroke", "#fff")); el.querySelector("circle").setAttribute("stroke", "#f2b84b"); det.innerHTML = d[el.dataset.k]; });
+      } },
+
+    jet: { html: () => {
+      const S = [["k5a", "1", "Uji kelengkapan", "Rp153.428.116.035 · 3.626 baris", "KK-5"], ["k5b", "2", "Distribusi per sumber", "per sumber · pivot table", "KK-5"], ["k6", "3", "Kriteria jurnal berisiko", "≥ 6 kriteria · SA 240 A41–A44", "KK-6"], ["k7", "4", "Pilih jurnal", "≥ 5 jurnal · 3 area fokus", "KK-7"]];
+      return `<div class="wtitle">Persiapan pengujian jurnal atas Data GL</div><div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch">${S.map((s, i) =>
+        (i ? `<div style="align-self:center;color:var(--muted);font-size:20px">→</div>` : "") + `<button class="wcard" data-k="${s[0]}"><div class="big">${s[1]}</div><b style="font-size:13.5px">${s[2]}</b><div class="lbl">${s[3]}</div><span class="badge b-gray" style="margin-top:4px">${s[4]}</span></button>`).join("")}</div>
+        <div class="wdetail">Klik setiap langkah.</div>`; },
+      init: b => pick(b, {
+        k5a: "<b>Uji kelengkapan (KK-5).</b> Sebelum memfilter apa pun, cocokkan total debit, total kredit, dan jumlah baris Data GL dengan Neraca Saldo (Rp153.428.116.035; 3.626 baris). Analisis atas populasi yang tidak lengkap menghasilkan simpulan yang menyesatkan.",
+        k5b: "<b>Distribusi per sumber transaksi (KK-5).</b> Ringkas 3.626 baris menurut sumber transaksinya dengan <i>pivot table</i>, dari penerimaan kasir sampai bukti jurnal manual staf akuntansi.",
+        k6: "<b>Kriteria jurnal berisiko tinggi (KK-6).</b> Minimal enam kriteria sebagai kolom bantu di Data GL, masing-masing dengan alasan (SA 240 paragraf A41–A44), rumus atau fitur Excel, dan jumlah baris tersaring. Catat kriteria yang tidak dapat diuji, misalnya pengguna tidak berwenang, karena ekspor Accurate tidak memuat nama pengguna.",
+        k7: "<b>Pemilihan jurnal (KK-7).</b> Minimal lima jurnal yang mencakup tiga area fokus: (1) utang belanja dan kewajiban jasa pelayanan; (2) pendapatan dan piutang BPJS; (3) ekuitas, surplus non operasional, dan penyesuaian akhir tahun. Tulis alasan risiko, dampak potensial pada LK, dan bukti yang akan diminta." }) },
+
+    tugas3: { html: () => `<div class="wtitle">Tugas Pertemuan 3 · Kelompok 1–6</div>
+      <div class="wgrid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[["📘", "Resume SA", "SA 240 par. 12–33 dan A41–A44"], ["🔺", "KK-4", "Faktor risiko kecurangan"], ["🧮", "KK-5", "Kelengkapan dan distribusi"], ["🔎", "KK-6", "Kriteria jurnal berisiko"], ["📌", "KK-7", "Jurnal terpilih, tiga area"]].map(x => `<div class="wcard"><div style="font-size:22px">${x[0]}</div><b>${x[1]}</b><div class="lbl">${x[2]}</div></div>`).join("")}</div>
+      <div class="wdetail">Semua kelompok mengerjakan seluruh bagian pada templat <i>STAN - STRASP - PATB - Kertas Kerja Tugas Pertemuan 3 - RSUD.xlsx</i>. Kelompok penyaji resume (Sesi 1) dan penyaji JET (Sesi 3) diundi di awal Pertemuan 4. Buka berkas <b>Tugas Pertemuan 3</b> di panel Berkas untuk rinciannya.</div>` }
+  });
+})();
+
 
 /* ---------------------------------------------------------------- cover */
 function cover() {
   const saved = store.load();
   const line = ["tangguh", "ceng", "nadia", "resi", "dimas", "apryogi", "dewi", "reza"];
   $("#cover").innerHTML = `<div class="in"><div class="eyebrow">Studi Kasus Audit · Kisah Interaktif</div><h1>Berkas Perikatan:<br>RSUD Sanggar Raya</h1>
-    <p>Jumat, 21 Maret 2025, pukul 06.40. Draf laporan auditor menunggu tanda tangan Pak Resi. Ikuti timnya dari undangan penawaran pertama sampai simpulan risiko awal, dan kumpulkan setiap berkas di sepanjang jalan.</p>
+    <p>Jumat, 21 Maret 2025, pukul 06.40. Draf laporan auditor menunggu tanda tangan Pak Resi. Ikuti timnya dari undangan penawaran pertama sampai pemahaman entitas dan persiapan pengujian jurnal, dan kumpulkan setiap berkas di sepanjang jalan.</p>
     <div class="lineup">${line.map((k, i) => avatar(k, i % 3 === 0 ? "smile" : "neutral")).join("")}</div>
     <div class="btns">${saved && (saved.sc || saved.st) ? `<button class="go" id="cCont">Lanjutkan: ${SCENES[saved.sc].title}</button><button class="alt" id="cNew">Mulai dari awal</button>` : `<button class="go" id="cNew">Mulai kisah ▶</button>`}</div>
-    <div class="how"><div><b>▶ Lanjut</b>Klik tombol, tekan spasi, atau panah kanan. Panah kiri untuk kembali.</div><div><b>📁 Berkas</b>Tabel, notulen, dan memo yang ditemui tim terkumpul di panel Berkas.</div><div><b>🚩 Sinyal</b>Setiap kejanggalan masuk ke Papan Sinyal Risiko.</div><div><b>Lini masa</b>Klik titik tanggal di atas untuk melompat ke adegan mana pun.</div></div>
+    <div class="how"><div><b>▶ Lanjut</b>Klik tombol, tekan spasi, atau panah kanan. Panah kiri untuk kembali.</div><div><b>📁 Berkas</b>Tabel, notulen, dan memo yang ditemui tim terkumpul di panel Berkas.</div><div><b>🚩 Sinyal</b>Setiap kejanggalan masuk ke Papan Sinyal Risiko.</div><div><b>Lini masa</b>Klik titik tanggal di atas untuk melompat ke adegan mana pun.</div><div><b>🗺️ Proses Bisnis</b>Diagram alur S1–S3 dengan defisiensi KK-2 dan RoMM mutakhir Bab III; terbuka di dalam kisah; tombol ← Kembali ke kisah atau Esc untuk kembali (tombol P).</div><div><b>⚖️ Taksonomi</b>Jenis dan unsur kecurangan untuk KK-4, dengan tautan ke SA 240 di Ruang Baca Standar Audit (tombol T).</div></div>
     <div class="fine">Angka dalam ribuan Rupiah kecuali disebut lain. Seluruh entitas, tokoh, dan angka adalah rekaan untuk keperluan studi kasus.</div></div>`;
   const start = s => { $("#cover").style.display = "none"; if (s) Object.assign(S, s); else Object.assign(S, { sc: 0, st: 0, max: [0, 0], answers: {} }); lastBg = null; lastCast = ""; render(true); };
   $("#cNew").onclick = () => start(null);
@@ -1725,7 +2545,9 @@ $("#next").onclick = next; $("#back").onclick = back;
 $("#hDocs").onclick = showDocs; $("#hFlags").onclick = showFlags; $("#hNotes").onclick = showNotes; $("#hPeople").onclick = showPeople; $("#hGloss").onclick = showGloss; $("#hBab").onclick = showScenes;
 $("#mX").onclick = () => { $("#modal").classList.remove("show"); if (!$("#dr").classList.contains("open")) $("#veil").classList.remove("show"); };
 $("#drX").onclick = closeAll; $("#veil").onclick = closeAll;
+$("#hPeta").onclick = () => openPeta(); $("#hTaks").onclick = () => showTaks();
 document.addEventListener("keydown", e => {
+  if ($("#petaOv").classList.contains("show")) { if (e.key === "Escape") closePeta(); return; }
   if ($("#cover").style.display !== "none") return;
   if (e.target.tagName === "INPUT") return;
   const open = $("#modal").classList.contains("show") || $("#dr").classList.contains("open");
@@ -1736,6 +2558,8 @@ document.addEventListener("keydown", e => {
   else if (e.key.toLowerCase() === "b") showDocs();
   else if (e.key.toLowerCase() === "s") showFlags();
   else if (e.key.toLowerCase() === "c") showNotes();
+  else if (e.key.toLowerCase() === "p") openPeta();
+  else if (e.key.toLowerCase() === "t") showTaks();
 });
 $("#stage").addEventListener("click", e => { if (e.target.closest("#board")) return; next(); });
 const deep = /#adegan-(\d+)/.exec(location.hash);
